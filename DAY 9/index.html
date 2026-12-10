@@ -1,0 +1,3023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chapter 09 — The Little Things I Adore 🦋</title>
+
+  <!-- Google Fonts with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Unified GitHub Pages Shared Essentials (Relative Paths Only) -->
+  <link rel="stylesheet" href="../essentials/memory.css" />
+  <link rel="stylesheet" href="../essentials/shared.css" />
+  <script defer src="../essentials/config.js"></script>
+  <script defer src="../essentials/memory.js"></script>
+  <script defer src="../essentials/shared.js"></script>
+
+  <style>
+    /* ===================================================================== */
+    /* 1. DESIGN TOKENS — TWILIGHT LAVENDER GARDEN & MOONLIT VELVET DARK     */
+    /* ===================================================================== */
+    :root {
+      --lavender: #B9A4DE;
+      --lavender-soft: #EDE5FA;
+      --dusty-rose: #F3C6D3;
+      --warm-cream: #FFF4E3;
+      --soft-gold: #E6C785;
+      --gold-deep: #B58C43;
+      --deep-plum: #302440;
+      --plum-soft: #4E3C66;
+      --plum-muted: #76638F;
+
+      --sky-top: #302440;
+      --sky-mid: #4B3669;
+      --sky-bot: #271C38;
+      --glass-bg: rgba(40, 29, 58, 0.82);
+      --glass-border: rgba(230, 199, 133, 0.44);
+      --shadow-deep: 0 24px 54px -16px rgba(14, 8, 24, 0.68);
+    }
+
+    /* Full Moonlit Velvet Dark Theme */
+    body.night-mode {
+      --sky-top: #110b1d;
+      --sky-mid: #1b1230;
+      --sky-bot: #130c22;
+      --glass-bg: rgba(17, 11, 29, 0.9);
+      --glass-border: rgba(230, 199, 133, 0.54);
+      --shadow-deep: 0 28px 64px -14px rgba(4, 1, 10, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--warm-cream);
+      background-color: var(--sky-top);
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(185, 164, 222, 0.28) 0%, transparent 46%),
+        radial-gradient(circle at 86% 16%, rgba(243, 198, 211, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(230, 199, 133, 0.14) 0%, transparent 56%),
+        linear-gradient(168deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+      background-attachment: fixed;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: background 0.8s ease;
+    }
+
+    body.night-mode {
+      background-image:
+        radial-gradient(circle at 16% 14%, rgba(185, 164, 222, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 84% 18%, rgba(243, 198, 211, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 50% 86%, rgba(230, 199, 133, 0.1) 0%, transparent 54%),
+        linear-gradient(168deg, #110b1d 0%, #1b1230 52%, #130c22 100%);
+    }
+
+    /* Ambient Twilight & Night Canvas */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Warm Nighttime Vignette */
+    .night-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 34%,
+        rgba(230, 199, 133, 0.1) 0%,
+        rgba(185, 164, 222, 0.04) 40%,
+        rgba(6, 3, 14, 0.74) 100%
+      );
+      transition: opacity 0.8s ease;
+    }
+    body.night-mode .night-vignette { opacity: 1; }
+
+    /* Dedicated Foreground FX Canvas (Sparkles, Firefly "18", 9/9 Confetti) */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 78;
+    }
+
+    /* Synchronized Heartbeat Radial Screen-Edge Pulse */
+    #heartbeatVignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 54;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 56%,
+        transparent 34%,
+        rgba(243, 198, 211, 0.18) 72%,
+        rgba(185, 164, 222, 0.36) 100%
+      );
+      transition: opacity 0.18s ease-out;
+    }
+    #heartbeatVignette.lub { opacity: 0.72; }
+    #heartbeatVignette.dub { opacity: 1; }
+
+    /* ===================================================================== */
+    /* 2. FIXED GLASSMORPHIC TOP BAR + UPPER-RIGHT 0/9 DISCOVERY COUNTER     */
+    /* ===================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, rgba(20, 13, 34, 0.92) 0%, rgba(20, 13, 34, 0) 100%);
+      pointer-events: none;
+    }
+    .top-bar > * { pointer-events: auto; }
+
+    .top-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .hud-pill,
+    .top-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 6px 18px -8px rgba(8, 4, 18, 0.65);
+      color: var(--warm-cream);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.18s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.35s ease;
+    }
+    .hud-pill:hover, .top-back:hover { border-color: var(--soft-gold); }
+    .hud-pill:active, .top-back:active { transform: scale(0.94); }
+    .icon-pill { width: 34px; padding: 0; font-size: 15px; flex-shrink: 0; }
+
+    /* Upper-Right Easter Egg Discovery Counter Pill (✦ 0/9) */
+    .egg-counter-pill {
+      color: var(--soft-gold);
+      border-color: rgba(230, 199, 133, 0.56);
+    }
+    .egg-counter-pill.bump {
+      animation: counterBump 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .egg-counter-pill.complete {
+      background: linear-gradient(135deg, rgba(243, 198, 211, 0.3), rgba(230, 199, 133, 0.32));
+      border-color: var(--soft-gold);
+      box-shadow: 0 0 16px rgba(230, 199, 133, 0.55);
+      color: #FFF4E3;
+    }
+    @keyframes counterBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); box-shadow: 0 0 18px rgba(230, 199, 133, 0.85); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      .hide-xs { display: none; }
+      .hud-pill, .top-back { padding: 0 9px; font-size: 10.5px; height: 32px; }
+      .icon-pill { width: 32px; }
+    }
+
+    /* ===================================================================== */
+    /* 3. FLOATING BOTTOM-RIGHT SPINNING-VINYL MUSIC PILL                    */
+    /* ===================================================================== */
+    .music-pill-wrap {
+      position: fixed;
+      bottom: 68px;
+      right: 12px;
+      z-index: 59;
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 12px 0 7px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 24px -8px rgba(8, 4, 18, 0.72);
+      color: var(--warm-cream);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.25s ease;
+    }
+    .music-pill-wrap:active { transform: scale(0.95); }
+    .music-pill-wrap.playing {
+      border-color: var(--soft-gold);
+      box-shadow: 0 0 16px rgba(230, 199, 133, 0.38);
+    }
+    @media (min-width: 768px) {
+      .music-pill-wrap { bottom: 16px; right: 18px; }
+    }
+
+    .vinyl-svg {
+      width: 22px;
+      height: 22px;
+      animation: spinVinyl 5s linear infinite;
+      animation-play-state: paused;
+      flex-shrink: 0;
+    }
+    .music-pill-wrap.playing .vinyl-svg { animation-play-state: running; }
+    @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .eq-bar { width: 2px; height: 3px; border-radius: 999px; background: var(--soft-gold); }
+    .music-pill-wrap.playing .eq-bar:nth-child(1) { animation: eqAnim 0.8s ease-in-out infinite; }
+    .music-pill-wrap.playing .eq-bar:nth-child(2) { animation: eqAnim 0.6s ease-in-out 0.15s infinite; }
+    .music-pill-wrap.playing .eq-bar:nth-child(3) { animation: eqAnim 0.9s ease-in-out 0.28s infinite; }
+    @keyframes eqAnim { 0%, 100% { height: 3px; } 50% { height: 11px; } }
+
+    /* ===================================================================== */
+    /* 4. MAIN 4-SCREEN STAGE & FIXED BOTTOM 4-SCREEN STEPPER                */
+    /* ===================================================================== */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 600px;
+      min-height: 100dvh;
+      padding: 62px 14px 138px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .screen-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.4s ease, transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+    }
+    .screen-view.active { display: block; }
+    .screen-view.visible { opacity: 1; transform: translateY(0); }
+
+    .bottom-stepper {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 6px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 28px -10px rgba(8, 4, 18, 0.82);
+      max-width: calc(100vw - 16px);
+    }
+
+    .step-arrow-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(230, 199, 133, 0.36);
+      background: rgba(255, 244, 227, 0.08);
+      color: var(--warm-cream);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-arrow-btn:disabled { opacity: 0.32; cursor: default; }
+
+    .stepper-btn {
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--lavender-soft);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .stepper-btn.active {
+      background: linear-gradient(135deg, var(--dusty-rose), var(--soft-gold));
+      color: var(--deep-plum);
+      box-shadow: 0 4px 12px -4px rgba(230, 199, 133, 0.55);
+    }
+    @media (max-width: 400px) {
+      .stepper-btn { padding: 6px 6.5px; font-size: 9.6px; }
+    }
+
+    /* Primary Themed Continue Button */
+    .garden-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1.3px solid rgba(230, 199, 133, 0.82);
+      background: linear-gradient(135deg, #9B83CE 0%, #C9859E 52%, #D4A962 100%);
+      color: #FFFDF9;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -8px rgba(48, 36, 64, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.25s ease;
+    }
+    .garden-cta-btn:active { transform: scale(0.97); }
+    body.night-mode .garden-cta-btn {
+      box-shadow: 0 12px 28px -8px rgba(6, 2, 16, 0.8), 0 0 16px rgba(230, 199, 133, 0.24);
+    }
+
+    /* Subtle Floating Leaf / Flower Charms */
+    .floating-charm {
+      position: absolute;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 5px;
+      border: none;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 244, 227, 0.36) 0%, transparent 72%);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 12;
+      animation: charmBob 4.2s ease-in-out infinite alternate;
+      transition: transform 0.22s ease, filter 0.3s ease;
+    }
+    .floating-charm:active { transform: scale(0.9); }
+    .floating-charm.bloomed {
+      filter: drop-shadow(0 0 10px rgba(230, 199, 133, 0.96));
+    }
+    body.night-mode .floating-charm {
+      background: radial-gradient(circle, rgba(230, 199, 133, 0.18) 0%, transparent 72%);
+    }
+    .floating-charm.rustle { animation: leafRustle 0.45s ease; }
+
+    @keyframes charmBob {
+      0% { transform: translateY(0px) rotate(-3deg); }
+      100% { transform: translateY(-5px) rotate(4deg); }
+    }
+    @keyframes leafRustle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-14deg) scale(1.12); }
+      60% { transform: rotate(12deg) scale(1.08); }
+    }
+
+    /* ===================================================================== */
+    /* 5. SCREEN 1 — INTRODUCTION + ARCHWAY FLOWER-BLOOMING BUTTON           */
+    /* ===================================================================== */
+    .intro-card {
+      position: relative;
+      width: 100%;
+      border-radius: 28px;
+      padding: 26px 20px 26px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(185, 164, 222, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 88% 90%, rgba(243, 198, 211, 0.3) 0%, transparent 50%),
+        var(--warm-cream);
+      color: var(--deep-plum);
+      border: 1.8px solid var(--soft-gold);
+      box-shadow:
+        var(--shadow-deep),
+        inset 0 0 0 7px rgba(255, 244, 227, 0.75),
+        inset 0 0 0 8px rgba(185, 164, 222, 0.35);
+      transition: background 0.7s ease, color 0.5s ease, border-color 0.5s ease;
+    }
+    body.night-mode .intro-card {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(185, 164, 222, 0.2) 0%, transparent 48%),
+        radial-gradient(circle at 86% 88%, rgba(243, 198, 211, 0.14) 0%, transparent 50%),
+        linear-gradient(168deg, #1d142e 0%, #271b3f 55%, #181026 100%);
+      color: #f7eefc;
+      border-color: rgba(230, 199, 133, 0.52);
+      box-shadow: var(--shadow-deep), inset 0 0 0 7px rgba(230, 199, 133, 0.08);
+    }
+
+    .intro-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: linear-gradient(125deg, var(--lavender-soft), var(--dusty-rose));
+      color: var(--deep-plum);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .countdown-pill {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(230, 199, 133, 0.26);
+      border: 1px solid rgba(181, 140, 67, 0.45);
+      color: var(--gold-deep);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    body.night-mode .eyebrow-pill {
+      background: rgba(185, 164, 222, 0.22);
+      border: 1px solid rgba(230, 199, 133, 0.42);
+      color: #f0d494;
+    }
+    body.night-mode .countdown-pill {
+      background: rgba(243, 198, 211, 0.16);
+      border-color: rgba(243, 198, 211, 0.42);
+      color: #f7ceda;
+    }
+
+    .archway-stage {
+      position: relative;
+      width: 100%;
+      max-width: 312px;
+      margin: 0 auto 16px;
+      border-radius: 156px 156px 22px 22px;
+      overflow: hidden;
+      border: 1.8px solid var(--soft-gold);
+      box-shadow: 0 14px 32px -12px rgba(48, 36, 64, 0.48), inset 0 0 0 3px rgba(255, 244, 227, 0.22);
+    }
+    .archway-svg { display: block; width: 100%; height: auto; }
+    .lantern-sway-l { transform-origin: 76px 104px; animation: lanternSway 3.6s ease-in-out infinite alternate; }
+    .lantern-sway-r { transform-origin: 224px 104px; animation: lanternSway 4s ease-in-out -1.2s infinite alternate; }
+    @keyframes lanternSway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+    /* 6 SVG Archway Vine Blossoms that smoothly unfurl when bloomed */
+    .arch-bloom {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0) rotate(-30deg);
+      opacity: 0;
+      transition: transform 0.78s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+    }
+    .archway-stage.is-bloomed .arch-bloom {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    .archway-stage.is-bloomed .arch-bloom:nth-child(2) { transition-delay: 0.08s; }
+    .archway-stage.is-bloomed .arch-bloom:nth-child(3) { transition-delay: 0.16s; }
+    .archway-stage.is-bloomed .arch-bloom:nth-child(4) { transition-delay: 0.24s; }
+    .archway-stage.is-bloomed .arch-bloom:nth-child(5) { transition-delay: 0.32s; }
+    .archway-stage.is-bloomed .arch-bloom:nth-child(6) { transition-delay: 0.4s; }
+
+    /* Interactive Flower Blooming Button Mounted Directly on the Doodle */
+    .arch-bloom-btn {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.4px solid var(--soft-gold);
+      background: rgba(48, 36, 64, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFF4E3;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(14, 8, 26, 0.55), 0 0 14px rgba(230, 199, 133, 0.5);
+      animation: bloomBtnPulse 2.8s ease-in-out infinite;
+      transition: transform 0.18s ease, background 0.3s ease;
+    }
+    .arch-bloom-btn:active { transform: translateX(-50%) scale(0.94); }
+    .arch-bloom-btn.bloomed {
+      animation: none;
+      background: linear-gradient(135deg, rgba(185, 164, 222, 0.92), rgba(243, 198, 211, 0.94));
+      color: var(--deep-plum);
+      box-shadow: 0 0 16px rgba(230, 199, 133, 0.72);
+    }
+    @keyframes bloomBtnPulse {
+      0%, 100% { box-shadow: 0 6px 18px rgba(14, 8, 26, 0.55), 0 0 8px rgba(230, 199, 133, 0.42); }
+      50% { box-shadow: 0 6px 20px rgba(14, 8, 26, 0.55), 0 0 20px rgba(230, 199, 133, 0.88); }
+    }
+
+    .intro-title {
+      margin: 0 0 4px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.7rem, 6vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.16;
+    }
+    body.night-mode .intro-title { color: #f0d494; }
+
+    .intro-subtitle {
+      margin: 0 0 14px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: var(--gold-deep);
+    }
+    body.night-mode .intro-subtitle { color: #f7ceda; }
+
+    .welcome-box {
+      position: relative;
+      margin: 0 auto 20px;
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: rgba(185, 164, 222, 0.14);
+      border: 1.2px dashed rgba(181, 140, 67, 0.45);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15px;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--plum-soft);
+    }
+    body.night-mode .welcome-box {
+      background: rgba(185, 164, 222, 0.1);
+      border-color: rgba(230, 199, 133, 0.36);
+      color: #f7eefc;
+    }
+
+    /* ===================================================================== */
+    /* 6. SCREEN 2 — THE GARDEN OF LITTLE THINGS                             */
+    /* ===================================================================== */
+    .screen-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .screen-title {
+      margin: 0 0 4px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--warm-cream);
+    }
+    body.night-mode .screen-title { color: #f0d494; }
+    .screen-sub {
+      margin: 0;
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: var(--dusty-rose);
+    }
+
+    .garden-courtyard {
+      position: relative;
+      width: 100%;
+      border-radius: 26px;
+      padding: 18px 14px 20px;
+      margin-bottom: 18px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(185, 164, 222, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 82% 88%, rgba(243, 198, 211, 0.22) 0%, transparent 50%),
+        rgba(38, 27, 56, 0.84);
+      border: 1.6px solid var(--glass-border);
+      box-shadow: var(--shadow-deep);
+      overflow: hidden;
+    }
+    body.night-mode .garden-courtyard {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(185, 164, 222, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 82% 88%, rgba(230, 199, 133, 0.12) 0%, transparent 50%),
+        rgba(22, 14, 38, 0.9);
+    }
+
+    .courtyard-sky {
+      position: relative;
+      width: 100%;
+      height: 122px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, rgba(24, 15, 40, 0.72) 0%, rgba(75, 54, 105, 0.34) 100%);
+      border: 1px solid rgba(230, 199, 133, 0.28);
+      overflow: hidden;
+    }
+    body.night-mode .courtyard-sky {
+      background: linear-gradient(180deg, rgba(10, 6, 20, 0.92) 0%, rgba(30, 21, 48, 0.5) 100%);
+    }
+
+    .sleepy-moon-btn {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 6;
+      width: 50px;
+      height: 50px;
+      border: none;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 199, 133, 0.24) 0%, transparent 72%);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.24s ease, filter 0.35s ease;
+    }
+    .sleepy-moon-btn:active { transform: scale(0.92); }
+    body.night-mode .sleepy-moon-btn {
+      filter: drop-shadow(0 0 16px rgba(230, 199, 133, 0.96));
+    }
+
+    /* Easy-to-tap 58x58 Lavender Butterfly (Collectible 01 of 10) */
+    .collectible-butterfly-btn {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 8;
+      width: 58px;
+      height: 58px;
+      border: none;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(185, 164, 222, 0.28) 0%, transparent 72%);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      will-change: transform;
+      filter: drop-shadow(0 0 10px rgba(230, 199, 133, 0.72));
+    }
+    .collectible-butterfly-btn.collected {
+      filter: drop-shadow(0 0 15px rgba(230, 199, 133, 0.98));
+    }
+    .bf-wing-l { transform-origin: 24px 24px; animation: wingFlapL 0.34s ease-in-out infinite alternate; }
+    .bf-wing-r { transform-origin: 24px 24px; animation: wingFlapR 0.34s ease-in-out infinite alternate; }
+    @keyframes wingFlapL { from { transform: scaleX(1) rotate(0deg); } to { transform: scaleX(0.42) rotate(10deg); } }
+    @keyframes wingFlapR { from { transform: scaleX(1) rotate(0deg); } to { transform: scaleX(0.42) rotate(-10deg); } }
+
+    .courtyard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .alcove-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 118px;
+      padding: 14px 10px 12px;
+      border-radius: 18px;
+      background: rgba(255, 244, 227, 0.08);
+      border: 1.2px solid rgba(185, 164, 222, 0.38);
+      color: var(--warm-cream);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .alcove-btn:hover { border-color: var(--soft-gold); background: rgba(255, 244, 227, 0.13); }
+    .alcove-btn:active { transform: scale(0.96); }
+    .alcove-lbl { font-size: 12px; font-weight: 700; }
+
+    .golden-flower-slot {
+      display: none;
+      margin-top: 12px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 18px;
+      border: 1.6px solid var(--soft-gold);
+      background: linear-gradient(135deg, rgba(255, 244, 227, 0.96), rgba(243, 198, 211, 0.92));
+      color: var(--deep-plum);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 0 24px rgba(230, 199, 133, 0.78);
+      animation: goldenUnfurl 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .golden-flower-slot.revealed { display: flex; }
+    @keyframes goldenUnfurl {
+      from { opacity: 0; transform: scale(0.82) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .courtyard-border-leaf {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+    .courtyard-border-leaf .floating-charm { position: static; }
+
+    /* Courtyard SVG Micro-Animations */
+    .mailbox-flag { transform-origin: 54px 36px; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .alcove-btn.mailbox-open .mailbox-flag { transform: rotate(-68deg); }
+    .mailbox-env { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .alcove-btn.mailbox-open .mailbox-env { transform: translateY(-10px) scale(1.12); }
+
+    .jar-cork { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .alcove-btn.jar-open .jar-cork { transform: translateY(-11px) rotate(-14deg); }
+    .jar-ff-1 { animation: jarBob 2.2s ease-in-out infinite alternate; }
+    .jar-ff-2 { animation: jarBob 2.8s ease-in-out -0.9s infinite alternate; }
+    @keyframes jarBob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+    .watering-can-group { transform-origin: 26px 32px; transition: transform 0.55s ease; }
+    .alcove-btn.watering .watering-can-group { transform: rotate(28deg) translate(2px, -4px); }
+    .water-drop { opacity: 0; }
+    .alcove-btn.watering .water-drop { animation: dropFall 0.65s ease-in 2; }
+    .alcove-btn.watering .water-drop:nth-child(2) { animation-delay: 0.16s; }
+    .alcove-btn.watering .water-drop:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes dropFall {
+      0% { opacity: 0; transform: translate(0, 0); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: translate(6px, 22px); }
+    }
+    .plant-bloom-head {
+      transform-origin: 58px 42px;
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease;
+    }
+    .alcove-btn.bloomed-plant .plant-bloom-head { transform: scale(1); opacity: 1; }
+
+    /* ===================================================================== */
+    /* 7. SCREEN 3 — THE LETTER (ENVELOPE + SENTENCE-ENDING EASTER EGGS)     */
+    /* ===================================================================== */
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 16px 0;
+    }
+    .env-heading {
+      margin: 0 0 6px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--warm-cream);
+    }
+    body.night-mode .env-heading { color: #f0d494; }
+    .env-sub {
+      margin: 0 0 24px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      color: var(--dusty-rose);
+    }
+
+    .wax-envelope {
+      position: relative;
+      width: 100%;
+      max-width: 356px;
+      height: 234px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, #F6EEFA 0%, #EDE5FA 56%, #F3C6D3 100%);
+      border: 2px solid var(--soft-gold);
+      box-shadow: var(--shadow-deep);
+      cursor: pointer;
+      perspective: 1000px;
+      transition: transform 0.24s ease;
+    }
+    .wax-envelope:hover { transform: translateY(-3px); }
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      transform-origin: top center;
+      transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1) 0.08s;
+      z-index: 5;
+    }
+    .wax-envelope.opened .env-flap { transform: rotateX(176deg); z-index: 1; }
+    .env-seal {
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      z-index: 8;
+      background: radial-gradient(circle at 30% 28%, #FFF6DF 0%, #E6C785 48%, #B58C43 100%);
+      border: 2px solid #FFF4E3;
+      box-shadow: 0 10px 24px rgba(48, 36, 64, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: sealGlow 2.4s ease-in-out infinite;
+      transition: transform 0.4s ease, opacity 0.35s ease;
+    }
+    @keyframes sealGlow {
+      0%, 100% { box-shadow: 0 10px 24px rgba(48, 36, 64, 0.45), 0 0 0 0 rgba(230, 199, 133, 0.58); }
+      50% { box-shadow: 0 12px 28px rgba(48, 36, 64, 0.55), 0 0 0 10px rgba(230, 199, 133, 0); }
+    }
+    .wax-envelope.opened .env-seal {
+      animation: none;
+      transform: translate(-50%, -50%) scale(1.36) rotate(12deg);
+      opacity: 0;
+    }
+    .env-label {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      background: rgba(255, 244, 227, 0.95);
+      border: 1px solid var(--soft-gold);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--deep-plum);
+      white-space: nowrap;
+    }
+
+    .letter-container {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .letter-container.open { display: block; }
+    .letter-container.visible { opacity: 1; transform: translateY(0); }
+
+    /* Classic Warm Cream Watercolor-Parchment Letter Stationery */
+    .letter-paper {
+      position: relative;
+      width: 100%;
+      border-radius: 26px;
+      padding: 36px 26px 34px;
+      margin-bottom: 18px;
+      background-color: #FFF4E3;
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(243, 198, 211, 0.4) 0%, transparent 44%),
+        radial-gradient(circle at 92% 10%, rgba(185, 164, 222, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 10% 94%, rgba(185, 164, 222, 0.3) 0%, transparent 46%),
+        radial-gradient(circle at 92% 92%, rgba(243, 198, 211, 0.38) 0%, transparent 44%),
+        radial-gradient(rgba(48, 36, 64, 0.045) 0.7px, transparent 0.7px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 16px 16px;
+      color: #302440;
+      border: 1.8px solid #E6C785;
+      box-shadow:
+        var(--shadow-deep),
+        inset 0 0 0 7px rgba(255, 244, 227, 0.76),
+        inset 0 0 0 8.5px rgba(230, 199, 133, 0.58);
+      transition: background 0.75s ease, color 0.55s ease, border-color 0.55s ease, box-shadow 0.65s ease;
+    }
+
+    /* Full Moonlit Velvet Parchment Dark Mode Letter */
+    body.night-mode .letter-paper {
+      background-color: #1d142e;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(243, 198, 211, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 90% 12%, rgba(185, 164, 222, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 12% 92%, rgba(185, 164, 222, 0.18) 0%, transparent 46%),
+        radial-gradient(circle at 88% 90%, rgba(230, 199, 133, 0.14) 0%, transparent 44%),
+        radial-gradient(rgba(255, 244, 227, 0.09) 0.75px, transparent 0.75px),
+        linear-gradient(168deg, #1d142e 0%, #271b3f 52%, #181026 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px, 100% 100%;
+      color: #f7eefc;
+      border-color: rgba(230, 199, 133, 0.48);
+      box-shadow:
+        0 28px 64px -14px rgba(4, 1, 12, 0.9),
+        0 0 36px rgba(185, 164, 222, 0.16),
+        inset 0 0 0 7px rgba(230, 199, 133, 0.06),
+        inset 0 0 0 8.5px rgba(230, 199, 133, 0.34);
+    }
+
+    @media (max-width: 440px) {
+      .letter-paper { padding: 32px 20px 30px; }
+    }
+
+    .letter-h2 {
+      margin: 0 0 6px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.32rem, 4.8vw, 1.72rem);
+      font-weight: 700;
+      color: #302440;
+      line-height: 1.24;
+      text-align: center;
+    }
+    body.night-mode .letter-h2 {
+      color: #f0d494;
+      text-shadow: 0 0 16px rgba(240, 212, 148, 0.25);
+    }
+
+    .letter-date {
+      margin: 0 0 22px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14.5px;
+      font-style: italic;
+      color: #6B5682;
+      text-align: center;
+    }
+    body.night-mode .letter-date { color: #f7ceda; }
+
+    .letter-body p {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.2px;
+      font-weight: 600;
+      line-height: 1.78;
+      color: #302440;
+      margin: 0 0 13px;
+    }
+    body.night-mode .letter-body p { color: #f7eefc; }
+
+    /* Sentence-Ending Interactive Inline Charms (Organic, Unobtrusive, Easy Tap) */
+    .inline-egg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 2px 5px;
+      margin-left: 3px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(185, 164, 222, 0.16);
+      font-size: 15px;
+      line-height: 1.1;
+      vertical-align: middle;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease, filter 0.25s ease;
+    }
+    .inline-egg-btn:hover { background: rgba(230, 199, 133, 0.28); }
+    .inline-egg-btn:active { transform: scale(0.9); }
+    .inline-egg-btn.bloomed {
+      background: rgba(230, 199, 133, 0.3);
+      filter: drop-shadow(0 0 6px rgba(230, 199, 133, 0.85));
+    }
+    body.night-mode .inline-egg-btn {
+      background: rgba(185, 164, 222, 0.2);
+    }
+    body.night-mode .inline-egg-btn.bloomed {
+      background: rgba(230, 199, 133, 0.26);
+    }
+
+    /* Subtle shimmer for the inline decorative butterfly 🦋 */
+    .inline-bf-shimmer {
+      animation: inlineShimmer 3s ease-in-out infinite;
+    }
+    @keyframes inlineShimmer {
+      0%, 100% { filter: drop-shadow(0 0 2px rgba(230, 199, 133, 0.35)); }
+      50% { filter: drop-shadow(0 0 8px rgba(230, 199, 133, 0.9)); }
+    }
+
+    /* 3 Tiny Tap-Progress Dots next to the Sentence-Ending Diary Flower 🌸 */
+    .diary-dots {
+      display: inline-flex;
+      gap: 2.5px;
+      margin-left: 2px;
+      vertical-align: middle;
+    }
+    .diary-dot {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: rgba(185, 164, 222, 0.45);
+      border: 0.8px solid var(--gold-deep);
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .diary-dot.lit {
+      background: var(--soft-gold);
+      box-shadow: 0 0 5px var(--soft-gold);
+      transform: scale(1.25);
+    }
+
+    .letter-hairline {
+      height: 1px;
+      width: 68%;
+      margin: 22px auto;
+      background: linear-gradient(90deg, transparent, rgba(230, 199, 133, 0.82), transparent);
+      border: none;
+    }
+
+    .secret-intro-heading {
+      margin: 0 0 12px;
+      font-family: 'Caveat', cursive;
+      font-size: 27px;
+      font-weight: 700;
+      color: #4E3C66;
+    }
+    body.night-mode .secret-intro-heading { color: #f0d494; }
+
+    /* Secret Signature (5 Taps) */
+    .secret-signature {
+      display: inline-block;
+      margin: 8px 0 12px;
+      padding: 4px 6px;
+      border: none;
+      background: transparent;
+      font-family: 'Caveat', cursive;
+      font-size: 32px;
+      font-weight: 700;
+      color: #302440;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.18s ease, text-shadow 0.25s ease;
+    }
+    body.night-mode .secret-signature { color: #f0d494; }
+    .secret-signature.ink-pulse {
+      transform: scale(1.06);
+      text-shadow: 0 0 14px rgba(230, 199, 133, 0.92);
+    }
+
+    .ps-line {
+      font-size: 14.2px !important;
+      line-height: 1.64 !important;
+      color: #4E3C66 !important;
+      margin: 0 0 10px !important;
+    }
+    body.night-mode .ps-line { color: #f7ceda !important; }
+    body.night-mode .ps-line strong { color: #f0d494; }
+
+    /* Restored Heartbeat Button (Below the Letter) */
+    .heartbeat-zone {
+      margin: 0 0 18px;
+      padding: 18px 14px 16px;
+      border-radius: 22px;
+      background: rgba(40, 29, 58, 0.72);
+      border: 1.3px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    body.night-mode .heartbeat-zone { background: rgba(24, 16, 40, 0.88); }
+    .heartbeat-stage {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hb-ripple {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 2px solid #F3C6D3;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hb-ripple.animate-ripple {
+      animation: hbRippleOut 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes hbRippleOut {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      100% { transform: scale(2.08); opacity: 0; }
+    }
+    .heartbeat-emblem {
+      position: relative;
+      z-index: 3;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 2px solid #FFF4E3;
+      background: radial-gradient(circle at 30% 26%, #F3C6D3 0%, #B985A8 48%, #4E3C66 100%);
+      box-shadow: 0 10px 24px -6px rgba(10, 4, 22, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease-out, box-shadow 0.18s ease;
+    }
+    .heartbeat-emblem.beat-lub {
+      transform: scale(1.22);
+      box-shadow: 0 0 24px 6px rgba(243, 198, 211, 0.8);
+    }
+    .heartbeat-emblem.beat-dub {
+      transform: scale(1.3);
+      box-shadow: 0 0 30px 9px rgba(230, 199, 133, 0.85);
+    }
+    .heartbeat-caption {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dusty-rose);
+    }
+    .heartbeat-whisper-card {
+      display: none;
+      margin-top: 4px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 244, 227, 0.12);
+      border: 1px solid rgba(230, 199, 133, 0.55);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14.5px;
+      font-style: italic;
+      color: #FFF4E3;
+      animation: fadeUp 0.45s ease;
+    }
+    .heartbeat-whisper-card.show { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================================== */
+    /* 8. SCREEN 4 — TODAY'S KEEPSAKES (TWILIGHT KEEPSAKE PAVILION)          */
+    /* ===================================================================== */
+    .pavilion-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .pavilion-crest {
+      width: 96px;
+      height: 58px;
+      margin: 0 auto 6px;
+      display: block;
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 560px) {
+      .editorial-grid { grid-template-columns: 1fr; }
+    }
+
+    .ed-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      border: 1.5px solid rgba(230, 199, 133, 0.65);
+      box-shadow: 0 16px 36px -14px rgba(14, 8, 24, 0.45);
+      color: #302440;
+      transition: background 0.65s ease, color 0.5s ease, border-color 0.5s ease;
+    }
+    .ed-card-promise { background: linear-gradient(158deg, #FFF5F7 0%, #FCE8EE 100%); border-color: rgba(243, 198, 211, 0.95); }
+    .ed-card-wish    { background: linear-gradient(158deg, #FFF9EE 0%, #F9ECCD 100%); border-color: rgba(230, 199, 133, 0.95); }
+    .ed-card-remind  { background: linear-gradient(158deg, #F8F4FF 0%, #EAE0FA 100%); border-color: rgba(185, 164, 222, 0.95); }
+    .ed-card-mission { background: linear-gradient(158deg, #FFF7EC 0%, #F8E2E6 100%); border-color: rgba(230, 199, 133, 0.88); }
+
+    body.night-mode .ed-card {
+      color: #f7eefc;
+      box-shadow: 0 18px 42px -12px rgba(4, 1, 12, 0.82);
+    }
+    body.night-mode .ed-card-promise { background: linear-gradient(158deg, #2b1a2d 0%, #221426 100%); border-color: rgba(243, 198, 211, 0.42); }
+    body.night-mode .ed-card-wish    { background: linear-gradient(158deg, #2a211c 0%, #201824 100%); border-color: rgba(230, 199, 133, 0.46); }
+    body.night-mode .ed-card-remind  { background: linear-gradient(158deg, #231938 0%, #1b132b 100%); border-color: rgba(185, 164, 222, 0.45); }
+    body.night-mode .ed-card-mission { background: linear-gradient(158deg, #2a1c2e 0%, #1d142b 100%); border-color: rgba(230, 199, 133, 0.42); }
+
+    .ed-card h3 {
+      margin: 0 0 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 25px;
+      font-weight: 700;
+      color: #4E3C66;
+    }
+    body.night-mode .ed-card h3 { color: #f0d494; }
+
+    .ed-card p {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.62;
+    }
+    .ed-card p:last-of-type { margin-bottom: 0; }
+
+    /* Interactive 3-Bloom Pride Garden inside Mission Card */
+    .pride-garden {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(181, 140, 67, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pride-row { display: flex; align-items: center; gap: 7px; }
+    .pride-bud-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.3px solid rgba(185, 164, 222, 0.72);
+      background: rgba(255, 255, 255, 0.78);
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.22s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    body.night-mode .pride-bud-btn {
+      background: rgba(255, 244, 227, 0.1);
+      border-color: rgba(230, 199, 133, 0.5);
+    }
+    .pride-bud-btn.bloomed {
+      background: linear-gradient(135deg, #F3C6D3, #E6C785);
+      box-shadow: 0 0 12px rgba(230, 199, 133, 0.85);
+      transform: scale(1.08);
+    }
+    .pride-input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(185, 164, 222, 0.55);
+      background: rgba(255, 255, 255, 0.72);
+      color: #302440;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+    .pride-input:focus { border-color: #B58C43; }
+    body.night-mode .pride-input {
+      background: rgba(17, 11, 29, 0.65);
+      border-color: rgba(185, 164, 222, 0.35);
+      color: #f7eefc;
+    }
+    body.night-mode .pride-input::placeholder { color: rgba(247, 206, 218, 0.58); }
+
+    /* Dreamy Twilight Closing Vignette Card */
+    .closing-vignette {
+      position: relative;
+      width: 100%;
+      border-radius: 26px;
+      padding: 24px 20px 22px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(185, 164, 222, 0.26) 0%, transparent 50%),
+        radial-gradient(circle at 86% 88%, rgba(243, 198, 211, 0.24) 0%, transparent 50%),
+        rgba(38, 27, 56, 0.84);
+      border: 1.6px solid var(--glass-border);
+      box-shadow: var(--shadow-deep);
+      color: var(--warm-cream);
+    }
+    body.night-mode .closing-vignette {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(185, 164, 222, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 86% 88%, rgba(230, 199, 133, 0.14) 0%, transparent 50%),
+        linear-gradient(168deg, #1d142e 0%, #150e24 100%);
+    }
+    .closing-handwritten {
+      margin: 0 0 18px;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.48rem, 5vw, 1.82rem);
+      line-height: 1.38;
+      color: #FFF4E3;
+    }
+    body.night-mode .closing-handwritten { color: #f0d494; }
+
+    .closing-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+    @media (max-width: 440px) {
+      .closing-action-row { grid-template-columns: 1fr; }
+    }
+
+    .memory-open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1.4px solid rgba(230, 199, 133, 0.65);
+      background: rgba(255, 244, 227, 0.12);
+      color: #FFF4E3;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .memory-open-btn:active { transform: scale(0.97); }
+
+    .final-star-seal {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.3px solid rgba(230, 199, 133, 0.65);
+      background: radial-gradient(circle, rgba(230, 199, 133, 0.34) 0%, rgba(48, 36, 64, 0.72) 100%);
+      color: #f0d494;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: starSealPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes starSealPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(230, 199, 133, 0.45); }
+      50% { transform: scale(1.1); box-shadow: 0 0 12px 3px rgba(230, 199, 133, 0.65); }
+    }
+
+    /* ===================================================================== */
+    /* 9. MODALS (DISCOVERY, SPOILER-FREE 9-ORB COUNTER, MEMORY BOX) & TOAST */
+    /* ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 88;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(14, 8, 26, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 404px;
+      max-height: 84dvh;
+      overflow-y: auto;
+      border-radius: 26px;
+      padding: 26px 22px 22px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(185, 164, 222, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 88% 90%, rgba(243, 198, 211, 0.28) 0%, transparent 50%),
+        var(--warm-cream);
+      color: var(--deep-plum);
+      border: 1.8px solid var(--soft-gold);
+      box-shadow: 0 26px 58px -12px rgba(10, 4, 22, 0.82);
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    body.night-mode .modal-card {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(185, 164, 222, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 86% 88%, rgba(243, 198, 211, 0.14) 0%, transparent 50%),
+        linear-gradient(168deg, #211736 0%, #191129 100%);
+      color: #f7eefc;
+      border-color: rgba(230, 199, 133, 0.56);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(181, 140, 67, 0.45);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--deep-plum);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    body.night-mode .modal-close-x { background: rgba(255, 244, 227, 0.1); color: #f7eefc; }
+
+    .modal-kicker {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(185, 164, 222, 0.24);
+      border: 1px solid rgba(185, 164, 222, 0.55);
+      color: var(--plum-soft);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    body.night-mode .modal-kicker { color: #f7ceda; border-color: rgba(230, 199, 133, 0.45); }
+
+    .modal-title {
+      margin: 0 0 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.36rem;
+      color: var(--deep-plum);
+    }
+    body.night-mode .modal-title { color: #f0d494; }
+
+    .modal-text {
+      margin: 0 0 18px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16.5px;
+      font-style: italic;
+      line-height: 1.62;
+      color: var(--deep-plum);
+      white-space: pre-line;
+    }
+    body.night-mode .modal-text { color: #f7eefc; }
+
+    .modal-btn {
+      width: 100%;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9B83CE 0%, #C9859E 100%);
+      color: #FFFDF9;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Spoiler-Free 9-Star Orb Grid inside Counter Modal */
+    .orb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 220px;
+      margin: 14px auto 18px;
+    }
+    .star-orb {
+      height: 54px;
+      border-radius: 16px;
+      border: 1.2px solid rgba(185, 164, 222, 0.42);
+      background: rgba(185, 164, 222, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      opacity: 0.42;
+      transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+    }
+    .star-orb.lit {
+      opacity: 1;
+      border-color: var(--soft-gold);
+      background: linear-gradient(145deg, rgba(243, 198, 211, 0.34), rgba(230, 199, 133, 0.3));
+      box-shadow: 0 0 14px rgba(230, 199, 133, 0.55);
+    }
+
+    .mb-fallback-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+      text-align: left;
+    }
+    .mb-slot {
+      padding: 9px 10px;
+      border-radius: 14px;
+      background: rgba(185, 164, 222, 0.16);
+      border: 1px solid rgba(185, 164, 222, 0.42);
+      font-size: 11.5px;
+      color: var(--deep-plum);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    body.night-mode .mb-slot { color: #f7eefc; background: rgba(185, 164, 222, 0.12); }
+    .mb-slot.empty { opacity: 0.56; }
+    .mb-diary-item {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(243, 198, 211, 0.24);
+      border: 1px dashed rgba(181, 140, 67, 0.48);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14.5px;
+      font-style: italic;
+      color: var(--deep-plum);
+      text-align: left;
+      margin-bottom: 8px;
+    }
+    body.night-mode .mb-diary-item { color: #f7ceda; background: rgba(243, 198, 211, 0.12); }
+
+    #gardenToast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 92;
+      max-width: min(90vw, 370px);
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(255, 244, 227, 0.96);
+      border: 1.5px solid var(--soft-gold);
+      color: var(--deep-plum);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 14px 32px -10px rgba(14, 8, 26, 0.65);
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.night-mode #gardenToast {
+      background: rgba(29, 20, 46, 0.96);
+      color: #f7eefc;
+    }
+    #gardenToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Local Chapter Music (Primary ./msc_9.mp3 + Fallback ./music.mp3 — Strictly User-Controlled) -->
+  <audio id="chapterAudio" loop preload="none">
+    <source src="./msc_9.mp3" type="audio/mpeg" />
+    <source src="./music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Ambient Canvas, Night Vignette, Heartbeat Pulse & FX Canvas -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="night-vignette" aria-hidden="true"></div>
+  <div id="heartbeatVignette" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Glassmorphic Top Bar with Upper-Right Easter Egg Discovery Counter (✦ 0/9) -->
+  <header class="top-bar">
+    <div class="top-group">
+      <a href="../index.html" class="top-back">← Back to our chapters</a>
+    </div>
+    <div class="top-group">
+      <button id="eggCounterBtn" type="button" class="hud-pill egg-counter-pill" aria-label="Easter egg discoveries">
+        <span>✦</span>
+        <span id="eggCounterText">0/9</span>
+      </button>
+      <button id="openMemoryBoxBtn" type="button" class="hud-pill" aria-label="Open Memory Box">
+        <span>🦋</span>
+        <span class="hide-xs">Memory Box</span>
+      </button>
+      <button id="nightToggleBtn" type="button" class="hud-pill icon-pill" aria-label="Toggle Night Garden Mode" aria-pressed="false">🌙</button>
+    </div>
+  </header>
+
+  <!-- Floating Bottom-Right Spinning-Vinyl Music Pill -->
+  <button id="musicToggleBtn" type="button" class="music-pill-wrap" aria-label="Play or pause Valentine by Laufey" aria-pressed="false">
+    <svg viewBox="0 0 24 24" class="vinyl-svg" aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="#4B3669" stroke="#E6C785" stroke-width="1.3" />
+      <circle cx="12" cy="12" r="7.2" fill="none" stroke="#FFF4E3" stroke-width="0.6" stroke-dasharray="2.5 2" opacity="0.72" />
+      <circle cx="12" cy="12" r="3.4" fill="#E6C785" />
+      <circle cx="12" cy="12" r="1.2" fill="#302440" />
+    </svg>
+    <span class="eq-bars" aria-hidden="true">
+      <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+    </span>
+    <span>Valentine • Laufey</span>
+  </button>
+
+  <!-- =================================================================== -->
+  <!-- MAIN 4-SCREEN CONSECUTIVE STAGE (Intro -> Garden -> Letter -> Keepsakes) -->
+  <!-- =================================================================== -->
+  <main class="stage">
+
+    <!-- ================================================================= -->
+    <!-- SCREEN 1 — INTRODUCTION (`1 • Intro`)                             -->
+    <!-- ================================================================= -->
+    <section id="screen1" data-screen="1" class="screen-view active visible">
+      <div class="intro-card">
+        <div class="intro-pills">
+          <span class="eyebrow-pill">Chapter 09 • December 11, 2026</span>
+          <span class="countdown-pill">10 Days Until 18 ✨</span>
+        </div>
+
+        <!-- Art-Nouveau Wrought-Gold Twilight Garden Archway + Interactive Flower Blooming Button -->
+        <div id="archwayStage" class="archway-stage">
+          <svg class="archway-svg" viewBox="0 0 300 256" role="img" aria-label="Art-Nouveau wrought-gold twilight garden archway with swaying lanterns and blooming vines">
+            <defs>
+              <linearGradient id="twilightSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#281D3B" />
+                <stop offset="58%" stop-color="#4A3569" />
+                <stop offset="100%" stop-color="#6A4D86" />
+              </linearGradient>
+              <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFF8E3" />
+                <stop offset="50%" stop-color="rgba(230,199,133,0.65)" />
+                <stop offset="100%" stop-color="rgba(230,199,133,0)" />
+              </radialGradient>
+            </defs>
+            <rect x="0" y="0" width="300" height="256" fill="url(#twilightSky)" />
+            <circle cx="88" cy="46" r="1.6" fill="#FFF4E3" opacity="0.85" />
+            <circle cx="150" cy="30" r="1.9" fill="#E6C785" opacity="0.92" />
+            <circle cx="206" cy="52" r="1.4" fill="#F3C6D3" opacity="0.8" />
+            <g transform="translate(114, 76) scale(0.55)" opacity="0.9">
+              <path d="M24 24 C14 10, 4 14, 8 24 C10 28, 17 28, 24 25 Z" fill="#F3C6D3" />
+              <path d="M24 24 C34 10, 44 14, 40 24 C38 28, 31 28, 24 25 Z" fill="#F3C6D3" />
+            </g>
+            <path d="M0 174 Q78 144 156 168 Q228 146 300 172 L300 256 L0 256 Z" fill="#3C2B56" />
+            <path d="M0 198 Q88 178 150 194 Q220 176 300 198 L300 256 L0 256 Z" fill="#302440" />
+            <path d="M134 176 Q146 212 114 256 L186 256 Q154 212 166 176 Z" fill="rgba(255,244,227,0.16)" />
+
+            <!-- Wrought-Gold Archway -->
+            <g fill="none" stroke="#E6C785" stroke-linecap="round">
+              <path d="M40 256 L40 122 C40 52, 88 18, 150 18 C212 18, 260 52, 260 122 L260 256" stroke-width="3.2" />
+              <path d="M54 256 L54 124 C54 64, 96 32, 150 32 C204 32, 246 64, 246 124 L246 256" stroke-width="1.6" />
+              <path d="M40 116 Q72 96 76 104" stroke-width="1.6" />
+              <path d="M260 116 Q228 96 224 104" stroke-width="1.6" />
+            </g>
+
+            <!-- 6 Lavender & Dusty-Rose Blossoms That Unfurl Along the Archway Vines -->
+            <g>
+              <g class="arch-bloom"><circle cx="48" cy="176" r="7" fill="#B9A4DE" /><circle cx="56" cy="182" r="6" fill="#F3C6D3" /><circle cx="50" cy="181" r="3" fill="#E6C785" /></g>
+              <g class="arch-bloom"><circle cx="52" cy="108" r="7" fill="#F3C6D3" /><circle cx="44" cy="114" r="6" fill="#B9A4DE" /><circle cx="49" cy="112" r="3" fill="#E6C785" /></g>
+              <g class="arch-bloom"><circle cx="96" cy="40" r="7" fill="#B9A4DE" /><circle cx="105" cy="36" r="6" fill="#F3C6D3" /><circle cx="100" cy="39" r="3" fill="#E6C785" /></g>
+              <g class="arch-bloom"><circle cx="204" cy="40" r="7" fill="#F3C6D3" /><circle cx="195" cy="36" r="6" fill="#B9A4DE" /><circle cx="200" cy="39" r="3" fill="#E6C785" /></g>
+              <g class="arch-bloom"><circle cx="248" cy="108" r="7" fill="#B9A4DE" /><circle cx="256" cy="114" r="6" fill="#F3C6D3" /><circle cx="251" cy="112" r="3" fill="#E6C785" /></g>
+              <g class="arch-bloom"><circle cx="252" cy="176" r="7" fill="#F3C6D3" /><circle cx="244" cy="182" r="6" fill="#B9A4DE" /><circle cx="250" cy="181" r="3" fill="#E6C785" /></g>
+            </g>
+
+            <!-- Swaying Golden Lanterns -->
+            <g class="lantern-sway-l">
+              <line x1="76" y1="104" x2="76" y2="118" stroke="#E6C785" stroke-width="1.3" />
+              <circle cx="76" cy="128" r="18" fill="url(#lanternGlow)" />
+              <rect x="70" y="118" width="12" height="16" rx="3" fill="#FFF4E3" stroke="#E6C785" stroke-width="1.4" />
+            </g>
+            <g class="lantern-sway-r">
+              <line x1="224" y1="104" x2="224" y2="118" stroke="#E6C785" stroke-width="1.3" />
+              <circle cx="224" cy="128" r="18" fill="url(#lanternGlow)" />
+              <rect x="218" y="118" width="12" height="16" rx="3" fill="#FFF4E3" stroke="#E6C785" stroke-width="1.4" />
+            </g>
+          </svg>
+
+          <!-- Interactive Flower Blooming Button on the Archway Doodle (Garden Flower 1 of 3) -->
+          <button id="archBloomBtn" type="button" class="arch-bloom-btn" data-garden-flower="1" aria-label="Tap to bloom archway flowers">
+            🌸 Tap to bloom
+          </button>
+        </div>
+
+        <h1 class="intro-title">The Little Things I Adore</h1>
+        <p class="intro-subtitle">The Garden of Little Things</p>
+
+        <div class="welcome-box">
+          Step softly into tonight's lavender garden, Miss Jagriti. Take your time wandering among the twilight blooms before unsealing today's letter.
+          <!-- Whispering Leaf 1 of 5 -->
+          <button type="button" class="floating-charm" data-leaf="0" style="top:-16px; right:-12px;" aria-label="Whispering leaf">
+            <svg viewBox="0 0 36 36" width="24" height="24" aria-hidden="true">
+              <path d="M30 28 C28 12, 16 6, 6 8 C8 20, 16 30, 30 28 Z" fill="#9BB59B" stroke="#E6C785" stroke-width="1.1" />
+            </svg>
+          </button>
+        </div>
+
+        <button id="toScreen2Btn" type="button" class="garden-cta-btn">Wander Into the Garden →</button>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SCREEN 2 — THE GARDEN OF LITTLE THINGS (`2 • Garden`)             -->
+    <!-- ================================================================= -->
+    <section id="screen2" data-screen="2" class="screen-view">
+      <div class="screen-head">
+        <h2 class="screen-title">The Garden of Little Things</h2>
+        <p class="screen-sub">Wander softly — little secrets are waiting to say hello ✨</p>
+      </div>
+
+      <div class="garden-courtyard">
+        <!-- Upper Twilight Sky Band: Sleepy Moon + Gliding Lavender Butterfly (Collectible 01/10) -->
+        <div id="courtyardSky" class="courtyard-sky">
+          <button id="sleepyMoonBtn" type="button" class="sleepy-moon-btn" aria-label="Sleepy moon" aria-pressed="false">
+            <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+              <path d="M31 9 C21 10, 14 18, 15 28 C16 36, 23 41, 32 39 C26 43, 17 43, 12 37 C6 31, 6 20, 13 13 C18 8, 25 7, 31 9 Z" fill="#FFF4E3" stroke="#E6C785" stroke-width="1" />
+              <circle cx="34" cy="18" r="1.5" fill="#E6C785" />
+            </svg>
+          </button>
+
+          <button id="lavenderButterflyBtn" type="button" class="collectible-butterfly-btn" aria-label="The Lavender Butterfly">
+            <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+              <g class="bf-wing-l">
+                <path d="M24 24 C14 9, 2 14, 6 24 C8 29, 17 28, 24 25 Z" fill="#B9A4DE" stroke="#E6C785" stroke-width="1.2" />
+                <path d="M24 25 C15 28, 8 36, 14 40 C19 42, 23 34, 24 26 Z" fill="#F3C6D3" stroke="#E6C785" stroke-width="1" />
+              </g>
+              <g class="bf-wing-r">
+                <path d="M24 24 C34 9, 46 14, 42 24 C40 29, 31 28, 24 25 Z" fill="#B9A4DE" stroke="#E6C785" stroke-width="1.2" />
+                <path d="M24 25 C33 28, 40 36, 34 40 C29 42, 25 34, 24 26 Z" fill="#F3C6D3" stroke="#E6C785" stroke-width="1" />
+              </g>
+              <ellipse cx="24" cy="25" rx="1.6" ry="7.2" fill="#FFF4E3" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- 2x2 Interactive Courtyard Alcoves -->
+        <div class="courtyard-grid">
+          <button id="mailboxBtn" type="button" class="alcove-btn" aria-label="Secret lavender mailbox">
+            <svg viewBox="0 0 80 72" width="68" height="62" aria-hidden="true">
+              <rect x="37" y="44" width="6" height="24" rx="2" fill="#8C74A1" />
+              <path d="M16 44 L16 26 C16 15, 25 10, 38 10 L50 10 C59 10, 64 16, 64 26 L64 44 Z" fill="#B9A4DE" stroke="#E6C785" stroke-width="1.6" />
+              <path d="M16 44 L16 26 C16 16, 22 12, 29 12 C36 12, 40 16, 40 26 L40 44 Z" fill="#8E77BA" stroke="#E6C785" stroke-width="1.2" />
+              <g class="mailbox-env">
+                <rect x="21" y="25" width="15" height="10" rx="1.5" fill="#FFF4E3" stroke="#D99BA8" stroke-width="1" />
+                <polyline points="21,25 28.5,31 36,25" fill="none" stroke="#D99BA8" stroke-width="1" />
+              </g>
+              <g class="mailbox-flag">
+                <line x1="54" y1="36" x2="54" y2="15" stroke="#E6C785" stroke-width="2.4" stroke-linecap="round" />
+                <polygon points="54,15 67,19 54,23" fill="#E6C785" />
+              </g>
+            </svg>
+            <span class="alcove-lbl">Secret Mailbox</span>
+          </button>
+
+          <button id="fireflyJarBtn" type="button" class="alcove-btn" aria-label="Glass firefly jar">
+            <svg viewBox="0 0 80 72" width="68" height="62" aria-hidden="true">
+              <g class="jar-cork"><rect x="30" y="8" width="20" height="8" rx="2.5" fill="#D5A67E" stroke="#8C6244" stroke-width="1.2" /></g>
+              <rect x="27" y="15" width="26" height="5" rx="2" fill="#FFF4E3" stroke="#E6C785" stroke-width="1.2" />
+              <path d="M29 20 C21 24, 18 31, 18 42 L18 56 C18 62, 26 65, 40 65 C54 65, 62 62, 62 56 L62 42 C62 31, 59 24, 51 20 Z" fill="rgba(185,164,222,0.22)" stroke="#E6C785" stroke-width="1.6" />
+              <circle class="jar-ff-1" cx="31" cy="42" r="3" fill="#E6C785" />
+              <circle class="jar-ff-2" cx="47" cy="37" r="2.6" fill="#FFF4E3" />
+              <circle class="jar-ff-1" cx="40" cy="52" r="3" fill="#E6C785" />
+              <circle class="jar-ff-2" cx="50" cy="52" r="2.2" fill="#F3C6D3" />
+            </svg>
+            <span class="alcove-lbl">Firefly Jar</span>
+          </button>
+
+          <button id="wateringCanBtn" type="button" class="alcove-btn" aria-label="Magical watering can">
+            <svg viewBox="0 0 80 72" width="68" height="62" aria-hidden="true">
+              <g class="watering-can-group">
+                <path d="M13 24 C7 24, 7 36, 13 36" fill="none" stroke="#E6C785" stroke-width="2" />
+                <rect x="13" y="22" width="19" height="16" rx="3.5" fill="#B9A4DE" stroke="#E6C785" stroke-width="1.4" />
+                <path d="M32 28 L44 20 L46 23 L32 33 Z" fill="#E6C785" />
+              </g>
+              <g fill="#7EC8E3">
+                <circle class="water-drop" cx="47" cy="26" r="2" />
+                <circle class="water-drop" cx="51" cy="29" r="1.8" />
+                <circle class="water-drop" cx="49" cy="33" r="1.7" />
+              </g>
+              <polygon points="48,54 68,54 65,66 51,66" fill="#D59A84" stroke="#8C5947" stroke-width="1.2" />
+              <rect x="46" y="51" width="24" height="4" rx="1.5" fill="#E0A892" stroke="#8C5947" stroke-width="1" />
+              <path d="M58 51 L58 42" stroke="#7BA679" stroke-width="2.2" stroke-linecap="round" />
+              <ellipse cx="53" cy="48" rx="4.5" ry="2.2" transform="rotate(-24 53 48)" fill="#7BA679" />
+              <ellipse cx="63" cy="47" rx="4.5" ry="2.2" transform="rotate(24 63 47)" fill="#7BA679" />
+              <g class="plant-bloom-head">
+                <circle cx="58" cy="35" r="5.2" fill="#B9A4DE" stroke="#FFF4E3" stroke-width="0.8" />
+                <circle cx="53" cy="40" r="4.6" fill="#F3C6D3" stroke="#FFF4E3" stroke-width="0.8" />
+                <circle cx="63" cy="40" r="4.6" fill="#F3C6D3" stroke="#FFF4E3" stroke-width="0.8" />
+                <circle cx="58" cy="39" r="3.4" fill="#E6C785" />
+              </g>
+            </svg>
+            <span class="alcove-lbl">Watering Can</span>
+          </button>
+
+          <!-- Garden Flower 2 of 3 -->
+          <button type="button" class="alcove-btn" data-garden-flower="2" aria-label="Twilight courtyard flower">
+            <svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
+              <path d="M32 56 L32 34" stroke="#7BA679" stroke-width="2.4" stroke-linecap="round" />
+              <ellipse cx="25" cy="47" rx="6" ry="3" transform="rotate(-28 25 47)" fill="#7BA679" />
+              <ellipse cx="39" cy="45" rx="6" ry="3" transform="rotate(28 39 45)" fill="#7BA679" />
+              <g fill="#F3C6D3" stroke="#E6C785" stroke-width="1">
+                <circle cx="32" cy="18" r="8" /><circle cx="43" cy="26" r="8" /><circle cx="39" cy="38" r="8" />
+                <circle cx="25" cy="38" r="8" /><circle cx="21" cy="26" r="8" />
+              </g>
+              <circle cx="32" cy="28" r="6" fill="#E6C785" />
+            </svg>
+            <span class="alcove-lbl">Twilight Blossom</span>
+          </button>
+        </div>
+
+        <!-- Hidden Golden Flower (Appears once all 3 Garden Flowers are tapped) -->
+        <button id="goldenFlowerBtn" type="button" class="golden-flower-slot" aria-label="Open Hidden Golden Flower">
+          <span style="font-size:22px;">🌷</span>
+          <span>A Hidden Golden Flower Bloomed ✨ Tap to Open</span>
+        </button>
+
+        <!-- Whispering Leaf 2 of 5 -->
+        <div class="courtyard-border-leaf">
+          <button type="button" class="floating-charm" data-leaf="1" aria-label="Whispering leaf">
+            <svg viewBox="0 0 36 36" width="24" height="24" aria-hidden="true">
+              <path d="M6 28 C8 12, 20 6, 30 8 C28 20, 20 30, 6 28 Z" fill="#9BB59B" stroke="#E6C785" stroke-width="1.1" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button id="toScreen3Btn" type="button" class="garden-cta-btn">Open Today's Letter →</button>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SCREEN 3 — THE LETTER (`3 • Letter`)                              -->
+    <!-- ================================================================= -->
+    <section id="screen3" data-screen="3" class="screen-view">
+      <!-- Stage A: Tactile Wax-Sealed Envelope -->
+      <div id="envelopeStage" class="envelope-stage">
+        <h2 class="env-heading">Chapter 09 Letter</h2>
+        <p class="env-sub">Sealed with pressed lavender &amp; soft gold</p>
+
+        <div id="waxEnvelope" class="wax-envelope" role="button" tabindex="0" aria-label="Tap to break the seal">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;" viewBox="0 0 356 234" preserveAspectRatio="none">
+            <polygon points="0,0 178,118 0,234" fill="rgba(255,244,227,0.46)" />
+            <polygon points="356,0 178,118 356,234" fill="rgba(185,164,222,0.22)" />
+            <polygon points="0,234 178,108 356,234" fill="rgba(255,244,227,0.88)" stroke="#E6C785" stroke-width="1.6" />
+          </svg>
+          <div class="env-flap">
+            <svg viewBox="0 0 356 120" width="100%" height="100%" preserveAspectRatio="none">
+              <polygon points="2,2 354,2 178,116" fill="#EDE5FA" stroke="#E6C785" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="env-seal">
+            <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+              <path d="M24 24 C15 11, 5 15, 8 24 C10 28, 18 27, 24 25 Z" fill="#FFF4E3" stroke="#302440" stroke-width="0.8" />
+              <path d="M24 24 C33 11, 43 15, 40 24 C38 28, 30 27, 24 25 Z" fill="#FFF4E3" stroke="#302440" stroke-width="0.8" />
+              <path d="M24 25 C17 28, 12 34, 16 37 C20 39, 23 32, 24 26 Z" fill="#F3C6D3" />
+              <path d="M24 25 C31 28, 36 34, 32 37 C28 39, 25 32, 24 26 Z" fill="#F3C6D3" />
+            </svg>
+          </div>
+          <div class="env-label">Tap to break the seal 💌</div>
+        </div>
+      </div>
+
+      <!-- Stage B: Uninterrupted Watercolor-Parchment Letter with Sentence-Ending Easter Eggs -->
+      <div id="letterContainer" class="letter-container">
+        <article class="letter-paper">
+          <h2 class="letter-h2">Chapter 09 — The Little Things I Adore 🦋</h2>
+          <p class="letter-date">11th December 2026 — Ten days until eighteen.</p>
+
+          <div class="letter-body">
+            <p>Anddd, we're officially in the final ten-day countdown! 🥹💖✨️</p>
+            <p>Just ten more days until you turn eighteen, Miss Jagriti!</p>
+            <p>Today's little chapter is dedicated to all those tiny, ordinary yet wonderful things that make you so uniquely YOU.</p>
+            <p>You know, there are so many little things about you that I notice but don't always express.</p>
+            <p>The way you get excited while telling me something, those unexpected little giggles in between your sentences, your endless conversations, your soft voice, and the way you suddenly become Miss Teacher whenever I do something stupid. 😝</p>
+            <p>And how could I forget those conversations that begin with one simple topic and somehow end up covering ten completely unrelated things? 😂💖<button type="button" class="inline-egg-btn" data-leaf="2" aria-label="Whispering leaf">🍃</button></p>
+            <p>Please never lose that talkative side of yours. I appreciate hearing about your day, your random thoughts, your little complaints, your excitement and even the things you consider too ordinary to share.</p>
+            <p>And then there's Chef Jagriti, Miss Teacher, Miss Beautiful, the caring mumma of Tuktuk, Khichdi, Motu and Tinny, and all those different little versions of yourself that make you such an interesting person. 🥰<button id="inlineButterflyBtn" type="button" class="inline-egg-btn inline-bf-shimmer" aria-label="Shimmering butterfly">🦋</button></p>
+            <p>Each of them deserves to be appreciated.</p>
+            <p>Sometimes, the most meaningful things about a person aren't the extraordinary things they do, but the little ways in which they make an ordinary day feel different.</p>
+            <p>And I wish I had expressed my appreciation for those things more often.</p>
+            <p>I know there have been moments when I noticed something wonderful about you but kept it inside my head instead of actually telling you.</p>
+            <p>That's something I genuinely want to improve.</p>
+            <p>Because appreciation shouldn't be reserved for birthdays, special occasions or beautifully written letters. It should be expressed on random Tuesdays, during ordinary conversations and even on the most uneventful days. 💌<button type="button" class="inline-egg-btn" data-garden-flower="3" aria-label="Garden tulip">🌷</button></p>
+            <p>And now that you're just ten days away from stepping into another chapter of your life, there's something I want you to remember.</p>
+            <p>Turning eighteen doesn't mean you suddenly need to have everything figured out.</p>
+            <p>You're allowed to be silly.<br />You're allowed to be confused.<br />You're allowed to make mistakes, discover new interests, change your mind and take your time.</p>
+            <p>Growing older doesn't mean leaving behind the little things that bring you happiness.</p>
+            <p>Keep getting excited about your favourite food. Keep having those endless conversations. Keep spending time with your adorable babies. Keep being curious about the world around you.<button type="button" class="inline-egg-btn" data-leaf="3" aria-label="Whispering leaf">🍃</button></p>
+            <p>And most importantly, keep discovering the person you want to become. 🧿💖<button id="diaryFlowerBtn" type="button" class="inline-egg-btn" aria-label="Hidden diary lavender flower">🌸<span id="diaryDots" class="diary-dots" aria-hidden="true"><span class="diary-dot"></span><span class="diary-dot"></span><span class="diary-dot"></span></span></button></p>
+
+            <hr class="letter-hairline" />
+
+            <h3 class="secret-intro-heading">And now, a tiny little secret... 🤫</h3>
+            <p>Today's garden is slightly different from all the previous chapters.</p>
+            <p>Something new has quietly found its way into your little birthday journey.</p>
+            <p>Perhaps the butterflies are keeping secrets.</p>
+            <p>Perhaps the flowers have something to tell you.</p>
+            <p>Perhaps the moon knows more than it's letting on.</p>
+            <p>Or perhaps your little mailbox has received another mysterious delivery. 😝💌</p>
+            <p>There might even be something hidden somewhere you wouldn't normally think of looking.</p>
+            <p>But I'm not going to spoil everything for you. Hehehe. ✨️</p>
+            <p>Take your time, wander around, and enjoy discovering the little things.</p>
+            <p>After all, that's what today's chapter is all about.</p>
+            <p>Happy ten days until eighteen, Miss Jagriti! 🥹💖🦋🧿✨️</p>
+            <p>May the remaining ten days bring you ten more reasons to smile and countless little moments worth remembering.</p>
+          </div>
+
+          <!-- 5-Tap Secret Signature -->
+          <div>
+            <button id="secretSignature" type="button" class="secret-signature" aria-label="Devanshu's signature">— Devanshu ♡</button>
+          </div>
+
+          <p class="ps-line"><strong>P.S.</strong> Not everything in this garden is there merely for decoration. Some things might need a little attention, some might need a little patience, and some might be hiding something rather special. 😝</p>
+          <p class="ps-line"><strong>P.P.S.</strong> Something you discover today might become much more meaningful on the 21st of December. But that's all I'm telling you for now. 🤫🦋💌</p>
+        </article>
+
+        <!-- Restored Heartbeat Button (Does NOT count toward 0/9) -->
+        <div class="heartbeat-zone">
+          <div class="heartbeat-stage">
+            <div id="hbRipple1" class="hb-ripple" aria-hidden="true"></div>
+            <div id="hbRipple2" class="hb-ripple" aria-hidden="true"></div>
+            <button id="heartbeatEmblem" type="button" class="heartbeat-emblem" aria-label="Hold or tap to feel my heartbeat">
+              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+                <path d="M18 30.5 C18 30.5 5 22.3 5 13.3 C5 8.6 8.7 5 13.1 5 C15.5 5 17.2 6.5 18 8.3 C18.8 6.5 20.5 5 22.9 5 C27.3 5 31 8.6 31 13.3 C31 22.3 18 30.5 18 30.5 Z" fill="#FFF4E3" />
+              </svg>
+            </button>
+          </div>
+          <span class="heartbeat-caption">Hold or tap to feel my heartbeat 💗</span>
+          <div id="heartbeatWhisperCard" class="heartbeat-whisper-card">
+            “Sometimes, the smallest moments become the most precious memories. 💖”
+          </div>
+        </div>
+
+        <button id="toScreen4Btn" type="button" class="garden-cta-btn">View Today's Keepsakes →</button>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SCREEN 4 — TODAY'S KEEPSAKES (`4 • Keepsakes`)                    -->
+    <!-- ================================================================= -->
+    <section id="screen4" data-screen="4" class="screen-view">
+      <div class="pavilion-header">
+        <svg class="pavilion-crest" viewBox="0 0 120 66" aria-hidden="true">
+          <path d="M66 10 C50 12, 42 26, 46 40 C50 52, 63 58, 76 53 C66 60, 50 59, 41 49 C32 39, 34 22, 46 13 C53 8, 60 8, 66 10 Z" fill="#E6C785" />
+          <path d="M22 50 Q48 44 60 36 Q74 44 98 50" fill="none" stroke="#B9A4DE" stroke-width="1.6" stroke-linecap="round" />
+          <ellipse cx="36" cy="44" rx="3" ry="6" transform="rotate(-35 36 44)" fill="#B9A4DE" />
+          <ellipse cx="84" cy="44" rx="3" ry="6" transform="rotate(35 84 44)" fill="#F3C6D3" />
+          <circle cx="80" cy="20" r="2" fill="#FFF4E3" />
+          <circle cx="32" cy="24" r="1.6" fill="#E6C785" />
+        </svg>
+        <span class="eyebrow-pill">Chapter 09 • Ten Days Until Eighteen</span>
+        <h2 class="screen-title" style="margin-top:6px;">Today's Little Keepsakes ✨</h2>
+      </div>
+
+      <!-- 2-Column Editorial Keepsake Grid -->
+      <div class="editorial-grid">
+        <div class="ed-card ed-card-promise">
+          <h3>Today's little promise 💌</h3>
+          <p>To make more effort to notice the little things, listen attentively, express my appreciation and make my actions reflect my words.</p>
+          <p>Because sometimes, the smallest gestures can mean more than the longest letters.</p>
+        </div>
+
+        <div class="ed-card ed-card-wish">
+          <h3>Today's little wish ✨️</h3>
+          <p>I wish that your eighteenth year is filled with countless little moments of happiness.</p>
+          <p>Unexpected good news, peaceful evenings, delicious food, uncontrollable giggles, little achievements, beautiful memories and plenty of time with your adorable babies. 🐾🥰</p>
+          <p>May you find happiness even on the days when nothing particularly extraordinary happens.</p>
+        </div>
+
+        <div class="ed-card ed-card-remind">
+          <h3>Today's little reminder 🦋</h3>
+          <p>A butterfly doesn't need to know how beautiful its wings are to continue flying.</p>
+          <p>Similarly, you don't need someone else's approval to recognise your own worth.</p>
+          <p>Never forget to appreciate yourself, your efforts, your progress and the person you're becoming.</p>
+        </div>
+
+        <div class="ed-card ed-card-mission">
+          <h3>Today's little mission 🌷</h3>
+          <p>Think of three little things about yourself that you're genuinely proud of.</p>
+          <p>Not something someone else appreciates about you, but something YOU appreciate about yourself.</p>
+          <p>And whenever you're having a difficult day, try to remember those three things. 💖</p>
+
+          <!-- Optional 3-Bloom Pride Garden -->
+          <div class="pride-garden" aria-label="Optional three proud things garden">
+            <div class="pride-row">
+              <button type="button" class="pride-bud-btn" data-bud="0" aria-label="Bloom bud 1">🌱</button>
+              <input type="text" class="pride-input" data-pride-idx="0" placeholder="1. One little thing I'm proud of…" maxlength="80" />
+            </div>
+            <div class="pride-row">
+              <button type="button" class="pride-bud-btn" data-bud="1" aria-label="Bloom bud 2">🌱</button>
+              <input type="text" class="pride-input" data-pride-idx="1" placeholder="2. Another thing I love about me…" maxlength="80" />
+            </div>
+            <div class="pride-row">
+              <button type="button" class="pride-bud-btn" data-bud="2" aria-label="Bloom bud 3">🌱</button>
+              <input type="text" class="pride-input" data-pride-idx="2" placeholder="3. One more quiet win…" maxlength="80" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dreamy Twilight Closing Vignette Card -->
+      <div class="closing-vignette">
+        <p class="closing-handwritten">
+          Ten days until eighteen, Miss Jagriti — keep noticing the quiet magic in every ordinary little moment. 🦋💖<button type="button" class="inline-egg-btn" data-leaf="4" aria-label="Whispering leaf">🍃</button>
+        </p>
+
+        <div class="closing-action-row">
+          <button id="keepsakesMemoryBtn" type="button" class="memory-open-btn">🦋 Open Memory Box</button>
+          <a href="../index.html" class="garden-cta-btn">← Back to our chapters</a>
+        </div>
+
+        <button id="finalStarSealBtn" type="button" class="final-star-seal" aria-label="Twilight star emblem">✦</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom 4-Screen Stepper -->
+  <nav class="bottom-stepper" aria-label="Chapter screens">
+    <button id="prevScreenBtn" type="button" class="step-arrow-btn" aria-label="Previous screen" disabled>‹</button>
+    <button type="button" class="stepper-btn active" data-goto="1">1 • Intro</button>
+    <button type="button" class="stepper-btn" data-goto="2">2 • Garden</button>
+    <button type="button" class="stepper-btn" data-goto="3">3 • Letter</button>
+    <button type="button" class="stepper-btn" data-goto="4">4 • Keepsakes</button>
+    <button id="nextScreenBtn" type="button" class="step-arrow-btn" aria-label="Next screen">›</button>
+  </nav>
+
+  <!-- Shared Discovery Modal -->
+  <div id="noteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Garden Discovery">
+    <div class="modal-card">
+      <button id="noteModalCloseX" type="button" class="modal-close-x" aria-label="Close">×</button>
+      <div id="noteModalIcon" style="font-size:34px; margin-bottom:6px;">🦋</div>
+      <p id="noteModalKicker" class="modal-kicker">Garden Discovery</p>
+      <h3 id="noteModalTitle" class="modal-title"></h3>
+      <p id="noteModalText" class="modal-text"></p>
+      <button id="noteModalBtn" type="button" class="modal-btn">Keep Close 💖</button>
+    </div>
+  </div>
+
+  <!-- Spoiler-Free 0/9 Easter Egg Discovery Modal -->
+  <div id="eggProgressModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Chapter 09 Discoveries">
+    <div class="modal-card" style="max-width:360px;">
+      <button id="eggModalCloseX" type="button" class="modal-close-x" aria-label="Close">×</button>
+      <p class="modal-kicker">✦ Chapter 09 Secrets</p>
+      <h3 id="eggModalTitle" class="modal-title">0 of 9 Discovered</h3>
+      <div id="eggOrbGrid" class="orb-grid"></div>
+      <p class="modal-text" style="font-size:14.5px; margin-bottom:14px;">Wander softly through all four screens — little secrets are tucked away without clues. ✨</p>
+      <button id="eggModalDoneBtn" type="button" class="modal-btn">Keep Exploring 🦋</button>
+    </div>
+  </div>
+
+  <!-- Permanent Memory Box Modal (<section data-memory-box>) -->
+  <div id="memoryBoxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Memory Box">
+    <div class="modal-card" style="max-width:430px;">
+      <button id="memoryModalCloseX" type="button" class="modal-close-x" aria-label="Close">×</button>
+      <p class="modal-kicker">🦋 Keepsake Collection</p>
+      <h3 class="modal-title">Memory Box</h3>
+      <section data-memory-box id="memoryBoxContainer"></section>
+      <button id="memoryModalDoneBtn" type="button" class="modal-btn" style="margin-top:8px;">Return to Chapter ✨</button>
+    </div>
+  </div>
+
+  <!-- Soft Floating Toast -->
+  <div id="gardenToast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if (window.__day9FinalInit) return;
+      window.__day9FinalInit = true;
+
+      function initDay9() {
+        const DAY_NUM = 9;
+        const EGGS_KEY = 'bday18_day9_eggs_v1';
+        const MISSION_KEY = 'bday18_day9_mission_v1';
+        const DIARY_NOTE = 'Never underestimate the beauty of the little things that make you who you are.';
+        const COLLECTIBLE_ICON = '🦋';
+        const COLLECTIBLE_TITLE = 'The Lavender Butterfly';
+
+        // Exact 9 unique Day 9 Easter Egg IDs
+        const DAY9_EGGS = [
+          'lavender-butterfly',
+          'hidden-diary',
+          'lavender-mailbox',
+          'firefly-jar',
+          'golden-flower',
+          'whispering-leaves',
+          'sleepy-moon',
+          'magical-watering-can',
+          'secret-signature'
+        ];
+        const TOTAL_EGGS = DAY9_EGGS.length;
+
+        const $ = (id) => document.getElementById(id);
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const timers = [];
+        const addTimer = (id) => { timers.push(id); return id; };
+
+        // =====================================================================
+        // 1. SAFE STORAGE & MEMORY BOX BRIDGE (NO FALSE SUCCESS NOTIFICATIONS)
+        // =====================================================================
+        const StorageBridge = (function () {
+          function canPersist() {
+            try {
+              const p = '__day9_probe__';
+              window.localStorage.setItem(p, '1');
+              window.localStorage.removeItem(p);
+              return true;
+            } catch (e) { return false; }
+          }
+
+          function loadState() {
+            const def = {
+              envOpen: false,
+              flowers: [],
+              leaves: [],
+              watered: false,
+              mailbox: false,
+              diaryFound: false,
+              sigFound: false,
+              eggs: [],
+              allNineCelebrated: false
+            };
+            if (!canPersist()) return def;
+            try {
+              const raw = window.localStorage.getItem(EGGS_KEY);
+              if (raw) {
+                const parsed = JSON.parse(raw) || {};
+                const merged = Object.assign(def, parsed);
+                merged.eggs = Array.isArray(merged.eggs) ? merged.eggs.filter((id) => DAY9_EGGS.includes(id)) : [];
+                return merged;
+              }
+            } catch (e) {}
+            return def;
+          }
+
+          const state = loadState();
+          function saveState() {
+            if (!canPersist()) return;
+            try { window.localStorage.setItem(EGGS_KEY, JSON.stringify(state)); } catch (e) {}
+          }
+
+          function isCollectedDay9() {
+            try {
+              if (window.MemoryBox && typeof window.MemoryBox.isCollected === 'function') return Boolean(window.MemoryBox.isCollected(DAY_NUM));
+              if (typeof window.isCollected === 'function') return Boolean(window.isCollected(DAY_NUM));
+            } catch (e) {}
+            return false;
+          }
+
+          function isDiarySavedDay9() {
+            try {
+              if (window.MemoryBox && typeof window.MemoryBox.isDiarySaved === 'function') return Boolean(window.MemoryBox.isDiarySaved(DAY_NUM));
+              const list = getDiariesSafe();
+              return list.some((n) => Number(n.day) === DAY_NUM);
+            } catch (e) {}
+            return false;
+          }
+
+          function reconcileWithMemoryBox() {
+            let changed = false;
+            if (isCollectedDay9() && !state.eggs.includes('lavender-butterfly')) {
+              state.eggs.push('lavender-butterfly');
+              changed = true;
+            }
+            if ((isDiarySavedDay9() || state.diaryFound) && !state.eggs.includes('hidden-diary')) {
+              state.eggs.push('hidden-diary');
+              state.diaryFound = true;
+              changed = true;
+            }
+            if (changed) saveState();
+          }
+
+          function recordEgg(id) {
+            if (!DAY9_EGGS.includes(id)) return false;
+            const isNew = !state.eggs.includes(id);
+            if (isNew) {
+              state.eggs.push(id);
+              saveState();
+            }
+            if (canPersist()) {
+              try {
+                const mb = window.MemoryBox, sh = window.Shared;
+                if (mb && typeof mb.recordEasterEgg === 'function') mb.recordEasterEgg(DAY_NUM, id);
+                else if (mb && typeof mb.saveEasterEgg === 'function') mb.saveEasterEgg(DAY_NUM, id);
+                else if (mb && typeof mb.trackEasterEgg === 'function') mb.trackEasterEgg(DAY_NUM, id);
+                else if (sh && typeof sh.recordEasterEgg === 'function') sh.recordEasterEgg(DAY_NUM, id);
+                else if (typeof window.recordEasterEgg === 'function') window.recordEasterEgg(DAY_NUM, id);
+              } catch (e) {}
+            }
+            return isNew;
+          }
+
+          function collectDay9() {
+            if (!canPersist()) return { saved: false, duplicate: false };
+            if (isCollectedDay9()) return { saved: false, duplicate: true };
+            try {
+              let ok = false;
+              if (window.MemoryBox && typeof window.MemoryBox.saveCollectible === 'function') {
+                ok = Boolean(window.MemoryBox.saveCollectible(DAY_NUM, COLLECTIBLE_ICON, COLLECTIBLE_TITLE));
+              } else if (typeof window.saveCollectible === 'function') {
+                ok = Boolean(window.saveCollectible(DAY_NUM, COLLECTIBLE_ICON, COLLECTIBLE_TITLE));
+              }
+              if (ok) {
+                if (window.MemoryBox && typeof window.MemoryBox.showMemoryCollected === 'function') window.MemoryBox.showMemoryCollected();
+                else if (typeof window.showMemoryCollected === 'function') window.showMemoryCollected();
+                if (window.MemoryBox && typeof window.MemoryBox.playMemorySound === 'function') window.MemoryBox.playMemorySound();
+                return { saved: true, duplicate: false };
+              }
+            } catch (e) {}
+            return { saved: false, duplicate: false };
+          }
+
+          function saveDiaryDay9() {
+            if (!canPersist()) return false;
+            try {
+              if (window.MemoryBox && typeof window.MemoryBox.saveDiary === 'function') return Boolean(window.MemoryBox.saveDiary(DAY_NUM, DIARY_NOTE));
+              if (typeof window.saveDiary === 'function') return Boolean(window.saveDiary(DAY_NUM, DIARY_NOTE));
+            } catch (e) {}
+            return false;
+          }
+
+          function getCollectiblesSafe() {
+            try {
+              if (window.MemoryBox && typeof window.MemoryBox.getCollectibles === 'function') return window.MemoryBox.getCollectibles() || [];
+              if (typeof window.getCollectibles === 'function') return window.getCollectibles() || [];
+            } catch (e) {}
+            return [];
+          }
+
+          function getDiariesSafe() {
+            try {
+              if (window.MemoryBox && typeof window.MemoryBox.getDiaryNotes === 'function') return window.MemoryBox.getDiaryNotes() || [];
+              if (typeof window.getDiaryNotes === 'function') return window.getDiaryNotes() || [];
+            } catch (e) {}
+            return [];
+          }
+
+          reconcileWithMemoryBox();
+
+          return { canPersist, state, saveState, recordEgg, isCollectedDay9, collectDay9, saveDiaryDay9, getCollectiblesSafe, getDiariesSafe };
+        })();
+
+        // =====================================================================
+        // 2. TOAST & MODALS + UPPER-RIGHT 0/9 COUNTER
+        // =====================================================================
+        const gardenToast = $('gardenToast');
+        const noteModal = $('noteModal');
+        const eggProgressModal = $('eggProgressModal');
+        const memoryBoxModal = $('memoryBoxModal');
+        const eggCounterBtn = $('eggCounterBtn');
+        const eggCounterText = $('eggCounterText');
+        let toastTimer = null;
+        let pendingAllNine = false;
+
+        function showToast(msg, ms) {
+          if (!gardenToast) return;
+          gardenToast.textContent = msg;
+          gardenToast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => gardenToast.classList.remove('show'), ms || 3200);
+        }
+
+        function openNoteModal(icon, kicker, title, text) {
+          $('noteModalIcon').textContent = icon || '🦋';
+          $('noteModalKicker').textContent = kicker || 'Garden Discovery';
+          $('noteModalTitle').textContent = title || '';
+          $('noteModalText').textContent = text || '';
+          noteModal.classList.add('open');
+        }
+
+        function celebrateAllNine() {
+          StorageBridge.state.allNineCelebrated = true;
+          StorageBridge.saveState();
+          launchConfetti(85);
+          openNoteModal(
+            '🦋',
+            'All 9 Secrets Found ✨',
+            'Miss Detective!',
+            "Look at you, Miss Detective! 😝💖 You've discovered every little secret in today's chapter. 🦋✨️"
+          );
+        }
+
+        function closeModals() {
+          const wasNoteOpen = noteModal.classList.contains('open');
+          noteModal.classList.remove('open');
+          eggProgressModal.classList.remove('open');
+          memoryBoxModal.classList.remove('open');
+          if (wasNoteOpen && pendingAllNine) {
+            pendingAllNine = false;
+            addTimer(setTimeout(celebrateAllNine, 260));
+          }
+        }
+
+        $('noteModalCloseX').addEventListener('click', closeModals);
+        $('noteModalBtn').addEventListener('click', closeModals);
+        noteModal.addEventListener('click', (e) => { if (e.target === noteModal) closeModals(); });
+        $('eggModalCloseX').addEventListener('click', closeModals);
+        $('eggModalDoneBtn').addEventListener('click', closeModals);
+        eggProgressModal.addEventListener('click', (e) => { if (e.target === eggProgressModal) closeModals(); });
+        $('memoryModalCloseX').addEventListener('click', closeModals);
+        $('memoryModalDoneBtn').addEventListener('click', closeModals);
+        memoryBoxModal.addEventListener('click', (e) => { if (e.target === memoryBoxModal) closeModals(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModals(); });
+
+        function syncEggCounterUI(justIncreased) {
+          const count = StorageBridge.state.eggs.length;
+          eggCounterText.textContent = `${count}/${TOTAL_EGGS}`;
+          eggCounterBtn.classList.toggle('complete', count >= TOTAL_EGGS);
+
+          if (justIncreased) {
+            eggCounterBtn.classList.remove('bump');
+            void eggCounterBtn.offsetWidth;
+            eggCounterBtn.classList.add('bump');
+            const r = eggCounterBtn.getBoundingClientRect();
+            burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 12);
+
+            if (count >= TOTAL_EGGS && !StorageBridge.state.allNineCelebrated) {
+              if (noteModal.classList.contains('open')) pendingAllNine = true;
+              else addTimer(setTimeout(celebrateAllNine, 550));
+            }
+          }
+        }
+
+        function trackUniqueEgg(id) {
+          const isNew = StorageBridge.recordEgg(id);
+          if (isNew) syncEggCounterUI(true);
+          return isNew;
+        }
+
+        eggCounterBtn.addEventListener('click', () => {
+          const count = StorageBridge.state.eggs.length;
+          $('eggModalTitle').textContent = `${count} of ${TOTAL_EGGS} Discovered`;
+          let html = '';
+          for (let i = 0; i < TOTAL_EGGS; i++) {
+            const lit = i < count;
+            html += `<div class="star-orb ${lit ? 'lit' : ''}" aria-hidden="true">${lit ? '✦' : '✧'}</div>`;
+          }
+          $('eggOrbGrid').innerHTML = html;
+          eggProgressModal.classList.add('open');
+        });
+
+        // =====================================================================
+        // 3. 4-SCREEN CONSECUTIVE NAVIGATION (Intro -> Garden -> Letter -> Keepsakes)
+        // =====================================================================
+        const screens = { 1: $('screen1'), 2: $('screen2'), 3: $('screen3'), 4: $('screen4') };
+        const stepperBtns = document.querySelectorAll('.stepper-btn');
+        const prevScreenBtn = $('prevScreenBtn');
+        const nextScreenBtn = $('nextScreenBtn');
+        let currentScreen = 1;
+
+        function clearTransientFx() {
+          fxFireflies = [];
+          if (jarBtn) jarBtn.classList.remove('jar-open');
+          jarBusy = false;
+        }
+
+        function goToScreen(num) {
+          if (num < 1 || num > 4 || num === currentScreen) return;
+          clearTransientFx();
+          const prev = screens[currentScreen], next = screens[num];
+          if (!prev || !next) return;
+          prev.classList.remove('visible');
+          addTimer(setTimeout(() => {
+            prev.classList.remove('active');
+            next.classList.add('active');
+            void next.offsetWidth;
+            next.classList.add('visible');
+            currentScreen = num;
+            stepperBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.goto) === num));
+            prevScreenBtn.disabled = num === 1;
+            nextScreenBtn.disabled = num === 4;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }, 190));
+        }
+
+        stepperBtns.forEach((b) => b.addEventListener('click', () => goToScreen(Number(b.dataset.goto))));
+        prevScreenBtn.addEventListener('click', () => goToScreen(currentScreen - 1));
+        nextScreenBtn.addEventListener('click', () => goToScreen(currentScreen + 1));
+        $('toScreen2Btn').addEventListener('click', () => goToScreen(2));
+        $('toScreen3Btn').addEventListener('click', () => goToScreen(3));
+        $('toScreen4Btn').addEventListener('click', () => goToScreen(4));
+
+        // =====================================================================
+        // 4. USER-CONTROLLED MUSIC PLAYER (./msc_9.mp3 + ./music.mp3 FALLBACK)
+        // =====================================================================
+        const chapterAudio = $('chapterAudio');
+        const musicToggleBtn = $('musicToggleBtn');
+        let isMusicPlaying = false;
+        let audioMissing = false;
+
+        if (chapterAudio) {
+          chapterAudio.addEventListener('error', () => {
+            audioMissing = true;
+            isMusicPlaying = false;
+            musicToggleBtn.classList.remove('playing');
+            musicToggleBtn.setAttribute('aria-pressed', 'false');
+          });
+        }
+
+        musicToggleBtn.addEventListener('click', () => {
+          if (!chapterAudio || audioMissing) {
+            showToast('Place msc_9.mp3 in day9/ to play Valentine by Laufey 🎶');
+            return;
+          }
+          if (isMusicPlaying) {
+            try { chapterAudio.pause(); } catch (e) {}
+            isMusicPlaying = false;
+            musicToggleBtn.classList.remove('playing');
+            musicToggleBtn.setAttribute('aria-pressed', 'false');
+          } else {
+            try {
+              chapterAudio.volume = 0.72;
+              const p = chapterAudio.play();
+              if (p && typeof p.then === 'function') {
+                p.then(() => {
+                  isMusicPlaying = true;
+                  musicToggleBtn.classList.add('playing');
+                  musicToggleBtn.setAttribute('aria-pressed', 'true');
+                  showToast('Playing Valentine • Laufey 🎶');
+                }).catch(() => showToast('Place msc_9.mp3 in day9/ to play Valentine by Laufey 🎶'));
+              }
+            } catch (e) { showToast('Place msc_9.mp3 in day9/ to play Valentine by Laufey 🎶'); }
+          }
+        });
+
+        // =====================================================================
+        // 5. AMBIENT CANVAS & FX CANVAS (SPARKLES, FIREFLY "18", CONFETTI)
+        // =====================================================================
+        const ambCanvas = $('ambientCanvas'), ambCtx = ambCanvas ? ambCanvas.getContext('2d') : null;
+        const fxCanvas = $('fxCanvas'), fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+        let W = window.innerWidth, H = window.innerHeight;
+        let ambRaf = null, fxRaf = null, bfRaf = null;
+
+        function resizeCanvases() {
+          W = window.innerWidth; H = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          [[ambCanvas, ambCtx], [fxCanvas, fxCtx]].forEach(([cv, ct]) => {
+            if (!cv || !ct) return;
+            cv.width = Math.floor(W * dpr);
+            cv.height = Math.floor(H * dpr);
+            ct.setTransform(dpr, 0, 0, dpr, 0, 0);
+          });
+        }
+        resizeCanvases();
+        window.addEventListener('resize', resizeCanvases);
+
+        const ambPetals = [], ambStars = [], ambFireflies = [];
+        for (let i = 0; i < 16; i++) ambPetals.push({ x: Math.random() * W, y: Math.random() * H, vy: 0.34 + Math.random() * 0.4, vx: (Math.random() - 0.5) * 0.28, sz: 4 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.02, col: i % 2 ? 'rgba(243,198,211,0.45)' : 'rgba(185,164,222,0.5)' });
+        for (let i = 0; i < 40; i++) ambStars.push({ nx: Math.random(), ny: Math.random() * 0.72, r: 0.7 + Math.random() * 1.4, ph: Math.random() * Math.PI * 2, sp: 0.015 + Math.random() * 0.02 });
+        for (let i = 0; i < 18; i++) ambFireflies.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.3, ph: Math.random() * Math.PI * 2, r: 1.6 + Math.random() * 2 });
+
+        function tickAmbient() {
+          if (!ambCtx || prefersReduced || document.hidden) { ambRaf = null; return; }
+          ambCtx.clearRect(0, 0, W, H);
+          const isNight = document.body.classList.contains('night-mode');
+
+          for (let i = 0; i < ambStars.length; i++) {
+            const s = ambStars[i]; s.ph += s.sp;
+            ambCtx.fillStyle = '#FFF4E3';
+            ambCtx.globalAlpha = Math.max(0.06, (isNight ? 0.54 : 0.22) + Math.sin(s.ph) * (isNight ? 0.42 : 0.2));
+            ambCtx.beginPath(); ambCtx.arc(s.nx * W, s.ny * H, s.r, 0, Math.PI * 2); ambCtx.fill();
+          }
+          ambCtx.globalAlpha = 1;
+          for (let i = 0; i < ambPetals.length; i++) {
+            const p = ambPetals[i]; p.y += p.vy; p.x += p.vx + Math.sin(p.r) * 0.2; p.r += p.vr;
+            if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
+            ambCtx.save(); ambCtx.translate(p.x, p.y); ambCtx.rotate(p.r); ambCtx.fillStyle = p.col;
+            ambCtx.beginPath(); ambCtx.ellipse(0, 0, p.sz, p.sz * 0.52, 0, 0, Math.PI * 2); ambCtx.fill(); ambCtx.restore();
+          }
+          for (let i = 0; i < ambFireflies.length; i++) {
+            const f = ambFireflies[i]; f.x += f.vx; f.y += f.vy; f.ph += 0.03;
+            if (f.x < 0) f.x = W; if (f.x > W) f.x = 0; if (f.y < 0) f.y = H; if (f.y > H) f.y = 0;
+            ambCtx.save(); ambCtx.globalAlpha = (isNight ? 0.55 : 0.24) + (Math.sin(f.ph) + 1) * 0.24;
+            ambCtx.fillStyle = '#E6C785'; ambCtx.beginPath(); ambCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ambCtx.fill(); ambCtx.restore();
+          }
+          ambRaf = requestAnimationFrame(tickAmbient);
+        }
+        if (!prefersReduced) ambRaf = requestAnimationFrame(tickAmbient);
+
+        const fxSparks = [];
+        let fxFireflies = [];
+        const fxConfetti = [];
+
+        function ensureFxLoop() {
+          if (fxRaf || !fxCtx || prefersReduced) return;
+          function tickFx() {
+            fxCtx.clearRect(0, 0, W, H);
+            for (let i = fxSparks.length - 1; i >= 0; i--) {
+              const s = fxSparks[i]; s.x += s.vx; s.y += s.vy; s.vx *= 0.95; s.vy *= 0.95; s.life -= s.dec;
+              if (s.life <= 0) { fxSparks.splice(i, 1); continue; }
+              fxCtx.save(); fxCtx.globalAlpha = s.life; fxCtx.fillStyle = s.col;
+              fxCtx.beginPath(); fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); fxCtx.fill(); fxCtx.restore();
+            }
+            for (let i = fxFireflies.length - 1; i >= 0; i--) {
+              const f = fxFireflies[i];
+              f.x += (f.tx - f.x) * f.ease;
+              f.y += (f.ty - f.y) * f.ease;
+              f.alpha += (f.tAlpha - f.alpha) * 0.08;
+              if (f.alpha < 0.02 && f.tAlpha === 0) { fxFireflies.splice(i, 1); continue; }
+              fxCtx.save();
+              fxCtx.globalAlpha = Math.max(0, Math.min(1, f.alpha));
+              const grad = fxCtx.createRadialGradient(f.x, f.y, 0.5, f.x, f.y, f.r * 2.8);
+              grad.addColorStop(0, '#FFFDF5'); grad.addColorStop(0.45, '#E6C785'); grad.addColorStop(1, 'rgba(230,199,133,0)');
+              fxCtx.fillStyle = grad; fxCtx.beginPath(); fxCtx.arc(f.x, f.y, f.r * 2.8, 0, Math.PI * 2); fxCtx.fill();
+              fxCtx.restore();
+            }
+            for (let i = fxConfetti.length - 1; i >= 0; i--) {
+              const c = fxConfetti[i];
+              c.x += c.vx; c.y += c.vy; c.vy += 0.06; c.r += c.vr; c.life -= 0.008;
+              if (c.life <= 0 || c.y > H + 20) { fxConfetti.splice(i, 1); continue; }
+              fxCtx.save(); fxCtx.translate(c.x, c.y); fxCtx.rotate(c.r);
+              fxCtx.globalAlpha = Math.min(1, c.life * 1.4); fxCtx.fillStyle = c.col;
+              fxCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); fxCtx.restore();
+            }
+            if (fxSparks.length || fxFireflies.length || fxConfetti.length) fxRaf = requestAnimationFrame(tickFx);
+            else fxRaf = null;
+          }
+          fxRaf = requestAnimationFrame(tickFx);
+        }
+
+        function burstSparkles(x, y, count) {
+          if (prefersReduced) return;
+          const cols = ['#E6C785', '#FFF4E3', '#F3C6D3', '#B9A4DE'];
+          for (let i = 0; i < (count || 14); i++) {
+            const a = Math.random() * Math.PI * 2, sp = 1 + Math.random() * 3.4;
+            fxSparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.6, r: 1.8 + Math.random() * 2.4, life: 1, dec: 0.022 + Math.random() * 0.012, col: cols[i % cols.length] });
+          }
+          ensureFxLoop();
+        }
+
+        function launchConfetti(count) {
+          if (prefersReduced) return;
+          const cols = ['#B9A4DE', '#F3C6D3', '#E6C785', '#FFF4E3', '#D4A962'];
+          for (let i = 0; i < (count || 75); i++) {
+            fxConfetti.push({
+              x: W * (0.1 + Math.random() * 0.8),
+              y: -14 - Math.random() * 140,
+              vx: (Math.random() - 0.5) * 2.6,
+              vy: 1.4 + Math.random() * 2.4,
+              w: 6 + Math.random() * 4,
+              h: 4 + Math.random() * 4,
+              r: Math.random() * 6,
+              vr: (Math.random() - 0.5) * 0.14,
+              life: 1,
+              col: cols[i % cols.length]
+            });
+          }
+          ensureFxLoop();
+        }
+
+        // =====================================================================
+        // 6. SCREEN 3 — ENVELOPE, SENTENCE-ENDING CHARMS & HEARTBEAT BUTTON
+        // =====================================================================
+        const waxEnvelope = $('waxEnvelope');
+        const envelopeStage = $('envelopeStage');
+        const letterContainer = $('letterContainer');
+        let envOpened = false;
+
+        if (StorageBridge.state.envOpen) {
+          envOpened = true;
+          envelopeStage.style.display = 'none';
+          letterContainer.classList.add('open', 'visible');
+        }
+
+        function openEnvelope() {
+          if (envOpened) return;
+          envOpened = true;
+          StorageBridge.state.envOpen = true;
+          StorageBridge.saveState();
+          waxEnvelope.classList.add('opened');
+          const r = waxEnvelope.getBoundingClientRect();
+          burstSparkles(r.left + r.width / 2, r.top + r.height * 0.45, 22);
+          addTimer(setTimeout(() => {
+            envelopeStage.style.display = 'none';
+            letterContainer.classList.add('open');
+            void letterContainer.offsetWidth;
+            letterContainer.classList.add('visible');
+          }, 720));
+        }
+        waxEnvelope.addEventListener('click', openEnvelope);
+        waxEnvelope.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); } });
+
+        // Bonus Decorative Inline Butterfly 🦋 (Does NOT inflate 9/9 counter)
+        $('inlineButterflyBtn').addEventListener('click', (e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          e.currentTarget.classList.add('bloomed');
+          burstSparkles(r.left + r.width / 2, r.top, 12);
+          showToast('Every version of you is my favourite chapter. 🦋💖', 3600);
+        });
+
+        // Restored Heartbeat Button (Does NOT count toward 0/9)
+        const heartbeatEmblem = $('heartbeatEmblem');
+        const hbRipple1 = $('hbRipple1');
+        const hbRipple2 = $('hbRipple2');
+        const heartbeatVignette = $('heartbeatVignette');
+        const heartbeatWhisperCard = $('heartbeatWhisperCard');
+        let hbAudioCtx = null;
+
+        function playLubDub() {
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!hbAudioCtx) hbAudioCtx = new AC();
+            if (hbAudioCtx.state === 'suspended') hbAudioCtx.resume();
+            const now = hbAudioCtx.currentTime;
+            [{ delay: 0, f0: 60, f1: 38, dur: 0.16, peak: 0.34 }, { delay: 0.21, f0: 74, f1: 42, dur: 0.2, peak: 0.42 }].forEach((sp) => {
+              const t = now + sp.delay;
+              const o = hbAudioCtx.createOscillator(), f = hbAudioCtx.createBiquadFilter(), g = hbAudioCtx.createGain();
+              o.type = 'sine'; o.frequency.setValueAtTime(sp.f0, t); o.frequency.exponentialRampToValueAtTime(sp.f1, t + sp.dur);
+              f.type = 'lowpass'; f.frequency.setValueAtTime(155, t);
+              g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(sp.peak, t + 0.018); g.gain.exponentialRampToValueAtTime(0.0001, t + sp.dur + 0.05);
+              o.connect(f); f.connect(g); g.connect(hbAudioCtx.destination); o.start(t); o.stop(t + sp.dur + 0.08);
+            });
+          } catch (e) {}
+        }
+
+        function triggerRipple(el) {
+          if (!el) return;
+          el.classList.remove('animate-ripple'); void el.offsetWidth; el.classList.add('animate-ripple');
+        }
+
+        function animateOneBeat(delayMs) {
+          addTimer(setTimeout(() => {
+            playLubDub();
+            heartbeatEmblem.classList.add('beat-lub');
+            heartbeatVignette.classList.add('lub');
+            triggerRipple(hbRipple1);
+            addTimer(setTimeout(() => { heartbeatEmblem.classList.remove('beat-lub'); heartbeatVignette.classList.remove('lub'); }, 105));
+            addTimer(setTimeout(() => { heartbeatEmblem.classList.add('beat-dub'); heartbeatVignette.classList.add('dub'); triggerRipple(hbRipple2); }, 210));
+            addTimer(setTimeout(() => { heartbeatEmblem.classList.remove('beat-dub'); heartbeatVignette.classList.remove('dub'); }, 380));
+          }, delayMs));
+        }
+
+        heartbeatEmblem.addEventListener('click', () => {
+          try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate([70, 80, 110]); } catch (e) {}
+          animateOneBeat(0);
+          animateOneBeat(560);
+          heartbeatWhisperCard.classList.add('show');
+        });
+
+        // =====================================================================
+        // 7. MEMORY BOX MODAL (<section data-memory-box>)
+        // =====================================================================
+        const memoryBoxContainer = $('memoryBoxContainer');
+        function renderFallbackMemoryBox() {
+          if (!memoryBoxContainer || memoryBoxContainer.dataset.sharedRendered === '1') return;
+          const collectibles = StorageBridge.getCollectiblesSafe();
+          const diaries = StorageBridge.getDiariesSafe();
+          const byDay = new Map(collectibles.map((c) => [Number(c.day), c]));
+          let html = '<p style="margin:0 0 8px;font-size:12.5px;font-weight:700;">Treasures Collected: ' + collectibles.length + ' / 10</p><div class="mb-fallback-grid">';
+          for (let d = 9; d <= 18; d++) {
+            const item = byDay.get(d);
+            html += item
+              ? '<div class="mb-slot"><span style="font-size:18px;">' + item.icon + '</span><div><strong>Day ' + d + '</strong><br/><span>' + item.title + '</span></div></div>'
+              : '<div class="mb-slot empty"><span>✦</span><div><strong>Day ' + d + '</strong><br/><span>Undiscovered</span></div></div>';
+          }
+          html += '</div>';
+          if (diaries.length) {
+            html += '<p style="margin:8px 0 6px;font-size:12px;font-weight:700;text-align:left;">Hidden Diary Notes (' + diaries.length + ')</p>';
+            diaries.forEach((n) => { html += '<div class="mb-diary-item">“' + n.note + '”</div>'; });
+          }
+          memoryBoxContainer.innerHTML = html;
+        }
+
+        function openMemoryBox() {
+          renderFallbackMemoryBox();
+          memoryBoxModal.classList.add('open');
+        }
+        $('openMemoryBoxBtn').addEventListener('click', openMemoryBox);
+        $('keepsakesMemoryBtn').addEventListener('click', openMemoryBox);
+
+        // =====================================================================
+        // 8. ALL 9 UNIQUE INTERACTIVE EASTER EGGS
+        // =====================================================================
+
+        // --- #1: Collectible 01 of 10 — The Lavender Butterfly (Screen 2) ---
+        const bfBtn = $('lavenderButterflyBtn');
+        const courtyardSky = $('courtyardSky');
+        if (StorageBridge.isCollectedDay9()) bfBtn.classList.add('collected');
+
+        let bfAng = 0;
+        function glideButterfly() {
+          if (prefersReduced || document.hidden) { bfRaf = null; return; }
+          if (currentScreen === 2 && courtyardSky) {
+            bfAng += 0.01;
+            const sw = Math.max(180, courtyardSky.clientWidth - 76);
+            const x = 10 + (Math.sin(bfAng) * 0.5 + 0.5) * sw;
+            const y = 30 + Math.sin(bfAng * 2) * 22;
+            bfBtn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          }
+          bfRaf = requestAnimationFrame(glideButterfly);
+        }
+        if (!prefersReduced) bfRaf = requestAnimationFrame(glideButterfly);
+        else bfBtn.style.transform = 'translate3d(24px, 30px, 0)';
+
+        bfBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const r = bfBtn.getBoundingClientRect();
+          burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 18);
+          const res = StorageBridge.collectDay9();
+          trackUniqueEgg('lavender-butterfly');
+          if (res.saved) {
+            bfBtn.classList.add('collected');
+            openNoteModal('🦋', 'Treasure 01 of 10 Discovered ✨', 'The Lavender Butterfly', 'The Lavender Butterfly 🦋 has quietly found its place in your Memory Box.');
+          } else if (res.duplicate) {
+            openNoteModal('🦋', 'Treasure 01 of 10', 'The Lavender Butterfly', 'Already resting safely in your Memory Box 🦋');
+          } else {
+            openNoteModal('🦋', 'The Lavender Butterfly', 'A Quiet Hello', 'The Lavender Butterfly paused gently on your fingertip to say hello. 🦋✨');
+          }
+        });
+
+        // --- #2: Sentence-Ending 3-Tap Hidden Diary Blossom (Screen 3) ---
+        const diaryBtn = $('diaryFlowerBtn');
+        const diaryDotEls = $('diaryDots') ? $('diaryDots').querySelectorAll('.diary-dot') : [];
+        let diaryTaps = 0;
+
+        if (StorageBridge.state.diaryFound) {
+          diaryBtn.classList.add('bloomed');
+          diaryDotEls.forEach((d) => d.classList.add('lit'));
+        }
+
+        diaryBtn.addEventListener('click', () => {
+          const r = diaryBtn.getBoundingClientRect();
+          if (StorageBridge.state.diaryFound) {
+            burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 10);
+            openNoteModal('📖', 'Hidden Diary Note • Day 09', 'A Quiet Thought', `“${DIARY_NOTE}”`);
+            return;
+          }
+          diaryTaps++;
+          diaryDotEls.forEach((d, i) => d.classList.toggle('lit', i < diaryTaps));
+          burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 8);
+          if (diaryTaps >= 3) {
+            StorageBridge.state.diaryFound = true;
+            StorageBridge.saveState();
+            diaryBtn.classList.add('bloomed');
+            StorageBridge.saveDiaryDay9();
+            trackUniqueEgg('hidden-diary');
+            burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 18);
+            openNoteModal('📖', 'Hidden Diary Note • Day 09', 'A Quiet Thought', `“${DIARY_NOTE}”`);
+          }
+        });
+
+        // --- #3: Interactive Secret Mailbox (Screen 2) ---
+        const mailboxBtn = $('mailboxBtn');
+        if (StorageBridge.state.mailbox) mailboxBtn.classList.add('mailbox-open');
+        mailboxBtn.addEventListener('click', () => {
+          mailboxBtn.classList.add('mailbox-open');
+          StorageBridge.state.mailbox = true;
+          StorageBridge.saveState();
+          const r = mailboxBtn.getBoundingClientRect();
+          burstSparkles(r.left + r.width / 2, r.top + 16, 16);
+          trackUniqueEgg('lavender-mailbox');
+          addTimer(setTimeout(() => {
+            openNoteModal('💌', 'Secret Mailbox', 'Special Delivery', "Special delivery! One little reminder that you're appreciated today and every day. 💌");
+          }, 340));
+        });
+
+        // --- #4: Firefly Jar -> 28 Fireflies Form Glowing "18" (Screen 2) ---
+        const jarBtn = $('fireflyJarBtn');
+        let jarBusy = false;
+        const COORDS_18 = [
+          [-44, -26], [-36, -34], [-36, -20], [-36, -6], [-36, 8], [-36, 22], [-36, 32], [-46, 32], [-26, 32], [-36, -13],
+          [10, -34], [24, -34], [34, -24], [34, -12], [24, -2], [10, -2], [0, -12], [0, -24],
+          [0, 10], [0, 22], [10, 32], [24, 32], [34, 22], [34, 10], [17, -34], [17, -2], [17, 32], [34, -18]
+        ];
+        jarBtn.addEventListener('click', () => {
+          if (jarBusy) return;
+          jarBusy = true;
+          jarBtn.classList.add('jar-open');
+          trackUniqueEgg('firefly-jar');
+          showToast('Eighteen glowing fireflies lit up the twilight sky ✨', 3200);
+          const r = jarBtn.getBoundingClientRect();
+          const ox = r.left + r.width / 2, oy = r.top + 16;
+          const cx = W / 2, cy = Math.max(150, Math.min(H * 0.42, oy - 95));
+
+          if (!prefersReduced) {
+            fxFireflies = COORDS_18.map(([px, py]) => ({
+              x: ox, y: oy, tx: cx + px * 1.45, ty: cy + py * 1.45,
+              r: 2.6 + Math.random() * 1.4, alpha: 0, tAlpha: 1, ease: 0.055 + Math.random() * 0.03
+            }));
+            ensureFxLoop();
+            addTimer(setTimeout(() => {
+              fxFireflies.forEach((f) => { f.tx = f.x + (Math.random() - 0.5) * 180; f.ty = f.y - 60 - Math.random() * 90; f.tAlpha = 0; f.ease = 0.03; });
+              addTimer(setTimeout(() => { jarBtn.classList.remove('jar-open'); jarBusy = false; }, 900));
+            }, 2200));
+          } else {
+            addTimer(setTimeout(() => { jarBtn.classList.remove('jar-open'); jarBusy = false; }, 1200));
+          }
+        });
+
+        // --- #5: Three Garden Flowers (Screen 1 Archway Bloom, Screen 2 Bed, Screen 3 Sentence) -> Hidden Golden Flower ---
+        const archwayStage = $('archwayStage');
+        const archBloomBtn = $('archBloomBtn');
+        const goldenFlowerBtn = $('goldenFlowerBtn');
+
+        function syncFlowers() {
+          if (StorageBridge.state.flowers.includes('1')) {
+            archwayStage.classList.add('is-bloomed');
+            archBloomBtn.classList.add('bloomed');
+            archBloomBtn.textContent = '🌸 Blossoms Awakened';
+          }
+          document.querySelectorAll('[data-garden-flower]').forEach((b) => {
+            if (StorageBridge.state.flowers.includes(b.dataset.gardenFlower)) b.classList.add('bloomed');
+          });
+          if (StorageBridge.state.flowers.length >= 3) goldenFlowerBtn.classList.add('revealed');
+        }
+        syncFlowers();
+
+        document.querySelectorAll('[data-garden-flower]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.gardenFlower;
+            const r = btn.getBoundingClientRect();
+            btn.classList.add('bloomed');
+            if (id === '1') {
+              archwayStage.classList.add('is-bloomed');
+              archBloomBtn.textContent = '🌸 Blossoms Awakened';
+              burstSparkles(r.left + r.width / 2, r.top - 40, 20);
+            } else {
+              burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 12);
+            }
+
+            if (!StorageBridge.state.flowers.includes(id)) {
+              StorageBridge.state.flowers.push(id);
+              StorageBridge.saveState();
+            }
+            const count = StorageBridge.state.flowers.length;
+            if (count >= 3) {
+              goldenFlowerBtn.classList.add('revealed');
+              showToast('A hidden golden flower just bloomed in the Garden… 🌷✨', 3600);
+            } else {
+              const rem = 3 - count;
+              showToast(`${count} of 3 little blossoms awakened… ${rem === 1 ? 'one more' : 'two more'} waiting softly 🌸`, 3400);
+            }
+          });
+        });
+
+        goldenFlowerBtn.addEventListener('click', () => {
+          const r = goldenFlowerBtn.getBoundingClientRect();
+          burstSparkles(r.left + r.width / 2, r.top, 20);
+          trackUniqueEgg('golden-flower');
+          openNoteModal('🌷', 'Hidden Golden Flower', 'A Golden Wish', 'May this next chapter of your life bloom with happiness, confidence and countless beautiful little moments. 🌷');
+        });
+
+        // --- #6: Five Whispering Leaves (Screens 1, 2, 3, 3, 4) ---
+        const LEAF_MSGS = [
+          'Your curiosity.',
+          'Your little giggles.',
+          'Your enthusiasm.',
+          'Your thoughtful nature.',
+          'Your wonderfully unique personality.'
+        ];
+        document.querySelectorAll('[data-leaf]').forEach((btn) => {
+          const idx = Number(btn.dataset.leaf);
+          if (StorageBridge.state.leaves.includes(idx)) btn.classList.add('bloomed');
+          btn.addEventListener('click', () => {
+            const r = btn.getBoundingClientRect();
+            btn.classList.remove('rustle'); void btn.offsetWidth; btn.classList.add('rustle', 'bloomed');
+            burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 10);
+            showToast('🍃 ' + LEAF_MSGS[idx], 3400);
+            if (!StorageBridge.state.leaves.includes(idx)) {
+              StorageBridge.state.leaves.push(idx);
+              StorageBridge.saveState();
+              if (StorageBridge.state.leaves.length === 5) {
+                trackUniqueEgg('whispering-leaves');
+                for (let k = 0; k < 4; k++) addTimer(setTimeout(() => burstSparkles(W * (0.2 + k * 0.2), H * 0.4, 14), k * 140));
+              }
+            }
+          });
+        });
+
+        // --- #7: The Sleepy Moon (Synced with Top-Bar Night Mode Toggle) ---
+        const sleepyMoonBtn = $('sleepyMoonBtn');
+        const nightToggleBtn = $('nightToggleBtn');
+        function toggleNightMode(src, fromMoon) {
+          const isNight = document.body.classList.toggle('night-mode');
+          sleepyMoonBtn.setAttribute('aria-pressed', String(isNight));
+          nightToggleBtn.setAttribute('aria-pressed', String(isNight));
+          nightToggleBtn.textContent = isNight ? '🕯️' : '🌙';
+          const r = src.getBoundingClientRect();
+          burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 14);
+          if (fromMoon || isNight) trackUniqueEgg('sleepy-moon');
+          showToast(isNight ? 'Even the quietest moments can hold something beautiful. 🌙' : 'Twilight lavender garden restored ✨', 3600);
+        }
+        sleepyMoonBtn.addEventListener('click', () => toggleNightMode(sleepyMoonBtn, true));
+        nightToggleBtn.addEventListener('click', () => toggleNightMode(nightToggleBtn, false));
+
+        // --- #8: Magical Watering Can (Screen 2) ---
+        const wateringCanBtn = $('wateringCanBtn');
+        if (StorageBridge.state.watered) wateringCanBtn.classList.add('bloomed-plant');
+        wateringCanBtn.addEventListener('click', () => {
+          const r = wateringCanBtn.getBoundingClientRect();
+          wateringCanBtn.classList.remove('watering'); void wateringCanBtn.offsetWidth; wateringCanBtn.classList.add('watering');
+          trackUniqueEgg('magical-watering-can');
+          addTimer(setTimeout(() => {
+            wateringCanBtn.classList.add('bloomed-plant');
+            StorageBridge.state.watered = true;
+            StorageBridge.saveState();
+            burstSparkles(r.left + r.width * 0.72, r.top + r.height * 0.45, 16);
+            openNoteModal('🌷', 'The Magical Watering Can', 'In Your Own Time', 'Grow at your own pace. Beautiful things take their own time. 🌷');
+          }, 820));
+          addTimer(setTimeout(() => wateringCanBtn.classList.remove('watering'), 1400));
+        });
+
+        // --- #9: Secret Signature (5 Taps on Screen 3) ---
+        const secretSigBtn = $('secretSignature');
+        let sigTaps = 0;
+        secretSigBtn.addEventListener('click', () => {
+          const r = secretSigBtn.getBoundingClientRect();
+          secretSigBtn.classList.remove('ink-pulse'); void secretSigBtn.offsetWidth; secretSigBtn.classList.add('ink-pulse');
+          addTimer(setTimeout(() => secretSigBtn.classList.remove('ink-pulse'), 240));
+          if (StorageBridge.state.sigFound) {
+            openNoteModal('💌', 'Secret Note', 'From Devanshu', 'Thank you for being wonderfully, unmistakably yourself. 💌');
+            return;
+          }
+          sigTaps++;
+          burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 6);
+          if (sigTaps >= 5) {
+            sigTaps = 0;
+            StorageBridge.state.sigFound = true;
+            StorageBridge.saveState();
+            trackUniqueEgg('secret-signature');
+            burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 18);
+            openNoteModal('💌', 'Secret Note', 'From Devanshu', 'Thank you for being wonderfully, unmistakably yourself. 💌');
+          }
+        });
+
+        // =====================================================================
+        // 9. SCREEN 4 — 3-BLOOM PRIDE GARDEN & PARTING STAR EMBLEM
+        // =====================================================================
+        function loadMission() {
+          const def = { buds: [false, false, false], texts: ['', '', ''] };
+          if (!StorageBridge.canPersist()) return def;
+          try {
+            const raw = window.localStorage.getItem(MISSION_KEY);
+            if (raw) return Object.assign(def, JSON.parse(raw) || {});
+          } catch (e) {}
+          return def;
+        }
+        const missionState = loadMission();
+        function saveMission() {
+          if (!StorageBridge.canPersist()) return;
+          try { window.localStorage.setItem(MISSION_KEY, JSON.stringify(missionState)); } catch (e) {}
+        }
+
+        document.querySelectorAll('[data-bud]').forEach((btn) => {
+          const idx = Number(btn.dataset.bud);
+          if (missionState.buds[idx]) { btn.classList.add('bloomed'); btn.textContent = '🌸'; }
+          btn.addEventListener('click', () => {
+            missionState.buds[idx] = !missionState.buds[idx];
+            btn.classList.toggle('bloomed', missionState.buds[idx]);
+            btn.textContent = missionState.buds[idx] ? '🌸' : '🌱';
+            saveMission();
+            if (missionState.buds[idx]) {
+              const r = btn.getBoundingClientRect();
+              burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 10);
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-pride-idx]').forEach((inp) => {
+          const idx = Number(inp.dataset.prideIdx);
+          inp.value = missionState.texts[idx] || '';
+          inp.addEventListener('input', () => {
+            missionState.texts[idx] = inp.value;
+            saveMission();
+          });
+        });
+
+        $('finalStarSealBtn').addEventListener('click', (e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 18);
+          openNoteModal('✨', 'Until Tomorrow', 'Chapter 10 Awaits', 'See you tomorrow for Chapter 10, my favorite human. 🥹💜');
+        });
+
+        // Initial counter sync
+        syncEggCounterUI(false);
+
+        // Pause & Cleanup
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && !prefersReduced) {
+            if (!ambRaf) ambRaf = requestAnimationFrame(tickAmbient);
+            if (!bfRaf) bfRaf = requestAnimationFrame(glideButterfly);
+          }
+        });
+
+        window.addEventListener('beforeunload', () => {
+          timers.forEach(clearTimeout);
+          if (ambRaf) cancelAnimationFrame(ambRaf);
+          if (fxRaf) cancelAnimationFrame(fxRaf);
+          if (bfRaf) cancelAnimationFrame(bfRaf);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initDay9, { once: true });
+      } else {
+        initDay9();
+      }
+    })();
+  </script>
+</body>
+</html>
