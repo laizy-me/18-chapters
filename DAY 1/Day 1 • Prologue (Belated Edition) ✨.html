@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Prologue (Belated Edition) • 18 Days Until 18 ✨</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Caveat, Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --parchment: #fffaf5;
+      --lav-mist: #e6e6fa;
+      --lav-mid: #b57edc;
+      --lav-deep: #8b5fbf;
+      --rg-light: #f3d1c8;
+      --rg-mid: #e0a39a;
+      --rg-deep: #d48c84;
+      --plum-ink: #382147;
+      --plum-muted: #6c4f82;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--plum-ink);
+      background-color: #20132c;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(181, 126, 220, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 86% 20%, rgba(224, 163, 154, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 50% 88%, rgba(139, 95, 191, 0.36) 0%, transparent 52%),
+        linear-gradient(165deg, #22142f 0%, #301c42 46%, #21132d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 64px 14px 38px;
+    }
+
+    .font-serif-book {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Full-Screen High-FPS Particle Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Ambient Twilight Glowing Orbs & Twinkling Stars */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.42;
+      animation: orbFloat 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(22px, -26px) scale(1.12); }
+    }
+
+    .bg-star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff6f4;
+      box-shadow: 0 0 8px rgba(243, 209, 200, 0.85);
+      animation: starTwinkle ease-in-out infinite;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.22; transform: scale(0.7); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    /* Floating Glassmorphic Vinyl Music Pill */
+    .music-pill {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 55;
+      background: rgba(255, 250, 245, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(224, 163, 154, 0.92);
+      box-shadow:
+        0 10px 24px -8px rgba(20, 8, 34, 0.48),
+        0 0 0 3px rgba(181, 126, 220, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .music-pill:active {
+      transform: scale(0.95);
+    }
+
+    .vinyl-disc {
+      animation: spinVinyl 4.5s linear infinite;
+      animation-play-state: paused;
+      transform-origin: center;
+    }
+
+    .music-pill.playing .vinyl-disc {
+      animation-play-state: running;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 12px;
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #d48c84 0%, #8b5fbf 100%);
+    }
+
+    .music-pill.playing .eq-bar:nth-child(1) { animation: eqPulse 0.82s ease-in-out infinite; }
+    .music-pill.playing .eq-bar:nth-child(2) { animation: eqPulse 0.64s ease-in-out 0.16s infinite; }
+    .music-pill.playing .eq-bar:nth-child(3) { animation: eqPulse 0.94s ease-in-out 0.3s infinite; }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 3.5px; }
+      50% { height: 12px; }
+    }
+
+    /* Main Storybook Card Shell */
+    .keepsake-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 444px;
+      border-radius: 30px;
+      background: linear-gradient(175deg, #fffaf5 0%, #faf4ff 54%, #f4ebff 100%);
+      border: 1.5px solid rgba(224, 163, 154, 0.95);
+      box-shadow:
+        0 28px 60px -16px rgba(15, 6, 28, 0.65),
+        0 0 0 6px rgba(255, 250, 245, 0.14),
+        inset 0 0 0 5px rgba(255, 255, 255, 0.74),
+        inset 0 0 0 6px rgba(224, 163, 154, 0.42);
+      overflow: hidden;
+    }
+
+    /* Top Chapter Progress Dots (I • II • III) */
+    .chapter-nav-dot {
+      transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .chapter-nav-dot.active {
+      background: linear-gradient(135deg, #f3d1c8 0%, #e0a39a 52%, #d48c84 100%);
+      color: #ffffff;
+      border-color: #d48c84;
+      box-shadow: 0 4px 12px rgba(212, 140, 132, 0.45);
+      transform: scale(1.08);
+    }
+
+    /* Smooth Page Transitions */
+    .chapter-page {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.46s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chapter-page.active {
+      display: block;
+    }
+
+    .chapter-page.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Metallic Rose-Gold Gradients */
+    .rose-gold-ribbon {
+      background: linear-gradient(125deg, #f6ddd6 0%, #e0a39a 42%, #d48c84 78%, #b96f68 100%);
+      box-shadow:
+        0 8px 20px -6px rgba(185, 111, 104, 0.45),
+        inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .rose-gold-text {
+      background: linear-gradient(135deg, #a85c54 0%, #d48c84 48%, #8b5fbf 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Glossy Rose-Gold & Lavender CTA Button */
+    .magic-cta {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e0a39a 0%, #c88aa8 46%, #8b5fbf 100%);
+      box-shadow:
+        0 12px 26px -8px rgba(139, 95, 191, 0.52),
+        0 4px 12px -4px rgba(212, 140, 132, 0.45),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.74);
+      transition: transform 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .magic-cta::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+      animation: sheenSweep 3.2s infinite;
+    }
+
+    .magic-cta:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 30px -8px rgba(139, 95, 191, 0.62),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.86);
+    }
+
+    .magic-cta:active {
+      transform: scale(0.96);
+    }
+
+    .magic-cta.glow-ready {
+      animation: ctaReadyPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes ctaReadyPulse {
+      0%, 100% { box-shadow: 0 12px 26px -6px rgba(212, 140, 132, 0.55), 0 0 0 0 rgba(181, 126, 220, 0.45); }
+      50% { box-shadow: 0 14px 30px -4px rgba(139, 95, 191, 0.72), 0 0 0 8px rgba(181, 126, 220, 0); }
+    }
+
+    @keyframes sheenSweep {
+      0% { left: -130%; }
+      45% { left: 150%; }
+      100% { left: 150%; }
+    }
+
+    /* Page 1: Interactive Whale & Storybook Animations */
+    .whale-float {
+      animation: whaleBob 3.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes whaleBob {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-7px) rotate(1.8deg); }
+    }
+
+    .whale-hit.bouncing .whale-float {
+      animation: whalePop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes whalePop {
+      0% { transform: scale(1) translateY(0); }
+      30% { transform: scale(1.1, 0.92) translateY(3px); }
+      65% { transform: scale(0.95, 1.08) translateY(-12px) rotate(3deg); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .whale-blush {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      transform-origin: center;
+    }
+
+    .whale-hit.blushing .whale-blush {
+      opacity: 1 !important;
+      transform: scale(1.3);
+    }
+
+    .stardust-rise {
+      animation: dustRise 3.5s ease-in-out infinite;
+    }
+
+    @keyframes dustRise {
+      0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.45; }
+      50% { transform: translateY(-9px) scale(1.15); opacity: 1; }
+    }
+
+    /* Page 2: Interactive Bouquet Roses */
+    .rose-head {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: filter 0.22s ease;
+    }
+
+    .rose-head:hover {
+      filter: drop-shadow(0 0 9px rgba(229, 115, 153, 0.7));
+    }
+
+    .rose-head.popped {
+      animation: roseSpring 0.58s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes roseSpring {
+      0% { transform: scale(1) rotate(0deg); }
+      28% { transform: scale(1.24) rotate(-6deg); }
+      58% { transform: scale(0.92) rotate(5deg); }
+      82% { transform: scale(1.08) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .compliment-pill {
+      transition: opacity 0.24s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .compliment-pill.swap {
+      opacity: 0;
+      transform: translateY(8px) scale(0.95);
+    }
+
+    /* Page 3: Tactile Lavender-Linen Wax-Sealed Envelope */
+    .envelope-stage {
+      perspective: 1100px;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 226px;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .envelope-linen {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(148deg, #f5f0ff 0%, #e6e6fa 55%, #dacbf7 100%);
+      border: 2px solid #e0a39a;
+      box-shadow:
+        0 18px 34px -12px rgba(139, 95, 191, 0.28),
+        0 0 0 4px rgba(255, 250, 245, 0.92),
+        inset 0 0 22px rgba(255, 255, 255, 0.62);
+      overflow: hidden;
+    }
+
+    .envelope-linen::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.18) 0px,
+        rgba(255, 255, 255, 0.18) 2px,
+        transparent 2px,
+        transparent 9px
+      );
+      pointer-events: none;
+    }
+
+    .envelope-card-peek {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 14px;
+      height: 174px;
+      border-radius: 14px;
+      background: #fffaf5;
+      border: 1.5px solid #e0a39a;
+      box-shadow: 0 6px 16px rgba(56, 33, 71, 0.12);
+      z-index: 2;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 18px;
+    }
+
+    .envelope-box.opened .envelope-card-peek {
+      transform: translateY(-96px);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      z-index: 5;
+      transform-origin: top center;
+      transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1) 0.16s;
+      transform-style: preserve-3d;
+    }
+
+    .envelope-box.opened .envelope-flap {
+      transform: rotateX(176deg);
+      z-index: 1;
+    }
+
+    .wax-seal-btn {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      z-index: 7;
+      background: radial-gradient(circle at 30% 26%, #fbe8e2 0%, #e0a39a 38%, #d48c84 72%, #9a524c 100%);
+      box-shadow:
+        0 8px 18px rgba(154, 82, 76, 0.45),
+        inset 0 2px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(102, 46, 46, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: sealPulse 2.4s ease-in-out infinite;
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.36s ease 0.12s;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 8px 18px rgba(154, 82, 76, 0.42), 0 0 0 0 rgba(224, 163, 154, 0.55); }
+      50% { box-shadow: 0 10px 22px rgba(154, 82, 76, 0.55), 0 0 0 10px rgba(224, 163, 154, 0); }
+    }
+
+    .wax-seal-btn::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 250, 245, 0.68);
+    }
+
+    .seal-cracks {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .envelope-box.cracking .seal-cracks {
+      opacity: 1;
+    }
+
+    .envelope-box.opened .wax-seal-btn {
+      animation: none;
+      transform: translate(-50%, -50%) scale(1.35) rotate(12deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Watercolor Romance-Novel Stationery Letter */
+    .stationery-letter {
+      position: relative;
+      background-color: #fffaf5;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(230, 230, 250, 0.52) 0%, transparent 45%),
+        radial-gradient(circle at 90% 92%, rgba(243, 209, 200, 0.5) 0%, transparent 48%),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 29px,
+          rgba(181, 126, 220, 0.14) 29px,
+          rgba(181, 126, 220, 0.14) 30px
+        );
+      border: 1.5px solid #e0a39a;
+      border-radius: 22px;
+      box-shadow:
+        0 18px 36px -14px rgba(139, 95, 191, 0.22),
+        inset 0 0 0 5px rgba(255, 250, 245, 0.92),
+        inset 0 0 0 6px rgba(224, 163, 154, 0.42);
+      display: none;
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stationery-letter.open {
+      display: block;
+    }
+
+    .stationery-letter.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-line {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.62s ease, transform 0.62s ease;
+    }
+
+    .stationery-letter.visible .letter-line {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Secret Glowing Handwritten P.S. Keepsake */
+    .ps-keepsake {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(12px) rotate(-0.5deg);
+      transition: max-height 0.7s ease, opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ps-keepsake.revealed {
+      max-height: 320px;
+      opacity: 1;
+      transform: translateY(0) rotate(-0.5deg);
+    }
+  </style>
+</head>
+<body>
+  <!-- Local Background Music Audio Element -->
+  <audio id="bgMusic" src="msc_1.mp3" loop preload="auto"></audio>
+
+  <!-- Ambient Twilight Orbs & Stars -->
+  <div id="ambientBackdrop" class="ambient-backdrop" aria-hidden="true">
+    <div class="glow-orb w-64 h-64 bg-[#b57edc] -top-12 -left-16"></div>
+    <div class="glow-orb w-72 h-72 bg-[#e0a39a] top-1/3 -right-20" style="animation-delay: -4s;"></div>
+    <div class="glow-orb w-60 h-60 bg-[#8b5fbf] bottom-0 left-1/4" style="animation-delay: -7s;"></div>
+  </div>
+
+  <!-- Full-Screen Particle Canvas (Rose Petals, Iridescent Bubbles, Sparkles) -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Glassmorphic Vinyl Music Pill -->
+  <button
+    id="musicPill"
+    type="button"
+    class="music-pill rounded-full px-3 py-1.5 flex items-center gap-2 cursor-pointer"
+    aria-label="Play or pause background music"
+    aria-pressed="false"
+  >
+    <svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0 vinyl-disc" aria-hidden="true">
+      <circle cx="14" cy="14" r="13" fill="#8b5fbf" stroke="#e0a39a" stroke-width="1.5" />
+      <circle cx="14" cy="14" r="9.4" fill="none" stroke="#f3d1c8" stroke-width="0.7" stroke-dasharray="3 2" opacity="0.72" />
+      <circle cx="14" cy="14" r="6.2" fill="none" stroke="#e6e6fa" stroke-width="0.6" opacity="0.62" />
+      <circle cx="14" cy="14" r="4.2" fill="#e0a39a" />
+      <circle cx="14" cy="14" r="1.4" fill="#fffaf5" />
+    </svg>
+    <span class="eq-bars" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </span>
+    <span id="musicLabel" class="text-[11px] font-bold text-[#382147] tracking-wide whitespace-nowrap">
+      Tap for music ♪
+    </span>
+  </button>
+
+  <!-- Main Storybook Vertical Card -->
+  <main class="keepsake-shell px-5 pt-5 pb-7 sm:px-7 sm:pt-6 sm:pb-8">
+    <!-- Subtle Chapter Progress Indicator (I • II • III) -->
+    <nav class="flex items-center justify-center gap-2.5 mb-5" aria-label="Chapter navigation">
+      <button
+        type="button"
+        data-goto="1"
+        class="chapter-nav-dot active w-8 h-8 rounded-full border border-[#e0a39a] bg-[#fffaf5] font-serif-book text-sm font-bold text-[#6c4f82] flex items-center justify-center"
+        aria-label="Go to Page 1"
+      >
+        I
+      </button>
+      <span class="w-6 h-[1.5px] bg-gradient-to-r from-[#e0a39a] to-[#b57edc] rounded-full"></span>
+      <button
+        type="button"
+        data-goto="2"
+        class="chapter-nav-dot w-8 h-8 rounded-full border border-[#e0a39a] bg-[#fffaf5] font-serif-book text-sm font-bold text-[#6c4f82] flex items-center justify-center"
+        aria-label="Go to Page 2"
+      >
+        II
+      </button>
+      <span class="w-6 h-[1.5px] bg-gradient-to-r from-[#b57edc] to-[#e0a39a] rounded-full"></span>
+      <button
+        type="button"
+        data-goto="3"
+        class="chapter-nav-dot w-8 h-8 rounded-full border border-[#e0a39a] bg-[#fffaf5] font-serif-book text-sm font-bold text-[#6c4f82] flex items-center justify-center"
+        aria-label="Go to Page 3"
+      >
+        III
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: PROLOGUE (BELATED EDITION) • DEC 3 • 18 DAYS UNTIL 18       -->
+    <!-- =================================================================== -->
+    <section id="page1" class="chapter-page active visible text-center">
+      <!-- Rose-Gold Satin Ribbon Bookmark Header -->
+      <div class="inline-flex items-center gap-1.5 rose-gold-ribbon text-white rounded-full px-4 py-1.5 mb-4">
+        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em]">
+          Prologue (Belated Edition) • Dec 3 • 18 Days Until 18
+        </span>
+      </div>
+
+      <!-- Whale Rotating Nickname Speech Bubble -->
+      <div class="flex justify-center mb-2">
+        <div
+          id="whaleBubble"
+          class="relative bg-[#fffaf5] border-2 border-[#e0a39a] rounded-2xl px-4 py-1.5 shadow-sm transition-all duration-200"
+        >
+          <p id="whaleSpeechText" class="font-hand text-[22px] font-bold text-[#382147] leading-snug">
+            Hi Miss Gorgeous! ✨
+          </p>
+          <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#fffaf5] border-r-2 border-b-2 border-[#e0a39a] rotate-45"></div>
+        </div>
+      </div>
+
+      <!-- Centerpiece SVG: Open Vintage Romance Storybook + Rising Stardust + Crowned Purple Whale holding a Rose -->
+      <div
+        id="whaleTrigger"
+        class="whale-hit relative flex flex-col items-center cursor-pointer select-none mb-2"
+        role="button"
+        tabindex="0"
+        aria-label="Tap the blushing purple whale to pop rose petals and cycle nickname messages"
+      >
+        <svg viewBox="0 0 360 225" class="w-full max-w-[335px] h-auto overflow-visible" role="img" aria-label="Open vintage romance storybook with rising lavender stardust and a cute blushing purple whale wearing a rose-gold crown holding a glowing rose">
+          <defs>
+            <linearGradient id="p1WhaleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e6e6fa" />
+              <stop offset="52%" stop-color="#b57edc" />
+              <stop offset="100%" stop-color="#8b5fbf" />
+            </linearGradient>
+            <linearGradient id="p1RoseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f8e3dc" />
+              <stop offset="50%" stop-color="#e0a39a" />
+              <stop offset="100%" stop-color="#d48c84" />
+            </linearGradient>
+            <radialGradient id="bookGlow" cx="50%" cy="65%" r="55%">
+              <stop offset="0%" stop-color="#e6e6fa" stop-opacity="0.92" />
+              <stop offset="60%" stop-color="#f3d1c8" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#fffaf5" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Magical Lavender & Rose-Gold Glow rising from the book -->
+          <ellipse cx="180" cy="130" rx="135" ry="72" fill="url(#bookGlow)" />
+
+          <!-- Rising Stardust & Twinkling Stars -->
+          <g class="stardust-rise">
+            <path d="M72 62 L74.5 68 L80.5 70.5 L74.5 73 L72 79 L69.5 73 L63.5 70.5 L69.5 68 Z" fill="#e0a39a" />
+            <path d="M294 56 L296 61 L301 63 L296 65 L294 70 L292 65 L287 63 L292 61 Z" fill="#b57edc" />
+            <path d="M122 30 L123.8 34 L128 35.8 L123.8 37.6 L122 41.6 L120.2 37.6 L116 35.8 L120.2 34 Z" fill="#d48c84" />
+            <circle cx="256" cy="34" r="3" fill="#e0a39a" opacity="0.85" />
+            <circle cx="96" cy="94" r="2.6" fill="#b57edc" opacity="0.82" />
+            <circle cx="272" cy="100" r="2.4" fill="#e57399" opacity="0.82" />
+          </g>
+
+          <!-- Animated Crowned Blushing Purple Whale holding a Glowing Rose -->
+          <g class="whale-float">
+            <!-- Little Heart Spout -->
+            <path
+              d="M156 36 C156 30, 149 28, 148 33.5 C147 28, 140 30, 140 36 C140 41, 148 45.5, 148 45.5 C148 45.5, 156 41, 156 36 Z"
+              fill="#e57399"
+            />
+            <path d="M148 48 Q151 53 153 57" fill="none" stroke="#b57edc" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round" />
+
+            <!-- Whale Tail -->
+            <path
+              d="M92 92 C73 86, 60 70, 68 58 C75 49, 90 61, 95 75 C101 61, 117 54, 122 64 C128 74, 111 89, 99 94 Z"
+              fill="url(#p1WhaleGrad)"
+              stroke="#382147"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+
+            <!-- Chubby Whale Body -->
+            <path
+              d="M94 92 C100 56, 141 43, 181 49 C217 54, 234 75, 232 102 C230 124, 204 130, 168 130 C128 130, 100 118, 94 92 Z"
+              fill="url(#p1WhaleGrad)"
+              stroke="#382147"
+              stroke-width="2.3"
+              stroke-linejoin="round"
+            />
+
+            <!-- Soft Parchment Belly -->
+            <path d="M128 125 C150 116, 190 114, 219 120 C203 129, 158 132, 128 125 Z" fill="#fffaf5" opacity="0.96" />
+
+            <!-- Rose-Gold Crown -->
+            <g transform="translate(178, 36) rotate(8)">
+              <path
+                d="M-14 14 L-17 2 L-7 8 L0 -3 L7 8 L17 2 L14 14 Z"
+                fill="url(#p1RoseGold)"
+                stroke="#382147"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
+              <circle cx="0" cy="-4.5" r="2.2" fill="#e57399" />
+              <circle cx="-17" cy="0.5" r="1.8" fill="#b57edc" />
+              <circle cx="17" cy="0.5" r="1.8" fill="#b57edc" />
+            </g>
+
+            <!-- Sparkly Eye, Rosy Blush & Cute Smile -->
+            <circle cx="198" cy="86" r="4.3" fill="#382147" />
+            <circle cx="199.5" cy="84.4" r="1.5" fill="#fffaf5" />
+            <ellipse class="whale-blush" cx="186" cy="95" rx="8.5" ry="4.5" fill="#f08aa8" opacity="0.68" />
+            <path d="M208 96 Q215 102 222 95" fill="none" stroke="#382147" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Little Flipper -->
+            <path d="M178 108 C189 116, 207 116, 214 108 C208 101, 193 100, 178 108 Z" fill="#e6e6fa" stroke="#382147" stroke-width="2" />
+
+            <!-- Single Glowing Rose held by Whale -->
+            <g transform="translate(226, 72) rotate(18)">
+              <path d="M14 42 Q12 28 16 14" fill="none" stroke="#5b8c6b" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M13 30 Q4 26 2 32 Q7 37 13 33 Z" fill="#77a887" stroke="#382147" stroke-width="1.2" />
+              <path d="M15 24 Q24 20 26 26 Q21 31 15 27 Z" fill="#77a887" stroke="#382147" stroke-width="1.2" />
+              <circle cx="16" cy="11" r="12" fill="#f3d1c8" opacity="0.5" />
+              <path d="M16 2 C9 2, 6 9, 10 14 C13 18, 19 18, 22 14 C26 9, 23 2, 16 2 Z" fill="#e55b84" stroke="#382147" stroke-width="1.6" />
+              <path d="M12 9 C14 5, 19 6, 19 10 C19 13, 14 13, 14 10" fill="none" stroke="#fffaf5" stroke-width="1.4" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- Open Vintage Romance Storybook at Base -->
+          <g transform="translate(60, 142)">
+            <ellipse cx="120" cy="64" rx="112" ry="11" fill="#b57edc" opacity="0.28" />
+            <path d="M12 22 L120 38 L228 22 L236 58 L120 70 L4 58 Z" fill="url(#p1RoseGold)" stroke="#382147" stroke-width="2" stroke-linejoin="round" />
+            <path d="M18 16 Q68 2, 120 26 L120 62 Q68 44, 14 52 Z" fill="#fffaf5" stroke="#d48c84" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M222 16 Q172 2, 120 26 L120 62 Q172 44, 226 52 Z" fill="#faf4ff" stroke="#d48c84" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M36 24 Q74 16, 106 30 M32 34 Q74 26, 106 40 M134 30 Q166 16, 204 24 M134 40 Q166 26, 208 34" fill="none" stroke="#b57edc" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+            <path d="M117 56 L114 78 L120 73 L126 78 L123 56 Z" fill="#e55b84" stroke="#382147" stroke-width="1.3" stroke-linejoin="round" />
+          </g>
+        </svg>
+        <div class="flex items-center gap-3 -mt-2">
+          <span class="text-[11px] font-medium text-[#6c4f82]">(tap the little whale ✨)</span>
+          <button
+            id="popPetalsMiniBtn"
+            type="button"
+            class="text-[11px] font-bold text-[#a85c54] bg-[#fffaf5] border border-[#e0a39a] rounded-full px-3 py-1 shadow-sm hover:bg-[#f3d1c8]/30 active:scale-95 transition cursor-pointer"
+          >
+            Pop More Petals 🌸
+          </button>
+        </div>
+      </div>
+
+      <!-- Romantic Belated Prologue Copy -->
+      <h1 class="font-serif-book text-3xl sm:text-[34px] font-bold text-[#382147] leading-tight mt-3">
+        Prologue: <span class="rose-gold-text italic">The Belated Beginning</span>
+      </h1>
+
+      <p class="text-[14.5px] sm:text-[15px] text-[#553c66] leading-relaxed mt-3 px-1">
+        Oops, <strong class="text-[#a85c54]">Miss Gorgeous</strong>—I’m one tiny day late to start your 18-day countdown! To make it up to you, <strong class="text-[#8b5fbf]">Sweetheart</strong>, you get a double surprise today: this belated Dec 3 prologue <em>and</em> today’s Dec 4 chapter, built with roses, purple skies, and all my love for you.
+      </p>
+
+      <!-- Page 1 Glossy CTA Button -->
+      <div class="mt-6">
+        <button
+          id="toPage2Btn"
+          type="button"
+          class="magic-cta w-full py-3.5 px-6 rounded-full text-white font-bold text-[15px] tracking-wide cursor-pointer"
+        >
+          Open Your Roses, Sweetheart 🌹
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: A BOUQUET FOR MY SOULMATE                                   -->
+    <!-- =================================================================== -->
+    <section id="page2" class="chapter-page text-center">
+      <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#d48c84]">
+        Page II • Blooming Forever
+      </span>
+      <h2 class="font-serif-book text-3xl sm:text-[34px] font-bold text-[#382147] leading-tight mt-0.5">
+        A Bouquet for <span class="rose-gold-text italic">My Soulmate</span>
+      </h2>
+      <p class="font-hand text-2xl font-bold text-[#8b5fbf] mt-0.5">
+        Seven roses that never fade, just for my Chocopie 🌹
+      </p>
+
+      <!-- Floating Parchment Love-Note Card -->
+      <div class="min-h-[58px] flex items-center justify-center mt-3 mb-1 px-1">
+        <div
+          id="complimentPill"
+          class="compliment-pill bg-gradient-to-r from-[#fffaf5] via-[#faf4ff] to-[#fffaf5] border border-[#e0a39a] rounded-2xl px-4 py-2.5 shadow-sm"
+        >
+          <p id="complimentText" class="text-[13.5px] sm:text-sm font-semibold text-[#382147]">
+            Tap any rose below to bloom its petals &amp; uncover a soulmate note ✨
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Multi-Layered SVG Rose Bouquet (7 Roses) -->
+      <div class="relative flex justify-center my-1 select-none">
+        <svg
+          id="bouquetSvg"
+          viewBox="0 0 360 365"
+          class="w-full max-w-[330px] h-auto overflow-visible drop-shadow-sm"
+          role="img"
+          aria-label="Interactive bouquet of 7 lush roses in crimson blush, rose gold, soft pink, and pastel lavender wrapped in cream boutique paper with a rose-gold silk bow"
+        >
+          <defs>
+            <radialGradient id="roseCrimson" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ff9ebb" />
+              <stop offset="50%" stop-color="#e55b84" />
+              <stop offset="100%" stop-color="#9e2a4f" />
+            </radialGradient>
+            <radialGradient id="roseGoldGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fff0ec" />
+              <stop offset="48%" stop-color="#e0a39a" />
+              <stop offset="100%" stop-color="#b96f68" />
+            </radialGradient>
+            <radialGradient id="roseBlush" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffe5ec" />
+              <stop offset="52%" stop-color="#f29cb5" />
+              <stop offset="100%" stop-color="#c95d82" />
+            </radialGradient>
+            <radialGradient id="roseLavender" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#f7efff" />
+              <stop offset="50%" stop-color="#b57edc" />
+              <stop offset="100%" stop-color="#8b5fbf" />
+            </radialGradient>
+            <linearGradient id="paperOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fffaf5" />
+              <stop offset="100%" stop-color="#f3e6f7" />
+            </linearGradient>
+            <linearGradient id="paperInner" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fffcf9" />
+              <stop offset="100%" stop-color="#f6e4de" />
+            </linearGradient>
+            <linearGradient id="silkBow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f8e3dc" />
+              <stop offset="50%" stop-color="#e0a39a" />
+              <stop offset="100%" stop-color="#d48c84" />
+            </linearGradient>
+          </defs>
+
+          <!-- Cream Boutique Wrapping Paper Back -->
+          <path d="M68 158 L180 62 L292 158 L234 295 L180 342 L126 295 Z" fill="url(#paperOuter)" stroke="#e0a39a" stroke-width="2" stroke-linejoin="round" />
+          <path d="M84 168 L180 86 L276 168 L224 288 L180 328 L136 288 Z" fill="url(#paperInner)" stroke="#f3d1c8" stroke-width="1.5" stroke-linejoin="round" />
+
+          <!-- Lush Foliage Leaves -->
+          <g stroke="#382147" stroke-width="1.4" stroke-linejoin="round">
+            <path d="M92 162 Q58 134 74 114 Q102 126 114 156 Z" fill="#6ea381" />
+            <path d="M268 162 Q302 134 286 114 Q258 126 246 156 Z" fill="#6ea381" />
+            <path d="M124 106 Q104 70 128 60 Q148 80 144 112 Z" fill="#558a6a" />
+            <path d="M236 106 Q256 70 232 60 Q212 80 216 112 Z" fill="#558a6a" />
+            <path d="M78 196 Q54 182 64 164 Q88 168 98 192 Z" fill="#7fb592" />
+            <path d="M282 196 Q306 182 296 164 Q272 168 262 192 Z" fill="#7fb592" />
+          </g>
+
+          <!-- Baby's-Breath Pearls -->
+          <g fill="#ffffff" stroke="#e0a39a" stroke-width="0.9">
+            <circle cx="98" cy="112" r="4.2" />
+            <circle cx="107" cy="105" r="3.2" />
+            <circle cx="262" cy="112" r="4.2" />
+            <circle cx="253" cy="105" r="3.2" />
+            <circle cx="180" cy="74" r="4" />
+            <circle cx="190" cy="78" r="3" />
+            <circle cx="88" cy="176" r="3.8" />
+            <circle cx="272" cy="176" r="3.8" />
+          </g>
+
+          <!-- Stems -->
+          <g stroke="#558a6a" stroke-width="4.5" stroke-linecap="round">
+            <line x1="168" y1="305" x2="160" y2="352" />
+            <line x1="180" y1="305" x2="180" y2="356" />
+            <line x1="192" y1="305" x2="200" y2="352" />
+          </g>
+
+          <!-- 7 INTERACTIVE MULTI-LAYERED ROSES -->
+          <g class="rose-head" data-rose="0" transform="translate(180, 114)">
+            <circle r="31" fill="url(#roseCrimson)" stroke="#382147" stroke-width="1.6" />
+            <path d="M-24 -6 C-22 -24, 6 -28, 22 -14 C28 0, 20 22, 0 25 C-18 25, -26 10, -24 -6 Z" fill="#ef6b94" opacity="0.82" />
+            <path d="M-16 -4 C-14 -16, 4 -18, 14 -9 C18 1, 12 15, -1 16 C-12 16, -18 6, -16 -4 Z" fill="#ff9ebb" opacity="0.72" />
+            <path d="M-9 -2 C-7 -10, 4 -11, 9 -4 C11 3, 5 10, -2 9 C-7 8, -9 3, -5 -1 C-2 -4, 3 -3, 3 1" fill="none" stroke="#fffaf5" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+
+          <g class="rose-head" data-rose="1" transform="translate(124, 134)">
+            <circle r="28" fill="url(#roseLavender)" stroke="#382147" stroke-width="1.6" />
+            <path d="M-21 -5 C-19 -21, 5 -24, 19 -12 C24 0, 17 19, 0 21 C-16 21, -23 8, -21 -5 Z" fill="#b57edc" opacity="0.82" />
+            <path d="M-13 -3 C-11 -14, 4 -15, 12 -7 C15 1, 10 12, -1 13 C-10 13, -15 5, -13 -3 Z" fill="#e6e6fa" opacity="0.78" />
+            <path d="M-8 -1 C-6 -8, 3 -9, 7 -3 C9 2, 4 8, -2 7 C-6 6, -7 2, -4 -1 C-1 -3, 3 -2, 2 1" fill="none" stroke="#fffaf5" stroke-width="1.7" stroke-linecap="round" />
+          </g>
+
+          <g class="rose-head" data-rose="2" transform="translate(236, 134)">
+            <circle r="28" fill="url(#roseGoldGrad)" stroke="#382147" stroke-width="1.6" />
+            <path d="M-21 -5 C-19 -21, 5 -24, 19 -12 C24 0, 17 19, 0 21 C-16 21, -23 8, -21 -5 Z" fill="#e0a39a" opacity="0.85" />
+            <path d="M-13 -3 C-11 -14, 4 -15, 12 -7 C15 1, 10 12, -1 13 C-10 13, -15 5, -13 -3 Z" fill="#f8e3dc" opacity="0.8" />
+            <path d="M-8 -1 C-6 -8, 3 -9, 7 -3 C9 2, 4 8, -2 7 C-6 6, -7 2, -4 -1 C-1 -3, 3 -2, 2 1" fill="none" stroke="#fffaf5" stroke-width="1.7" stroke-linecap="round" />
+          </g>
+
+          <g class="rose-head" data-rose="3" transform="translate(180, 168)">
+            <circle r="33" fill="url(#roseBlush)" stroke="#382147" stroke-width="1.7" />
+            <path d="M-26 -7 C-24 -26, 7 -30, 24 -15 C30 0, 21 24, 0 27 C-20 27, -28 11, -26 -7 Z" fill="#f5a3bc" opacity="0.82" />
+            <path d="M-17 -4 C-15 -18, 5 -19, 15 -9 C19 2, 13 16, -1 17 C-13 17, -19 7, -17 -4 Z" fill="#ffe5ec" opacity="0.78" />
+            <path d="M-10 -2 C-8 -11, 4 -12, 10 -4 C12 3, 5 11, -2 10 C-8 9, -10 3, -5 -1 C-2 -4, 4 -3, 3 1" fill="none" stroke="#fffaf5" stroke-width="1.9" stroke-linecap="round" />
+          </g>
+
+          <g class="rose-head" data-rose="4" transform="translate(118, 186)">
+            <circle r="27" fill="url(#roseGoldGrad)" stroke="#382147" stroke-width="1.6" />
+            <path d="M-20 -5 C-18 -20, 5 -23, 18 -11 C23 0, 16 18, 0 20 C-15 20, -22 8, -20 -5 Z" fill="#e0a39a" opacity="0.85" />
+            <path d="M-12 -3 C-10 -13, 4 -14, 11 -7 C14 1, 9 11, -1 12 C-9 12, -14 5, -12 -3 Z" fill="#f8e3dc" opacity="0.8" />
+            <path d="M-7 -1 C-5 -8, 3 -9, 7 -3 C8 2, 4 7, -2 6 C-5 5, -6 2, -3 -1" fill="none" stroke="#fffaf5" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+
+          <g class="rose-head" data-rose="5" transform="translate(242, 186)">
+            <circle r="27" fill="url(#roseLavender)" stroke="#382147" stroke-width="1.6" />
+            <path d="M-20 -5 C-18 -20, 5 -23, 18 -11 C23 0, 16 18, 0 20 C-15 20, -22 8, -20 -5 Z" fill="#b57edc" opacity="0.82" />
+            <path d="M-12 -3 C-10 -13, 4 -14, 11 -7 C14 1, 9 11, -1 12 C-9 12, -14 5, -12 -3 Z" fill="#e6e6fa" opacity="0.78" />
+            <path d="M-7 -1 C-5 -8, 3 -9, 7 -3 C8 2, 4 7, -2 6 C-5 5, -6 2, -3 -1" fill="none" stroke="#fffaf5" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+
+          <g class="rose-head" data-rose="6" transform="translate(180, 214)">
+            <circle r="26" fill="url(#roseCrimson)" stroke="#382147" stroke-width="1.6" />
+            <path d="M-19 -5 C-17 -19, 5 -22, 17 -11 C22 0, 15 17, 0 19 C-14 19, -21 8, -19 -5 Z" fill="#ef6b94" opacity="0.82" />
+            <path d="M-11 -3 C-9 -12, 4 -13, 10 -6 C13 1, 8 11, -1 11 C-9 11, -13 4, -11 -3 Z" fill="#ff9ebb" opacity="0.75" />
+            <path d="M-7 -1 C-5 -7, 3 -8, 6 -3 C8 2, 4 7, -2 6 C-5 5, -6 2, -3 -1" fill="none" stroke="#fffaf5" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+
+          <!-- Front Folded Cream Boutique Paper Wrap -->
+          <path d="M88 214 L180 264 L272 214 L228 318 L180 342 L132 318 Z" fill="url(#paperInner)" stroke="#e0a39a" stroke-width="2" stroke-linejoin="round" />
+          <path d="M104 226 L180 278 L142 324 Z" fill="#e6e6fa" opacity="0.6" />
+          <path d="M256 226 L180 278 L218 324 Z" fill="#f3d1c8" opacity="0.58" />
+
+          <!-- Flowing Rose-Gold Silk Bow -->
+          <g transform="translate(180, 286)">
+            <path d="M-6 6 Q-24 30, -34 54 L-18 48 Q-12 28, -2 10 Z" fill="url(#silkBow)" stroke="#382147" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M6 6 Q24 30, 34 54 L18 48 Q12 28, 2 10 Z" fill="url(#silkBow)" stroke="#382147" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M0 0 C-26 -24, -48 -4, -36 14 C-26 26, -6 12, 0 3 Z" fill="url(#silkBow)" stroke="#382147" stroke-width="1.6" />
+            <path d="M0 0 C26 -24, 48 -4, 36 14 C26 26, 6 12, 0 3 Z" fill="url(#silkBow)" stroke="#382147" stroke-width="1.6" />
+            <circle cx="0" cy="2" r="7.5" fill="#f8e3dc" stroke="#382147" stroke-width="1.6" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Rose Bloom Progress Tracker (0/7) -->
+      <div class="w-full max-w-[290px] mx-auto mb-5">
+        <p id="roseCounterText" class="text-xs font-semibold text-[#6c4f82] mb-1.5">
+          0 / 7 roses bloomed 🌹
+        </p>
+        <div class="w-full h-2 rounded-full bg-[#e6e6fa] overflow-hidden border border-[#e0a39a]/60">
+          <div
+            id="roseProgressBar"
+            class="h-full w-0 rounded-full bg-gradient-to-r from-[#e55b84] via-[#e0a39a] to-[#8b5fbf] transition-all duration-300"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Page 2 CTA Button -->
+      <button
+        id="toPage3Btn"
+        type="button"
+        class="magic-cta w-full py-3.5 px-6 rounded-full text-white font-bold text-[15px] tracking-wide cursor-pointer"
+      >
+        Read Your Soulmate Letter 💌
+      </button>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: MY FAVORITE STORY, MY SOULMATE                              -->
+    <!-- =================================================================== -->
+    <section id="page3" class="chapter-page">
+      <div class="text-center mb-5">
+        <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#d48c84]">
+          Page III • 18 Days Until 18
+        </span>
+        <h2 class="font-serif-book text-3xl font-bold text-[#382147] leading-tight mt-0.5">
+          My Favorite Story, <span class="rose-gold-text italic">My Soulmate</span>
+        </h2>
+      </div>
+
+      <!-- STAGE A: Tactile Lavender-Linen Wax-Sealed Envelope -->
+      <div id="envelopeStage" class="envelope-stage flex flex-col items-center my-4">
+        <div
+          id="envelopeBox"
+          class="envelope-box"
+          role="button"
+          tabindex="0"
+          aria-label="Tap the rose-gold wax seal to open your soulmate letter"
+        >
+          <div class="envelope-linen">
+            <div class="envelope-card-peek">
+              <span class="font-hand text-2xl font-bold text-[#a85c54]">My Dearest Sweetu...</span>
+              <div class="w-2/3 h-0.5 bg-[#e6e6fa] mt-2 rounded-full"></div>
+              <div class="w-1/2 h-0.5 bg-[#e6e6fa] mt-2 rounded-full"></div>
+            </div>
+
+            <svg class="absolute inset-0 w-full h-full z-[3] pointer-events-none" viewBox="0 0 340 226" preserveAspectRatio="none">
+              <polygon points="0,0 170,116 0,226" fill="#eee8fc" opacity="0.92" />
+              <polygon points="340,0 170,116 340,226" fill="#e4dbfa" opacity="0.92" />
+              <polygon points="0,226 170,104 340,226" fill="#f5f0ff" stroke="#e0a39a" stroke-width="1.6" />
+            </svg>
+
+            <!-- Address Plate -->
+            <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-[4] bg-[#fffaf5]/95 border border-[#e0a39a] rounded-xl px-3.5 py-1.5 text-center shadow-sm whitespace-nowrap pointer-events-none">
+              <p class="font-hand text-[19px] font-bold text-[#382147] leading-tight">
+                To: My Sweetheart (Miss Gorgeous) 💌
+              </p>
+              <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#d48c84]">
+                From: Forever Yours
+              </p>
+            </div>
+          </div>
+
+          <div class="envelope-flap">
+            <svg viewBox="0 0 340 120" class="w-full h-full drop-shadow-sm" preserveAspectRatio="none">
+              <polygon points="2,2 338,2 170,116" fill="#e6e6fa" stroke="#e0a39a" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <!-- Metallic Rose-Gold Wax Seal Stamped with Purple Heart -->
+          <div class="wax-seal-btn">
+            <svg class="seal-cracks" viewBox="0 0 68 68">
+              <path d="M34 5 L29 22 L38 35 L28 50 L35 63" fill="none" stroke="#fffaf5" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M12 29 L29 22 M56 41 L38 35" fill="none" stroke="#fffaf5" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+            <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-sm" aria-hidden="true">
+              <path
+                d="M16 26.5 C16 26.5, 5 19.8, 5 12 C5 8, 8.2 5, 11.8 5 C13.9 5, 15.3 6.2, 16 7.6 C16.7 6.2, 18.1 5, 20.2 5 C23.8 5, 27 8, 27 12 C27 19.8, 16 26.5, 16 26.5 Z"
+                fill="#8b5fbf"
+                stroke="#f8e3dc"
+                stroke-width="1.3"
+              />
+            </svg>
+          </div>
+        </div>
+        <p class="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-[#8b5fbf] animate-pulse">
+          Tap wax seal to open ✨
+        </p>
+      </div>
+
+      <!-- STAGE B: Unfolded Watercolor Stationery Letter -->
+      <article id="stationeryLetter" class="stationery-letter px-5 py-6 sm:px-6 sm:py-7">
+        <svg viewBox="0 0 36 36" class="w-7 h-7 absolute top-2.5 left-2.5 text-[#d48c84] opacity-75 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 30 V8 Q4 4 8 4 H30" />
+          <circle cx="9" cy="9" r="2" fill="currentColor" />
+        </svg>
+        <svg viewBox="0 0 36 36" class="w-7 h-7 absolute top-2.5 right-2.5 text-[#d48c84] opacity-75 pointer-events-none scale-x-[-1]" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 30 V8 Q4 4 8 4 H30" />
+          <circle cx="9" cy="9" r="2" fill="currentColor" />
+        </svg>
+
+        <div class="relative z-10 space-y-3.5 text-[14.5px] sm:text-[15px] leading-relaxed text-[#382147]">
+          <p class="letter-line font-hand text-3xl font-bold text-[#a85c54]" style="transition-delay: 0.1s;">
+            My dearest Sweetu,
+          </p>
+
+          <p class="letter-line" style="transition-delay: 0.28s;">
+            Every unforgettable romance novel begins with a slightly breathless prologue—so forgive me for arriving one tiny day late for December 3rd, <strong>Choozi</strong>. I wanted every page of your 18-day countdown to feel as magical and thoughtful as the love of my life deserves.
+          </p>
+
+          <p class="letter-line" style="transition-delay: 0.46s;">
+            Watching you step toward <strong>18 on December 21st</strong> fills my heart with pure wonder, <strong>Baby</strong>. I adore your love for meaningful romance and ethical stories, your eye for all things cute and aesthetic, and the gentle, principled soul that makes you shine brighter than any purple starry sky.
+          </p>
+
+          <p class="letter-line" style="transition-delay: 0.64s;">
+            You are my soulmate, my safest home, and my favorite chapter in every universe, <strong>my Chocopie</strong>. I purple you endlessly—and I can’t wait to spoil you with 17 more little surprises leading right up to your 18th birthday.
+          </p>
+
+          <p class="letter-line font-hand text-2xl font-bold text-[#8b5fbf] pt-1" style="transition-delay: 0.82s;">
+            Always &amp; in every lifetime,<br />
+            <span class="text-[#a85c54]">Yours 💜</span>
+          </p>
+        </div>
+
+        <!-- Grand Finale Button & Hidden P.S. Keepsake -->
+        <div class="relative z-10 mt-6 pt-5 border-t border-dashed border-[#e0a39a] flex flex-col items-center gap-3.5">
+          <button
+            id="finaleBtn"
+            type="button"
+            class="magic-cta w-full py-3.5 px-5 rounded-full text-white font-bold text-[15px] tracking-wide cursor-pointer"
+          >
+            Accept Belated Hug, Choozi? 💜
+          </button>
+
+          <div id="psKeepsake" class="ps-keepsake w-full">
+            <div class="mt-1 bg-gradient-to-br from-[#f5f0ff] via-[#fffaf5] to-[#fcebe6] border border-[#e0a39a] rounded-2xl px-4 py-4 shadow-md relative">
+              <div class="w-14 h-3 bg-[#e0a39a]/75 rounded-sm mx-auto -mt-5 mb-2 rotate-1"></div>
+              <p class="font-hand text-[22px] font-bold text-[#382147] leading-snug text-center">
+                P.S. Since I was 1 day late for Dec 3, you don't have to wait—today's Day 2 surprise (Dec 4 • 17 Days Until 18) is already waiting for you right now, Babe! 🌹✨
+              </p>
+            </div>
+          </div>
+
+          <button
+            id="replayAllBtn"
+            type="button"
+            class="text-xs font-semibold text-[#8b5fbf] hover:text-[#d48c84] underline underline-offset-4 transition cursor-pointer mt-1"
+          >
+            Replay from Prologue ↺
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const bgMusic = document.getElementById('bgMusic');
+      const fxCanvas = document.getElementById('fxCanvas');
+      const ctx2d = fxCanvas.getContext('2d');
+      const ambientBackdrop = document.getElementById('ambientBackdrop');
+      const musicPill = document.getElementById('musicPill');
+      const musicLabel = document.getElementById('musicLabel');
+
+      const pages = {
+        1: document.getElementById('page1'),
+        2: document.getElementById('page2'),
+        3: document.getElementById('page3')
+      };
+      const navDots = document.querySelectorAll('.chapter-nav-dot');
+
+      const whaleTrigger = document.getElementById('whaleTrigger');
+      const whaleBubble = document.getElementById('whaleBubble');
+      const whaleSpeechText = document.getElementById('whaleSpeechText');
+      const popPetalsMiniBtn = document.getElementById('popPetalsMiniBtn');
+      const toPage2Btn = document.getElementById('toPage2Btn');
+
+      const roseHeads = document.querySelectorAll('.rose-head');
+      const complimentPill = document.getElementById('complimentPill');
+      const complimentText = document.getElementById('complimentText');
+      const roseCounterText = document.getElementById('roseCounterText');
+      const roseProgressBar = document.getElementById('roseProgressBar');
+      const toPage3Btn = document.getElementById('toPage3Btn');
+
+      const envelopeStage = document.getElementById('envelopeStage');
+      const envelopeBox = document.getElementById('envelopeBox');
+      const stationeryLetter = document.getElementById('stationeryLetter');
+      const finaleBtn = document.getElementById('finaleBtn');
+      const psKeepsake = document.getElementById('psKeepsake');
+      const replayAllBtn = document.getElementById('replayAllBtn');
+
+      let currentPage = 1;
+      let whaleMsgIdx = 0;
+      const bloomedRoses = new Set();
+      let envelopeOpened = false;
+      let finaleTriggered = false;
+
+      const whaleMessages = [
+        'Hi Miss Gorgeous! ✨',
+        "You're my whole world, Sweetu 💜",
+        'Just for my Chocopie 🍫🌹',
+        "Sorry I'm 1 day late, Choozi! 🥺",
+        'I purple you endlessly, Baby 🐋'
+      ];
+
+      const bouquetLoveNotes = [
+        '1. Your smile is my favorite chapter, Sweetu 💜',
+        '2. Every rose is jealous of your grace, Miss Gorgeous 🌹',
+        '3. My safest home & soulmate in every universe, Baby ✨',
+        '4. I purple you beyond every starry sky, Choozi 🐋💜',
+        "5. Sweetest, purest heart I've ever known, my Chocopie 🍫",
+        '6. Watching you turn 18 is my greatest gift, Babe 🎀',
+        "7. Forever isn't even long enough with you, Sweetheart 💌"
+      ];
+
+      // =======================================================================
+      // 1. AMBIENT TWINKLING STARS
+      // =======================================================================
+      function initBackdropStars() {
+        for (let i = 0; i < 34; i++) {
+          const s = document.createElement('div');
+          s.className = 'bg-star';
+          const size = 2 + Math.random() * 3.4;
+          s.style.width = `${size}px`;
+          s.style.height = `${size}px`;
+          s.style.left = `${Math.random() * 100}%`;
+          s.style.top = `${Math.random() * 100}%`;
+          s.style.animationDuration = `${2.2 + Math.random() * 3.8}s`;
+          s.style.animationDelay = `${Math.random() * -5}s`;
+          ambientBackdrop.appendChild(s);
+        }
+      }
+
+      // =======================================================================
+      // 2. LOCAL MP3 BACKGROUND MUSIC CONTROLLER (msc_1.mp3)
+      //    iOS-safe smooth volume fade-in (0 -> 0.85 over ~1.2s) & fade-out
+      // =======================================================================
+      const MusicController = (function () {
+        let isPlaying = false;
+        let userPaused = false;
+        let fadeInterval = null;
+        const TARGET_VOL = 0.85;
+
+        function safeSetVolume(v) {
+          try {
+            bgMusic.volume = Math.min(1, Math.max(0, v));
+          } catch (e) {
+            // iOS Safari treats audio.volume as read-only; ignore gracefully
+          }
+        }
+
+        function clearFade() {
+          if (fadeInterval) {
+            clearInterval(fadeInterval);
+            fadeInterval = null;
+          }
+        }
+
+        function fadeVolume(from, to, durationMs, onDone) {
+          clearFade();
+          const steps = 24;
+          const stepMs = durationMs / steps;
+          let step = 0;
+          safeSetVolume(from);
+          fadeInterval = setInterval(() => {
+            step++;
+            const val = from + ((to - from) * step) / steps;
+            safeSetVolume(val);
+            if (step >= steps) {
+              clearFade();
+              if (onDone) onDone();
+            }
+          }, stepMs);
+        }
+
+        function updateUI() {
+          musicPill.classList.toggle('playing', isPlaying);
+          musicPill.setAttribute('aria-pressed', String(isPlaying));
+          musicLabel.textContent = isPlaying ? '♪ Playing' : 'Tap for music ♪';
+        }
+
+        function start(isAuto = false) {
+          if (isPlaying || (isAuto && userPaused)) return;
+          try {
+            safeSetVolume(0);
+            const playPromise = bgMusic.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise
+                .then(() => {
+                  isPlaying = true;
+                  updateUI();
+                  fadeVolume(0, TARGET_VOL, 1200);
+                })
+                .catch(() => {
+                  isPlaying = false;
+                  updateUI();
+                });
+            } else {
+              isPlaying = true;
+              updateUI();
+              fadeVolume(0, TARGET_VOL, 1200);
+            }
+          } catch (e) {
+            isPlaying = false;
+            updateUI();
+          }
+        }
+
+        function pause(byUser = false) {
+          if (byUser) userPaused = true;
+          if (!isPlaying) return;
+          isPlaying = false;
+          updateUI();
+          const startVol = typeof bgMusic.volume === 'number' ? bgMusic.volume : TARGET_VOL;
+          fadeVolume(startVol, 0, 380, () => {
+            try {
+              bgMusic.pause();
+            } catch (e) {}
+          });
+        }
+
+        function toggle() {
+          if (isPlaying) pause(true);
+          else {
+            userPaused = false;
+            start(false);
+          }
+        }
+
+        return { start, pause, toggle };
+      })();
+
+      // =======================================================================
+      // 3. LIGHT WEB AUDIO INTERACTION SFX
+      //    (Sparkle chime, petal/bubble pop, wax seal crack, harp flourish)
+      // =======================================================================
+      const SFX = (function () {
+        let ctx = null;
+        const midiToFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+        function ensureCtx() {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!ctx) ctx = new AC();
+          if (ctx.state === 'suspended') ctx.resume();
+          return ctx;
+        }
+
+        function bubblePop() {
+          try {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            const o = c.createOscillator();
+            const g = c.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(420 + Math.random() * 140, now);
+            o.frequency.exponentialRampToValueAtTime(920 + Math.random() * 180, now + 0.085);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.08, now + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+            o.connect(g);
+            g.connect(c.destination);
+            o.start(now);
+            o.stop(now + 0.17);
+          } catch (e) {}
+        }
+
+        function sparkleChime() {
+          try {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            [77, 81, 84].forEach((m, i) => {
+              const t = now + i * 0.055;
+              const o = c.createOscillator();
+              const g = c.createGain();
+              o.type = 'triangle';
+              o.frequency.setValueAtTime(midiToFreq(m), t);
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.linearRampToValueAtTime(0.06, t + 0.012);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+              o.connect(g);
+              g.connect(c.destination);
+              o.start(t);
+              o.stop(t + 0.5);
+            });
+          } catch (e) {}
+        }
+
+        function sealCrack() {
+          try {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            const o = c.createOscillator();
+            const g = c.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(220, now);
+            o.frequency.exponentialRampToValueAtTime(75, now + 0.09);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.11, now + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+            o.connect(g);
+            g.connect(c.destination);
+            o.start(now);
+            o.stop(now + 0.13);
+          } catch (e) {}
+        }
+
+        function harpFlourish(notes = [65, 69, 72, 76, 77, 81, 84]) {
+          try {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            notes.forEach((m, idx) => {
+              const t = now + idx * 0.072;
+              const o = c.createOscillator();
+              const g = c.createGain();
+              o.type = 'sine';
+              o.frequency.setValueAtTime(midiToFreq(m), t);
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.linearRampToValueAtTime(0.09, t + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
+              o.connect(g);
+              g.connect(c.destination);
+              o.start(t);
+              o.stop(t + 1.05);
+            });
+          } catch (e) {}
+        }
+
+        return { bubblePop, sparkleChime, sealCrack, harpFlourish };
+      })();
+
+      // =======================================================================
+      // 4. FULL-SCREEN PARTICLE CANVAS ENGINE
+      //    (Rose Petals, Iridescent Soap Bubbles, Shimmer Rings & Sparkles)
+      // =======================================================================
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        fxCanvas.width = W * dpr;
+        fxCanvas.height = H * dpr;
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const petals = [];
+      const bubbles = [];
+      const popRings = [];
+      const sparkles = [];
+
+      const PETAL_COLORS = [
+        { fill: '#e55b84', edge: '#b5345c' }, // Crimson blush
+        { fill: '#e0a39a', edge: '#b96f68' }, // Rose gold
+        { fill: '#f3d1c8', edge: '#d48c84' }, // Soft pink
+        { fill: '#d8c4f7', edge: '#8b5fbf' }  // Pastel lavender
+      ];
+
+      function spawnPetal(x, y, vx, vy, sizeMult = 1) {
+        const col = PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)];
+        petals.push({
+          x,
+          y,
+          vx,
+          vy,
+          size: (9 + Math.random() * 8) * sizeMult,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.11,
+          flip: Math.random() * Math.PI * 2,
+          vFlip: 0.04 + Math.random() * 0.06,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.02 + Math.random() * 0.03,
+          life: 1,
+          decay: 0.0032 + Math.random() * 0.0024,
+          col
+        });
+      }
+
+      function launchGrandPetalPop() {
+        for (let i = 0; i < 32; i++) {
+          const angle = Math.PI * 0.15 + Math.random() * Math.PI * 0.7;
+          const speed = 2.8 + Math.random() * 6.4;
+          spawnPetal(
+            W * 0.5 + (Math.random() - 0.5) * 80,
+            H * 0.12,
+            Math.cos(angle) * speed * (Math.random() < 0.5 ? -1 : 1),
+            Math.sin(angle) * speed * 0.55 - 2.2,
+            1.08
+          );
+        }
+        for (let i = 0; i < 16; i++) {
+          spawnPetal(0, H * (0.25 + Math.random() * 0.35), 3.4 + Math.random() * 5, -3.4 - Math.random() * 3.4, 1);
+          spawnPetal(W, H * (0.25 + Math.random() * 0.35), -3.4 - Math.random() * 5, -3.4 - Math.random() * 3.4, 1);
+        }
+      }
+
+      function launchPetalBurst(x, y, count = 18) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.8 + Math.random() * 5.2;
+          spawnPetal(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed - 2.2, 0.95);
+        }
+      }
+
+      function launchBubbleSpread(x, y, count = 28, spreadPower = 1) {
+        const bubbleHues = [
+          'rgba(224, 163, 154, 0.42)',
+          'rgba(181, 126, 220, 0.44)',
+          'rgba(255, 228, 236, 0.46)',
+          'rgba(229, 91, 132, 0.36)'
+        ];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = (2.2 + Math.random() * 5.3) * spreadPower;
+          bubbles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            r: (7 + Math.random() * 14) * (spreadPower > 1.1 ? 1.15 : 1),
+            wobble: Math.random() * Math.PI * 2,
+            wobbleSpeed: 0.06 + Math.random() * 0.05,
+            color: bubbleHues[Math.floor(Math.random() * bubbleHues.length)],
+            isHeart: Math.random() < 0.28,
+            maxLife: 0.85 + Math.random() * 0.65,
+            age: 0
+          });
+        }
+      }
+
+      function launchSparkles(x, y, count = 16) {
+        const colors = ['#f3d1c8', '#e0a39a', '#b57edc', '#e55b84', '#fffaf5'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.4 + Math.random() * 4.4;
+          sparkles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.1,
+            size: 5 + Math.random() * 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            isHeart: Math.random() < 0.42,
+            rot: Math.random() * Math.PI,
+            life: 1,
+            decay: 0.018 + Math.random() * 0.014
+          });
+        }
+      }
+
+      function drawHeartPath(c, size) {
+        c.beginPath();
+        c.moveTo(0, size * 0.3);
+        c.bezierCurveTo(-size, -size * 0.4, -size * 0.5, -size * 1.15, 0, -size * 0.45);
+        c.bezierCurveTo(size * 0.5, -size * 1.15, size, -size * 0.4, 0, size * 0.3);
+        c.closePath();
+      }
+
+      function drawStar4(c, r) {
+        c.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const rad = i % 2 === 0 ? r : r * 0.34;
+          const a = (i * Math.PI) / 4;
+          if (i === 0) c.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          else c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        }
+        c.closePath();
+      }
+
+      let ambientTick = 0;
+
+      function animateFX() {
+        ctx2d.clearRect(0, 0, W, H);
+        ambientTick++;
+
+        if (ambientTick % 38 === 0 && petals.length < 44) {
+          spawnPetal(Math.random() * W, -16, (Math.random() - 0.5) * 0.9, 0.8 + Math.random() * 1.1, 0.85);
+        }
+
+        // Rose Petals
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.swayPhase += p.swaySpeed;
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.65;
+          p.y += p.vy;
+          p.vx *= 0.985;
+          p.vy = Math.min(p.vy + 0.065, 3.2);
+          p.rot += p.vRot;
+          p.flip += p.vFlip;
+          p.life -= p.decay;
+
+          if (p.life <= 0 || p.y > H + 40) {
+            petals.splice(i, 1);
+            continue;
+          }
+
+          ctx2d.save();
+          ctx2d.translate(p.x, p.y);
+          ctx2d.rotate(p.rot);
+          ctx2d.scale(1, Math.cos(p.flip) * 0.65 + 0.35);
+          ctx2d.globalAlpha = Math.min(1, p.life * 1.4);
+
+          const s = p.size;
+          ctx2d.beginPath();
+          ctx2d.moveTo(0, -s);
+          ctx2d.bezierCurveTo(s * 0.95, -s * 0.7, s * 0.9, s * 0.65, 0, s);
+          ctx2d.bezierCurveTo(-s * 0.9, s * 0.65, -s * 0.95, -s * 0.7, 0, -s);
+          ctx2d.fillStyle = p.col.fill;
+          ctx2d.fill();
+          ctx2d.strokeStyle = p.col.edge;
+          ctx2d.lineWidth = 0.7;
+          ctx2d.stroke();
+          ctx2d.restore();
+        }
+
+        // Iridescent Soap Bubbles
+        for (let i = bubbles.length - 1; i >= 0; i--) {
+          const b = bubbles[i];
+          b.age += 0.016;
+          b.wobble += b.wobbleSpeed;
+          b.vx *= 0.965;
+          b.vy = b.vy * 0.965 - 0.065;
+          b.x += b.vx + Math.sin(b.wobble) * 0.6;
+          b.y += b.vy;
+
+          if (b.age >= b.maxLife) {
+            popRings.push({ x: b.x, y: b.y, r: b.r * 0.7, maxR: b.r * 1.85, alpha: 0.75 });
+            bubbles.splice(i, 1);
+            continue;
+          }
+
+          const fade = b.age > b.maxLife * 0.75 ? (b.maxLife - b.age) / (b.maxLife * 0.25) : 1;
+          ctx2d.save();
+          ctx2d.translate(b.x, b.y);
+          ctx2d.globalAlpha = fade * 0.92;
+
+          if (b.isHeart) {
+            drawHeartPath(ctx2d, b.r * 0.95);
+            ctx2d.fillStyle = b.color;
+            ctx2d.fill();
+            ctx2d.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx2d.lineWidth = 1.2;
+            ctx2d.stroke();
+          } else {
+            ctx2d.beginPath();
+            ctx2d.arc(0, 0, b.r, 0, Math.PI * 2);
+            const grad = ctx2d.createRadialGradient(-b.r * 0.35, -b.r * 0.35, b.r * 0.1, 0, 0, b.r);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 0.78)');
+            grad.addColorStop(0.55, b.color);
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0.56)');
+            ctx2d.fillStyle = grad;
+            ctx2d.fill();
+            ctx2d.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx2d.lineWidth = 1.1;
+            ctx2d.stroke();
+
+            ctx2d.beginPath();
+            ctx2d.ellipse(-b.r * 0.34, -b.r * 0.34, b.r * 0.22, b.r * 0.13, -0.6, 0, Math.PI * 2);
+            ctx2d.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            ctx2d.fill();
+          }
+          ctx2d.restore();
+        }
+
+        // Shimmer Pop Rings
+        for (let i = popRings.length - 1; i >= 0; i--) {
+          const r = popRings[i];
+          r.r += (r.maxR - r.r) * 0.22;
+          r.alpha -= 0.06;
+          if (r.alpha <= 0) {
+            popRings.splice(i, 1);
+            continue;
+          }
+          ctx2d.save();
+          ctx2d.beginPath();
+          ctx2d.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+          ctx2d.strokeStyle = `rgba(243, 209, 200, ${r.alpha})`;
+          ctx2d.lineWidth = 1.5;
+          ctx2d.stroke();
+          ctx2d.restore();
+        }
+
+        // Sparkles & Micro-Hearts
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const sp = sparkles[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vx *= 0.96;
+          sp.vy *= 0.96;
+          sp.rot += 0.07;
+          sp.life -= sp.decay;
+          if (sp.life <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          ctx2d.save();
+          ctx2d.translate(sp.x, sp.y);
+          ctx2d.rotate(sp.rot);
+          ctx2d.globalAlpha = sp.life;
+          ctx2d.fillStyle = sp.color;
+          if (sp.isHeart) drawHeartPath(ctx2d, sp.size * 0.75);
+          else drawStar4(ctx2d, sp.size);
+          ctx2d.fill();
+          ctx2d.restore();
+        }
+
+        requestAnimationFrame(animateFX);
+      }
+
+      // =======================================================================
+      // 5. SMOOTH 3-PAGE NAVIGATION
+      // =======================================================================
+      function goToPage(num) {
+        if (num === currentPage) return;
+        const prev = pages[currentPage];
+        const next = pages[num];
+        if (!prev || !next) return;
+
+        prev.classList.remove('visible');
+        setTimeout(() => {
+          prev.classList.remove('active');
+          next.classList.add('active');
+          void next.offsetWidth;
+          next.classList.add('visible');
+          currentPage = num;
+
+          navDots.forEach((d) => {
+            d.classList.toggle('active', Number(d.dataset.goto) === num);
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 260);
+      }
+
+      navDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          SFX.bubblePop();
+          goToPage(Number(dot.dataset.goto));
+        });
+      });
+
+      function getCenter(el) {
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }
+
+      // =======================================================================
+      // 6. PAGE 1 INTERACTIONS
+      // =======================================================================
+      function handleWhaleTap() {
+        whaleMsgIdx = (whaleMsgIdx + 1) % whaleMessages.length;
+        SFX.sparkleChime();
+
+        whaleTrigger.classList.remove('bouncing');
+        void whaleTrigger.offsetWidth;
+        whaleTrigger.classList.add('bouncing', 'blushing');
+
+        whaleBubble.style.transform = 'scale(0.92)';
+        whaleBubble.style.opacity = '0.4';
+        setTimeout(() => {
+          whaleSpeechText.textContent = whaleMessages[whaleMsgIdx];
+          whaleBubble.style.transform = 'scale(1)';
+          whaleBubble.style.opacity = '1';
+        }, 140);
+
+        const c = getCenter(whaleTrigger);
+        launchPetalBurst(c.x, c.y - 10, 14);
+        launchSparkles(c.x, c.y - 10, 10);
+
+        setTimeout(() => whaleTrigger.classList.remove('blushing'), 850);
+      }
+
+      whaleTrigger.addEventListener('click', handleWhaleTap);
+      whaleTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleWhaleTap();
+        }
+      });
+
+      popPetalsMiniBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        SFX.bubblePop();
+        launchGrandPetalPop();
+      });
+
+      toPage2Btn.addEventListener('click', () => {
+        const c = getCenter(toPage2Btn);
+        SFX.bubblePop();
+        launchBubbleSpread(c.x, c.y, 32, 1.08);
+        launchSparkles(c.x, c.y, 12);
+        setTimeout(() => goToPage(2), 420);
+      });
+
+      // =======================================================================
+      // 7. PAGE 2 INTERACTIONS (7-ROSE BLOOMING BOUQUET)
+      // =======================================================================
+      roseHeads.forEach((rose) => {
+        rose.addEventListener('click', () => {
+          const roseIdx = Number(rose.dataset.rose);
+          rose.classList.remove('popped');
+          void rose.offsetWidth;
+          rose.classList.add('popped');
+
+          const c = getCenter(rose);
+          SFX.bubblePop();
+          launchPetalBurst(c.x, c.y, 18);
+          launchSparkles(c.x, c.y, 14);
+          launchBubbleSpread(c.x, c.y, 10, 0.74);
+
+          complimentPill.classList.add('swap');
+          setTimeout(() => {
+            complimentText.textContent = bouquetLoveNotes[roseIdx % bouquetLoveNotes.length];
+            complimentPill.classList.remove('swap');
+          }, 150);
+
+          bloomedRoses.add(roseIdx);
+          const count = bloomedRoses.size;
+          roseProgressBar.style.width = `${(count / 7) * 100}%`;
+          if (count < 7) {
+            roseCounterText.textContent = `${count} / 7 roses bloomed 🌹`;
+          } else {
+            roseCounterText.textContent = `7 / 7 roses bloomed for you, my Chocopie! 🌹✨`;
+            SFX.harpFlourish([65, 69, 72, 77, 81]);
+          }
+
+          if (count >= 3) {
+            toPage3Btn.classList.add('glow-ready');
+          }
+        });
+      });
+
+      toPage3Btn.addEventListener('click', () => {
+        const c = getCenter(toPage3Btn);
+        SFX.bubblePop();
+        launchBubbleSpread(c.x, c.y, 32, 1.08);
+        setTimeout(() => goToPage(3), 420);
+      });
+
+      // =======================================================================
+      // 8. PAGE 3 INTERACTIONS (WAX-SEALED ENVELOPE & FINALE)
+      // =======================================================================
+      function openWaxEnvelope() {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+
+        const c = getCenter(envelopeBox);
+        envelopeBox.classList.add('cracking');
+        SFX.sealCrack();
+        setTimeout(() => SFX.harpFlourish([65, 69, 72, 76, 77, 81]), 110);
+        launchPetalBurst(c.x, c.y, 24);
+        launchSparkles(c.x, c.y, 22);
+
+        setTimeout(() => {
+          envelopeBox.classList.add('opened');
+        }, 160);
+
+        setTimeout(() => {
+          envelopeStage.style.display = 'none';
+          stationeryLetter.classList.add('open');
+          void stationeryLetter.offsetWidth;
+          stationeryLetter.classList.add('visible');
+        }, 940);
+      }
+
+      envelopeBox.addEventListener('click', openWaxEnvelope);
+      envelopeBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openWaxEnvelope();
+        }
+      });
+
+      finaleBtn.addEventListener('click', () => {
+        const c = getCenter(finaleBtn);
+        SFX.harpFlourish([65, 69, 72, 76, 77, 81, 84, 88]);
+        launchBubbleSpread(c.x, c.y, 54, 1.38);
+        launchSparkles(c.x, c.y, 28);
+        launchGrandPetalPop();
+
+        if (!finaleTriggered) {
+          finaleTriggered = true;
+          finaleBtn.textContent = 'Unlocked: Day 2 awaits you today, Babe ✨';
+          psKeepsake.classList.add('revealed');
+        }
+      });
+
+      replayAllBtn.addEventListener('click', () => {
+        SFX.bubblePop();
+        envelopeOpened = false;
+        envelopeBox.classList.remove('cracking', 'opened');
+        stationeryLetter.classList.remove('visible', 'open');
+        envelopeStage.style.display = 'flex';
+        goToPage(1);
+        setTimeout(launchGrandPetalPop, 450);
+      });
+
+      // =======================================================================
+      // 9. MUSIC PILL & SEAMLESS AUTO-START ON FIRST TAP
+      // =======================================================================
+      musicPill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        MusicController.toggle();
+      });
+
+      function autoStartMusic(e) {
+        if (e.target.closest('#musicPill')) return;
+        MusicController.start(true);
+        document.removeEventListener('pointerdown', autoStartMusic);
+        document.removeEventListener('keydown', autoStartMusic);
+      }
+
+      document.addEventListener('pointerdown', autoStartMusic, { passive: true });
+      document.addEventListener('keydown', autoStartMusic);
+
+      // =======================================================================
+      // 10. BOOTSTRAP & CELEBRATORY ENTRANCE PETAL POP
+      // =======================================================================
+      initBackdropStars();
+      requestAnimationFrame(animateFX);
+      window.addEventListener('load', () => {
+        setTimeout(launchGrandPetalPop, 260);
+      });
+    })();
+  </script>
+</body>
+</html>
