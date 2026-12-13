@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chapter 11 — Café Jagriti ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Unified GitHub Pages Shared Essentials (Relative Paths Only) -->
+  <link rel="stylesheet" href="../essentials/memory.css" />
+  <link rel="stylesheet" href="../essentials/shared.css" />
+  <script defer src="../essentials/config.js"></script>
+  <script defer src="../essentials/memory.js"></script>
+  <script defer src="../essentials/shared.js"></script>
+
+  <style>
+    :root {
+      --vanilla: #F6E5D0;
+      --parchment: #FFF8EC;
+      --strawberry: #C77D87;
+      --blush: #F4DCE0;
+      --mocha: #80543E;
+      --espresso: #3B241A;
+      --matcha: #A8B69B;
+      --caramel: #E9BF80;
+      --ink: #3B241A;
+      --ink-soft: #6B4A38;
+      --card-bg: #FFF9F0;
+      --card-border: #D9B790;
+      --shadow: 0 12px 28px -12px rgba(59, 36, 26, 0.24);
+    }
+
+    body.night-mode {
+      --vanilla: #1B120E;
+      --parchment: #261A15;
+      --strawberry: #D98F9A;
+      --blush: #3A2525;
+      --mocha: #A8765A;
+      --espresso: #FFF4E4;
+      --matcha: #8FA382;
+      --caramel: #E9BF80;
+      --ink: #FAF0E2;
+      --ink-soft: #D6BEA8;
+      --card-bg: #261A15;
+      --card-border: #634333;
+      --shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden; }
+
+    body {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--vanilla);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(233, 191, 128, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(199, 125, 135, 0.16) 0%, transparent 45%),
+        radial-gradient(rgba(128, 84, 62, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      color: var(--ink);
+      min-height: 100dvh;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    body.night-mode {
+      background-image:
+        radial-gradient(circle at 50% 8%, rgba(233, 191, 128, 0.15) 0%, transparent 48%),
+        radial-gradient(circle at 15% 80%, rgba(199, 125, 135, 0.08) 0%, transparent 45%),
+        radial-gradient(rgba(233, 191, 128, 0.05) 1px, transparent 1px);
+    }
+
+    button, input { font-family: inherit; }
+    a { color: inherit; }
+    .hidden { display: none !important; }
+
+    /* ===================================================================== */
+    /* TOP BAR & ORDER-TICKET SECRETS COUNTER                                */
+    /* ===================================================================== */
+    .top-bar {
+      position: sticky; top: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 12px;
+      background: rgba(255, 248, 236, 0.94);
+      border-bottom: 2px solid var(--card-border);
+      backdrop-filter: blur(8px);
+    }
+    body.night-mode .top-bar { background: rgba(30, 20, 16, 0.95); }
+
+    .top-left, .top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .brand-tag {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 14px; font-weight: 700; color: var(--mocha);
+      white-space: nowrap;
+    }
+    body.night-mode .brand-tag { color: var(--caramel); }
+
+    .hud-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 32px; padding: 0 10px; border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: var(--card-bg); color: var(--ink);
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .hud-btn:hover { border-color: var(--strawberry); }
+    .hud-btn:active { transform: scale(0.94); }
+
+    /* Perforated Order-Ticket Secrets Button */
+    .ticket-btn {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 32px; padding: 0 12px; border-radius: 6px;
+      border: 1.5px dashed var(--mocha);
+      background: #FFFDF7; color: #3B241A;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 3px 8px rgba(59, 36, 26, 0.14);
+    }
+    body.night-mode .ticket-btn { background: #36251D; color: #E9BF80; border-color: #E9BF80; }
+    .ticket-btn.bump { animation: bumpPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes bumpPop { 0%{transform:scale(1)} 45%{transform:scale(1.18)} 100%{transform:scale(1)} }
+
+    /* ===================================================================== */
+    /* VIEWS & CONTAINER                                                     */
+    /* ===================================================================== */
+    .app-wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 14px 12px 92px; }
+    .view-section { display: none; animation: fadeSlide 0.35s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 999px;
+      border: 2px solid #5A3B2B;
+      background: linear-gradient(180deg, #D98C96 0%, #C77D87 100%);
+      color: #FFFDF9; font-size: 13px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 0 #7E4850;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #7E4850; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 8px 13px; border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: var(--parchment); color: var(--ink);
+      font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn-secondary:active { transform: scale(0.96); }
+
+    .btn-chip {
+      padding: 6px 11px; border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: var(--card-bg); color: var(--ink);
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-chip.active {
+      background: var(--strawberry); color: #FFFDF9; border-color: #7E4850;
+    }
+
+    /* ===================================================================== */
+    /* A. AUTHENTIC OLD-AESTHETIC VINTAGE CAFÉ STOREFRONT                    */
+    /* ===================================================================== */
+    .storefront-wrap { max-width: 560px; margin: 4px auto 0; text-align: center; }
+
+    .vintage-signboard {
+      position: relative;
+      background: linear-gradient(180deg, #4D2F22 0%, #362017 100%);
+      border: 3px solid #D9B790;
+      border-radius: 14px 14px 4px 4px;
+      padding: 16px 18px 14px;
+      color: #FFF8EC;
+      box-shadow: 0 10px 24px rgba(34, 18, 12, 0.35), inset 0 0 0 2px rgba(233, 191, 128, 0.28);
+    }
+    .sign-rivet {
+      position: absolute; width: 8px; height: 8px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFF4DB, #C59146);
+      border: 1px solid #5A3B2B;
+    }
+    .sign-rivet.tl { top: 8px; left: 8px; } .sign-rivet.tr { top: 8px; right: 8px; }
+    .sign-rivet.bl { bottom: 8px; left: 8px; } .sign-rivet.br { bottom: 8px; right: 8px; }
+
+    .sign-est {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      letter-spacing: 0.16em; color: #E9BF80; margin-bottom: 4px;
+    }
+    .sign-title {
+      margin: 0; font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.7rem, 6vw, 2.3rem); letter-spacing: 0.04em;
+      color: #FFF8EC; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .sign-sub {
+      margin: 4px 0 0; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.1em; color: #F4DCE0;
+    }
+
+    /* Gooseneck Lamps */
+    .lamp-row {
+      display: flex; justify-content: space-around; padding: 0 36px;
+      margin-top: -2px; position: relative; z-index: 4; pointer-events: none;
+    }
+    .gooseneck-lamp {
+      width: 34px; height: 18px; border-radius: 18px 18px 4px 4px;
+      background: #4D2F22; border: 2px solid #E9BF80; position: relative;
+    }
+    .gooseneck-lamp::after {
+      content: ''; position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+      width: 58px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 232, 165, 0.55) 0%, transparent 72%);
+      opacity: 0.45; transition: opacity 0.5s ease;
+    }
+    .storefront-wrap.cafe-open .gooseneck-lamp::after { opacity: 1; }
+
+    /* Scalloped Strawberry & Vanilla Striped Awning */
+    .awning-bar {
+      position: relative; z-index: 3; height: 34px; margin: -6px -4px 0;
+      background: repeating-linear-gradient(90deg, #C77D87 0 28px, #FFF8EC 28px 56px);
+      border-top: 2px solid #7E4850; border-bottom: 3px solid #7E4850;
+      border-radius: 4px 4px 12px 12px;
+      box-shadow: 0 8px 14px rgba(59, 36, 26, 0.22);
+    }
+
+    /* Architectural Cafe Facade */
+    .facade-body {
+      position: relative;
+      display: grid; grid-template-columns: 1fr 158px 1fr; gap: 10px; align-items: end;
+      padding: 18px 12px 0;
+      background: linear-gradient(180deg, #F3DEC4 0%, #E7CBA7 100%);
+      border-left: 3px solid #80543E; border-right: 3px solid #80543E;
+      border-bottom: 8px solid #5A3B2B;
+      border-radius: 0 0 12px 12px;
+      box-shadow: var(--shadow);
+    }
+    body.night-mode .facade-body { background: linear-gradient(180deg, #34231C 0%, #261914 100%); }
+    @media (max-width: 480px) {
+      .facade-body { grid-template-columns: 1fr 142px 1fr; gap: 6px; padding: 14px 6px 0; }
+    }
+
+    .display-win {
+      height: 158px; margin-bottom: 14px; border-radius: 10px 10px 4px 4px;
+      border: 4px solid #6E4735;
+      background: linear-gradient(180deg, #3D2B24 0%, #2B1D18 100%);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding: 6px; transition: background 0.6s ease, box-shadow 0.6s ease;
+    }
+    .storefront-wrap.cafe-open .display-win {
+      background: linear-gradient(180deg, #FFE8B6 0%, #F7C986 100%);
+      box-shadow: 0 0 22px rgba(233, 191, 128, 0.65);
+    }
+    .win-mullion-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #6E4735; pointer-events: none; }
+    .win-mullion-h { position: absolute; left: 0; right: 0; top: 48%; height: 3px; background: #6E4735; pointer-events: none; }
+
+    /* Tall 3D Swinging Walnut Café Door */
+    .door-frame {
+      position: relative; height: 214px;
+      background: radial-gradient(circle at 50% 45%, #FFE7B3 0%, #E5B46C 68%, #795640 100%);
+      border: 5px solid #4A2D20; border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      perspective: 900px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
+    }
+    .door-panel {
+      position: relative; width: 100%; height: 100%;
+      background: linear-gradient(160deg, #6E4735 0%, #4E3022 100%);
+      border-radius: 5px 5px 0 0;
+      transform-origin: left center;
+      transition: transform 0.9s cubic-bezier(0.32, 0.72, 0.24, 1);
+      cursor: pointer; padding: 10px 10px 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .storefront-wrap.door-swing .door-panel { transform: rotateY(-76deg); }
+
+    .door-glass {
+      position: relative; height: 118px; border-radius: 4px;
+      background: linear-gradient(180deg, #3A2922 0%, #2B1D18 100%);
+      border: 3px solid #3D2419;
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 2px;
+      padding: 2px; transition: background 0.55s ease;
+    }
+    .storefront-wrap.cafe-open .door-glass { background: linear-gradient(180deg, #FFEAC0 0%, #F4C47D 100%); }
+    .door-pane { border: 1px solid rgba(255, 248, 236, 0.18); background: rgba(255, 255, 255, 0.06); }
+
+    /* Hanging Flip-Board Sign (CLOSED / OPEN ♡) */
+    .flip-sign-btn {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 6; width: 92px; height: 42px; padding: 0; border: none; background: transparent;
+      cursor: pointer; perspective: 600px;
+    }
+    .flip-sign-inner {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .storefront-wrap.cafe-open .flip-sign-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: 8px; border: 2px solid #E9BF80;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.08em; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+    .flip-closed { background: #7E3B46; color: #FFF8EC; }
+    .flip-open { background: #5E7B57; color: #FFF8EC; transform: rotateY(180deg); }
+
+    .door-handle {
+      position: absolute; right: 10px; top: 132px;
+      width: 8px; height: 26px; border-radius: 4px;
+      background: linear-gradient(180deg, #FFF0C2, #C59146);
+      border: 1px solid #5A3B2B;
+    }
+    .door-kickplate {
+      height: 14px; margin: 0 -10px;
+      background: linear-gradient(90deg, #B98740, #E9BF80, #B98740);
+      border-top: 1px solid #5A3B2B;
+    }
+
+    .front-note-card {
+      margin-top: 14px; padding: 14px 16px; border-radius: 18px;
+      background: var(--card-bg); border: 2px solid var(--card-border);
+      box-shadow: var(--shadow);
+    }
+    .front-note-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+    .front-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    /* ===================================================================== */
+    /* B. CAFÉ HUB — AWNING, CHALKBOARD & CHILDHOOD-PHOTO DOODLE BOOTH       */
+    /* ===================================================================== */
+    .hub-canopy {
+      position: relative; margin-bottom: 14px;
+      border-radius: 18px; overflow: hidden;
+      border: 2px solid var(--card-border);
+      background: var(--card-bg); box-shadow: var(--shadow);
+    }
+    .hub-pendants {
+      display: flex; justify-content: space-around; align-items: flex-start;
+      padding: 0 14px; height: 42px; margin-top: -4px; pointer-events: none;
+    }
+    .hub-hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px;
+      padding: 10px 14px 14px; align-items: stretch;
+    }
+    @media (max-width: 720px) { .hub-hero-grid { grid-template-columns: 1fr; } }
+
+    .chalkboard {
+      position: relative; border-radius: 14px; padding: 14px 16px;
+      background: #2D3831; border: 6px solid #795640; color: #FFF8EC;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .chalk-title {
+      margin: 0 0 4px; font-family: 'Fraunces', Georgia, serif;
+      font-size: 20px; color: #E9BF80;
+    }
+    .chalk-sub { margin: 0 0 10px; font-family: 'Caveat', cursive; font-size: 19px; color: #F4DCE0; }
+    .chalk-list {
+      margin: 0; padding: 0; list-style: none;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      font-size: 12px; color: #F6E5D0;
+    }
+    .orchid-secret-btn {
+      position: absolute; top: 10px; right: 10px;
+      width: 40px; height: 40px; padding: 0; border-radius: 50%;
+      border: 1.5px dashed rgba(233, 191, 128, 0.55);
+      background: rgba(255, 248, 236, 0.08); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .orchid-secret-btn:hover { transform: scale(1.1) rotate(8deg); background: rgba(233, 191, 128, 0.22); }
+
+    /* Childhood-Photo Doodle Booth Card (Used on Hub AND Jukebox) */
+    .doodle-booth-card {
+      position: relative; border-radius: 16px; padding: 10px 12px;
+      background: linear-gradient(180deg, #FFFDF7 0%, #F7E8D4 100%);
+      border: 2px solid var(--card-border);
+      text-align: center; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    body.night-mode .doodle-booth-card { background: linear-gradient(180deg, #2D201A 0%, #211611 100%); }
+    .doodle-booth-card:hover { border-color: var(--strawberry); }
+    .doodle-booth-card:active { transform: scale(0.98); }
+
+    .booth-badge {
+      font-family: 'Fraunces', Georgia, serif; font-size: 13px; font-weight: 700;
+      color: var(--mocha); margin-bottom: 2px;
+    }
+    body.night-mode .booth-badge { color: var(--caramel); }
+
+    .thought-bubble {
+      display: inline-block; padding: 5px 11px; border-radius: 999px;
+      background: var(--parchment); border: 1.5px solid var(--strawberry);
+      color: var(--ink); font-size: 11.5px; font-weight: 700;
+      margin-bottom: 4px; max-width: 100%;
+    }
+
+    .doodle-svg { width: 100%; max-width: 224px; height: auto; display: block; margin: 0 auto; }
+    .doodle-svg .eyes-happy { opacity: 0; }
+    .doodle-booth-card.sipping .doodle-svg .eyes-open { opacity: 0; }
+    .doodle-booth-card.sipping .doodle-svg .eyes-happy { opacity: 1; }
+    .doodle-svg .sip-arm { transform-origin: 132px 146px; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .doodle-booth-card.sipping .doodle-svg .sip-arm { transform: translate(-10px, -16px) rotate(-18deg); }
+    .doodle-booth-card.swaying .doodle-body { animation: gentleSway 2.4s ease-in-out infinite alternate; transform-origin: 110px 165px; }
+    @keyframes gentleSway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+    /* ./doodle.png Sticker Seated Behind the Cozy Café Bistro Table */
+    .sticker-table-stage {
+      position: relative; width: 100%; max-width: 224px; height: 196px;
+      margin: 0 auto; overflow: hidden;
+    }
+    .sticker-doodle-img {
+      position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+      max-height: 162px; max-width: 178px; width: auto; height: auto;
+      object-fit: contain; pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(59, 36, 26, 0.2));
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center bottom;
+    }
+    .doodle-booth-card.sipping .sticker-doodle-img { transform: translateX(-50%) translateY(-6px) rotate(-2.5deg) scale(1.03); }
+    .doodle-booth-card.swaying .sticker-doodle-img { animation: stickerSway 2.4s ease-in-out infinite alternate; }
+    @keyframes stickerSway {
+      from { transform: translateX(-50%) rotate(-2deg); }
+      to { transform: translateX(-50%) rotate(2deg); }
+    }
+    .sticker-table-fg {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    .doodle-hint-btn {
+      margin-top: 2px; padding: 3px 9px; border-radius: 999px;
+      border: 1px dashed var(--card-border); background: transparent;
+      color: var(--ink-soft); font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .doodle-hint-btn:hover { border-color: var(--strawberry); color: var(--ink); }
+
+    .steam-path { animation: steamRise 2.6s ease-in-out infinite; }
+    @keyframes steamRise { 0%{opacity:0.2;transform:translateY(4px)} 50%{opacity:0.85} 100%{opacity:0.1;transform:translateY(-8px)} }
+
+    /* 5 Station Cards Grid */
+    .stations-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .station-card {
+      position: relative; padding: 14px 12px 16px; border-radius: 18px;
+      border: 2px solid var(--card-border); border-bottom: 6px solid #80543E;
+      background: var(--card-bg); color: var(--ink);
+      text-align: center; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    .station-card:hover { transform: translateY(-2px); border-color: var(--strawberry); }
+    .station-card:active { transform: scale(0.97); }
+    .station-card h3 { margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 14.5px; }
+    .station-card p { margin: 0; font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; }
+
+    /* Cozy Hub Nooks */
+    .nooks-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .nook-card {
+      position: relative; padding: 12px; border-radius: 16px;
+      border: 2px solid var(--card-border); background: var(--card-bg);
+      text-align: center; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .nook-card h4 { margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 13.5px; color: var(--mocha); }
+    body.night-mode .nook-card h4 { color: var(--caramel); }
+    .nook-note { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-soft); }
+
+    /* Heartbeat Mug Pulse & Ripples */
+    .hb-btn {
+      position: relative; width: 92px; height: 84px; border: none; background: transparent;
+      cursor: pointer; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .hb-ring {
+      position: absolute; width: 62px; height: 62px; border-radius: 50%;
+      border: 2.5px solid var(--strawberry); opacity: 0; pointer-events: none;
+    }
+    .hb-btn.beating .hb-ring { animation: hbRipple 0.78s ease-out; }
+    @keyframes hbRipple { 0%{transform:scale(0.8);opacity:0.9} 100%{transform:scale(1.85);opacity:0} }
+    .hb-btn.beating svg { animation: hbPop 0.28s ease-out; }
+    @keyframes hbPop { 0%{transform:scale(1)} 45%{transform:scale(1.16)} 100%{transform:scale(1)} }
+
+    #heartbeatGlow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(199, 125, 135, 0.34) 100%);
+      transition: opacity 0.16s ease;
+    }
+    #heartbeatGlow.pulse { opacity: 1; }
+
+    #cameraFlash {
+      position: fixed; inset: 0; pointer-events: none; z-index: 99; opacity: 0;
+      background: #FFFDF8; transition: opacity 0.28s ease-out;
+    }
+    #cameraFlash.flash { opacity: 0.92; transition: none; }
+
+    /* Table Photo Booth */
+    .booth-canvas-wrap {
+      width: 100%; max-width: 310px; margin: 0 auto 10px;
+      border-radius: 14px; overflow: hidden;
+      border: 2px solid var(--card-border);
+      box-shadow: 0 12px 26px rgba(59, 36, 26, 0.22);
+      background: #FFFDF7;
+    }
+    #tableBoothPreview { display: block; width: 100%; height: auto; }
+    .booth-meal-badge {
+      display: inline-block; margin-bottom: 10px; padding: 6px 12px; border-radius: 999px;
+      background: var(--blush); border: 1.5px dashed var(--strawberry);
+      font-size: 11.5px; font-weight: 700; color: var(--ink);
+    }
+    .booth-slider-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 11.5px; font-weight: 700;
+    }
+    .booth-slider-row input[type="range"] { flex: 1; accent-color: var(--strawberry); }
+
+    /* Liftable Cup Animation */
+    .cup-lift-btn {
+      position: relative; width: 100%; min-height: 82px; border: none; background: transparent;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .cup-lift-svg { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; z-index: 2; }
+    .cup-lift-btn.lifted .cup-lift-svg { transform: translateY(-22px) rotate(-8deg); }
+    .coaster-msg {
+      font-family: 'Caveat', cursive; font-size: 15px; color: var(--mocha);
+      background: var(--blush); border: 1px dashed var(--strawberry);
+      padding: 6px 8px; border-radius: 10px; margin-top: 4px;
+      display: none;
+    }
+    body.night-mode .coaster-msg { color: #FFF4E4; }
+    .cup-lift-btn.lifted .coaster-msg { display: block; }
+
+    .hub-footer {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      padding: 12px; border-radius: 16px;
+      background: var(--card-bg); border: 2px solid var(--card-border);
+    }
+
+    /* ===================================================================== */
+    /* C. PLAYABLE STATIONS LAYOUT                                           */
+    /* ===================================================================== */
+    .station-header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px dashed var(--card-border);
+    }
+    .station-header h2 { margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 20px; }
+
+    .workbench-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 14px; align-items: start; }
+    @media (max-width: 720px) { .workbench-grid { grid-template-columns: 1fr; } }
+
+    .stage-panel, .controls-panel {
+      background: var(--card-bg); border: 2px solid var(--card-border);
+      border-radius: 18px; padding: 14px; box-shadow: var(--shadow);
+    }
+    .interactive-stage {
+      width: 100%; max-width: 280px; margin: 0 auto 10px;
+      border-radius: 16px; border: 2px solid var(--card-border);
+      background: linear-gradient(180deg, #FFFDF7 0%, #F4E4CE 100%);
+      overflow: hidden; cursor: crosshair; touch-action: manipulation;
+    }
+    body.night-mode .interactive-stage { background: linear-gradient(180deg, #33241D 0%, #241813 100%); }
+    .interactive-stage svg { display: block; width: 100%; height: auto; }
+
+    .ctrl-group { margin-bottom: 10px; }
+    .ctrl-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .text-input {
+      width: 100%; padding: 8px 12px; border-radius: 12px;
+      border: 1.5px solid var(--card-border); background: var(--parchment); color: var(--ink);
+      font-size: 13px; font-weight: 600; outline: none;
+    }
+    .serve-banner {
+      margin-top: 10px; padding: 10px 12px; border-radius: 14px;
+      background: var(--blush); border: 1.5px dashed var(--strawberry);
+      font-size: 12.5px; font-weight: 700; text-align: center; display: none;
+    }
+    .serve-banner.show { display: block; }
+
+    /* ===================================================================== */
+    /* D. COUNTER, GUESTS, FAMILIAR VISITORS & THERMAL RECEIPT               */
+    /* ===================================================================== */
+    .counter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 740px) { .counter-grid { grid-template-columns: 1fr; } }
+
+    .guest-box {
+      padding: 14px; border-radius: 16px; background: var(--parchment);
+      border: 2px solid var(--card-border); text-align: center; margin-bottom: 12px;
+    }
+    .familiar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pet-card {
+      padding: 10px 8px; border-radius: 14px; background: var(--parchment);
+      border: 1.5px solid var(--card-border); text-align: center;
+    }
+
+    /* Thermal Receipt Paper */
+    .receipt-printer-box {
+      padding: 14px; border-radius: 18px; background: var(--card-bg);
+      border: 2px solid var(--card-border); box-shadow: var(--shadow); text-align: center;
+    }
+    .printer-slot {
+      height: 12px; width: 82%; margin: 10px auto 0; border-radius: 6px;
+      background: #3B241A; border: 2px solid #80543E;
+    }
+    .receipt-paper {
+      display: none; max-width: 380px; margin: -4px auto 0;
+      padding: 18px 16px 20px; text-align: left;
+      background: #FFFDF8; color: #2D1C14;
+      border: 1.5px solid #D9B790; border-top: none;
+      border-radius: 0 0 8px 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.8px; line-height: 1.55;
+      box-shadow: 0 12px 24px rgba(59, 36, 26, 0.18);
+      animation: printRoll 0.65s ease-out;
+    }
+    .receipt-paper.printed { display: block; }
+    body.night-mode .receipt-paper { background: #2D211B; color: #FAF0E2; border-color: #80543E; }
+    @keyframes printRoll { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+
+    .receipt-hr { border: none; border-top: 1.5px dashed #B99778; margin: 10px 0; }
+    .receipt-center { text-align: center; }
+    .receipt-sig-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      border: 1.5px dashed var(--strawberry); background: transparent;
+      color: inherit; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700;
+      cursor: pointer; margin: 6px 0;
+    }
+    .tap-dots { display: inline-flex; gap: 4px; }
+    .tap-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(199, 125, 135, 0.35); }
+    .tap-dot.lit { background: var(--strawberry); transform: scale(1.25); }
+
+    .iou-box {
+      margin: 10px 0; padding: 10px; border-radius: 10px;
+      border: 1.5px dashed var(--strawberry); background: rgba(199, 125, 135, 0.1);
+    }
+    .ink-stamp {
+      display: none; margin: 10px auto; padding: 8px 12px; width: fit-content;
+      border: 3px double #B8334A; border-radius: 10px; color: #B8334A;
+      font-weight: 700; font-size: 11px; text-align: center;
+      transform: rotate(-4deg);
+      animation: stampSlam 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ink-stamp.stamped { display: block; }
+    body.night-mode .ink-stamp { color: #F598A8; border-color: #F598A8; }
+    @keyframes stampSlam { from { opacity: 0; transform: scale(1.5) rotate(-10deg); } to { opacity: 1; transform: scale(1) rotate(-4deg); } }
+
+    .promise-slip {
+      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(233, 191, 128, 0.2); border: 1.5px solid var(--caramel);
+      font-family: 'Quicksand', sans-serif; font-size: 12px; font-weight: 700; line-height: 1.48;
+    }
+    .promise-slip.stamped { display: block; }
+
+    /* ===================================================================== */
+    /* E. VINTAGE COFFEE-STORE MUSIC BOX & MINI FLOATING PILL                */
+    /* ===================================================================== */
+    .music-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-items: stretch; }
+    @media (max-width: 720px) { .music-layout { grid-template-columns: 1fr; } }
+
+    .music-cabinet {
+      padding: 16px; border-radius: 20px;
+      background: linear-gradient(160deg, #543527 0%, #362017 100%);
+      border: 3px solid #D9B790; color: #FFF8EC;
+      box-shadow: var(--shadow);
+    }
+    .lyric-screen {
+      margin: 10px 0; padding: 12px 14px; border-radius: 12px;
+      background: #231811; border: 2px solid #C59146;
+      min-height: 92px; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+      text-align: center; box-shadow: inset 0 0 18px rgba(233, 191, 128, 0.16);
+    }
+    .lyric-line { font-size: 11.5px; color: rgba(246, 229, 208, 0.45); transition: all 0.3s ease; }
+    .lyric-line.curr { font-family: 'Fraunces', Georgia, serif; font-size: 14px; color: #FFE8B6; font-weight: 700; }
+
+    .reels-row { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 8px 0; }
+    .brass-reel {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 3px solid #E9BF80; background: radial-gradient(circle, #362017 30%, #B88740 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .music-cabinet.playing .brass-reel { animation: spinReel 4s linear infinite; }
+    @keyframes spinReel { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .progress-track { height: 6px; border-radius: 999px; background: rgba(255, 248, 236, 0.16); overflow: hidden; margin: 8px 0 12px; }
+    .progress-fill { height: 100%; width: 15%; background: linear-gradient(90deg, #E9BF80, #C77D87); transition: width 0.35s ease; }
+
+    /* Floating Bottom-Right Mini Music Box Pill */
+    .mini-music-pill {
+      position: fixed; right: 12px; bottom: 12px; z-index: 65;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 10px; border-radius: 999px;
+      background: #3B241A; color: #FFF8EC; border: 2px solid #E9BF80;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); max-width: calc(100vw - 24px);
+    }
+    .mini-led { width: 8px; height: 8px; border-radius: 50%; background: #8B7062; }
+    .mini-music-pill.playing .mini-led { background: #E9BF80; box-shadow: 0 0 8px #E9BF80; }
+    .mini-lyric { font-size: 11px; max-width: 148px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+    .mini-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: 1px solid #E9BF80;
+      background: rgba(233, 191, 128, 0.2); color: #FFF8EC; font-size: 11px; cursor: pointer;
+    }
+
+    /* ===================================================================== */
+    /* F. MODALS & TOAST                                                     */
+    /* ===================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 95; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+      background: rgba(24, 14, 10, 0.72); backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      position: relative; width: 100%; max-width: 420px; max-height: 86dvh; overflow-y: auto;
+      padding: 22px 18px 18px; border-radius: 22px;
+      background: var(--card-bg); color: var(--ink);
+      border: 2px solid var(--card-border); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .modal-close {
+      position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+      border-radius: 50%; border: 1.5px solid var(--card-border);
+      background: var(--parchment); color: var(--ink); font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .secrets-list { list-style: none; padding: 0; margin: 10px 0 14px; text-align: left; display: flex; flex-direction: column; gap: 7px; }
+    .secret-row {
+      padding: 8px 10px; border-radius: 12px; font-size: 12px;
+      background: var(--parchment); border: 1.5px solid var(--card-border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .secret-row.found { border-color: var(--matcha); background: rgba(168, 182, 155, 0.22); }
+
+    #cafeToast {
+      position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%) translateY(16px);
+      z-index: 98; opacity: 0; pointer-events: none;
+      max-width: min(92vw, 390px); padding: 10px 16px; border-radius: 999px;
+      background: #3B241A; color: #FFF8EC; border: 1.5px solid #E9BF80;
+      font-size: 12.5px; font-weight: 700; text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    #cafeToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #confettiCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 96; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Music: Coffee by beabadoobee (Strictly User-Triggered or Dark Mode) -->
+  <audio id="cafeAudio" loop preload="none">
+    <source src="./msc_11.mp3" type="audio/mpeg" />
+    <source src="./music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div id="heartbeatGlow" aria-hidden="true"></div>
+  <div id="cameraFlash" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- STICKY TOP BAR -->
+  <header class="top-bar">
+    <div class="top-left">
+      <span class="brand-tag">Ch. 11 • Café Jagriti ♡</span>
+      <button id="topFrontDoorBtn" type="button" class="hud-btn">🚪 Front Door</button>
+    </div>
+    <div class="top-right">
+      <button id="sfxToggleBtn" type="button" class="hud-btn" aria-label="Toggle sound effects">🔊</button>
+      <button id="nightToggleBtn" type="button" class="hud-btn" aria-label="Toggle After-Hours Night Mode">🌙</button>
+      <button id="secretsTicketBtn" type="button" class="ticket-btn" aria-label="Café Secrets">✦ <span id="secretsCountTxt">0/9</span></button>
+    </div>
+  </header>
+
+  <main class="app-wrap">
+    <!-- ================================================================= -->
+    <!-- 1. AUTHENTIC VINTAGE CAFÉ STOREFRONT                              -->
+    <!-- ================================================================= -->
+    <section id="view-storefront" class="view-section active">
+      <div id="storefrontWrap" class="storefront-wrap">
+        <div class="vintage-signboard">
+          <span class="sign-rivet tl"></span><span class="sign-rivet tr"></span>
+          <span class="sign-rivet bl"></span><span class="sign-rivet br"></span>
+          <div class="sign-est">• EST. 13 DECEMBER 2026 •</div>
+          <h1 class="sign-title">CAFÉ JAGRITI ♡</h1>
+          <p class="sign-sub">VANILLA BAKERY &amp; COZY BREWS • EIGHT DAYS UNTIL EIGHTEEN</p>
+        </div>
+
+        <div class="lamp-row" aria-hidden="true">
+          <div class="gooseneck-lamp"></div>
+          <div class="gooseneck-lamp"></div>
+        </div>
+
+        <div class="awning-bar" aria-hidden="true"></div>
+
+        <div class="facade-body">
+          <!-- Left Display Window -->
+          <div class="display-win" aria-hidden="true">
+            <div class="win-mullion-v"></div><div class="win-mullion-h"></div>
+            <svg viewBox="0 0 80 70" width="68" height="58">
+              <ellipse cx="40" cy="60" rx="28" ry="6" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2" />
+              <circle cx="32" cy="44" r="11" fill="#FFF4DB" stroke="#5A3B2B" stroke-width="2" />
+              <circle cx="48" cy="44" r="11" fill="#FFF2CE" stroke="#5A3B2B" stroke-width="2" />
+              <circle cx="40" cy="31" r="11" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2" />
+              <circle cx="40" cy="19" r="5" fill="#C77D87" />
+            </svg>
+          </div>
+
+          <!-- Center 3D Swinging Walnut Door -->
+          <div class="door-frame">
+            <div id="cafeDoorPanel" class="door-panel" role="button" tabindex="0" aria-label="Open Café Jagriti door">
+              <div class="door-glass">
+                <div class="door-pane"></div><div class="door-pane"></div>
+                <div class="door-pane"></div><div class="door-pane"></div>
+                <div class="door-pane"></div><div class="door-pane"></div>
+                <button id="flipSignBtn" type="button" class="flip-sign-btn" aria-label="Flip café sign to OPEN">
+                  <div class="flip-sign-inner">
+                    <div class="flip-face flip-closed">CLOSED</div>
+                    <div class="flip-face flip-open">OPEN ♡</div>
+                  </div>
+                </button>
+              </div>
+              <div class="door-handle"></div>
+              <div class="door-kickplate"></div>
+            </div>
+          </div>
+
+          <!-- Right Display Window -->
+          <div class="display-win" aria-hidden="true">
+            <div class="win-mullion-v"></div><div class="win-mullion-h"></div>
+            <svg viewBox="0 0 80 70" width="68" height="58">
+              <rect x="22" y="34" width="34" height="26" rx="6" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2" />
+              <path d="M56 40 C64 40, 64 52, 56 52" fill="none" stroke="#5A3B2B" stroke-width="2.5" />
+              <path d="M32 26 Q28 18 34 12" fill="none" stroke="#E9BF80" stroke-width="2" stroke-linecap="round" />
+              <path d="M44 26 Q48 18 42 12" fill="none" stroke="#C77D87" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="front-note-card">
+          <p><strong>Welcome, Head Chef Jagriti!</strong> Flip the hanging <em>CLOSED</em> sign on the door to switch on the warm bakery lamps and step inside your very own vanilla café. 🍨☕</p>
+          <div class="front-actions">
+            <button id="skipStorefrontBtn" type="button" class="btn-primary">Skip Inside →</button>
+            <a href="../index.html" class="btn-secondary" data-return-link="1">← Back to our chapters</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 2. FREE-ROAMING CAFÉ HUB (WITH CHILDHOOD-PHOTO DOODLE BOOTH!)     -->
+    <!-- ================================================================= -->
+    <section id="view-hub" class="view-section">
+      <div class="hub-canopy">
+        <div class="awning-bar" style="margin:0; border-radius:0;"></div>
+        <div class="hub-pendants" aria-hidden="true">
+          <svg viewBox="0 0 50 42" width="44" height="38"><path d="M25 0 L25 14" stroke="#5A3B2B" stroke-width="2"/><path d="M12 24 C12 14, 38 14, 38 24 Z" fill="#E9BF80" stroke="#5A3B2B" stroke-width="2"/><circle cx="25" cy="28" r="5" fill="#FFF4DB"/></svg>
+          <svg viewBox="0 0 60 42" width="54" height="38"><path d="M30 0 L30 10" stroke="#6F8261" stroke-width="2"/><ellipse cx="22" cy="18" rx="9" ry="5" fill="#A8B69B" stroke="#5A3B2B" stroke-width="1.4"/><ellipse cx="38" cy="20" rx="9" ry="5" fill="#8FA382" stroke="#5A3B2B" stroke-width="1.4"/><ellipse cx="30" cy="28" rx="8" ry="5" fill="#A8B69B" stroke="#5A3B2B" stroke-width="1.4"/></svg>
+          <svg viewBox="0 0 50 42" width="44" height="38"><path d="M25 0 L25 14" stroke="#5A3B2B" stroke-width="2"/><path d="M12 24 C12 14, 38 14, 38 24 Z" fill="#E9BF80" stroke="#5A3B2B" stroke-width="2"/><circle cx="25" cy="28" r="5" fill="#FFF4DB"/></svg>
+        </div>
+
+        <div class="hub-hero-grid">
+          <!-- Wooden-Framed Chalkboard Menu + Hidden Vanilla Orchid Trigger -->
+          <div class="chalkboard">
+            <button id="secretOrchidBtn" type="button" class="orchid-secret-btn" title="Tiny Vanilla Orchid" aria-label="Hidden Vanilla Orchid secret menu">
+              <svg viewBox="0 0 40 40" width="28" height="28">
+                <ellipse cx="20" cy="10" rx="5" ry="9" fill="#FFF8EC" stroke="#D5AD76" stroke-width="1.2"/>
+                <ellipse cx="20" cy="30" rx="5" ry="9" fill="#FFF8EC" stroke="#D5AD76" stroke-width="1.2"/>
+                <ellipse cx="10" cy="20" rx="9" ry="5" fill="#FFF4DB" stroke="#D5AD76" stroke-width="1.2"/>
+                <ellipse cx="30" cy="20" rx="9" ry="5" fill="#FFF4DB" stroke="#D5AD76" stroke-width="1.2"/>
+                <circle cx="20" cy="20" r="4.5" fill="#E9BF80" stroke="#80543E" stroke-width="1"/>
+              </svg>
+            </button>
+            <div>
+              <h2 class="chalk-title">Today's Vanilla Board ♡</h2>
+              <p class="chalk-sub">A little café, a lot of happiness — Head Chef: Jagriti</p>
+              <ul class="chalk-list">
+                <li>🍨 Miss Vanilla's Sundae</li>
+                <li>🧁 Vanilla Cupcakes</li>
+                <li>☕ Vanilla Latte &amp; Frappé</li>
+                <li>🍫 Brownie &amp; Vanilla Scoop</li>
+              </ul>
+            </div>
+            <div style="margin-top:10px; font-size:11px; color:#E9BF80;">✦ Explore any station freely — zero timers, zero rules!</div>
+          </div>
+
+          <!-- PROMINENT CHILDHOOD-PHOTO DOODLE BOOTH RIGHT ON THE CAFÉ HUB PAGE -->
+          <div id="hubDoodleCard" class="doodle-booth-card" role="button" tabindex="0" aria-label="Chef Jagriti's Café Booth — tap to take a cozy sip">
+            <div class="booth-badge">Chef Jagriti's Café Booth ♡</div>
+            <div id="hubDoodleThought" class="thought-bubble">Me &amp; my pink teddy love vanilla lattes! 🧸☕</div>
+            <div id="hubDoodleSlot"></div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px; width:100%;">
+              <div style="font-size:11px; font-weight:700; color:var(--ink-soft);">Tap her table for a cozy latte sip ♡</div>
+              <div class="chip-row" style="justify-content:center;">
+                <button id="hubSnapBoothBtn" type="button" class="btn-secondary" style="padding:5px 12px; font-size:11px;">📸 Snap Table Polaroid</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 FREE-ROAMING CAFÉ STATIONS -->
+      <div class="stations-grid">
+        <button type="button" class="station-card" data-open-station="dessert">
+          <svg viewBox="0 0 64 56" width="54" height="48" aria-hidden="true">
+            <path d="M16 32 L48 32 L42 50 L22 50 Z" fill="#F4DCE0" stroke="#5A3B2B" stroke-width="2.2"/>
+            <circle cx="26" cy="26" r="10" fill="#FFF4DB" stroke="#5A3B2B" stroke-width="2"/>
+            <circle cx="38" cy="26" r="10" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2"/>
+            <circle cx="32" cy="16" r="10" fill="#FFFDF7" stroke="#5A3B2B" stroke-width="2"/>
+            <circle cx="32" cy="7" r="4" fill="#C77D87"/>
+          </svg>
+          <h3>Dessert Kitchen</h3>
+          <p>Miss Vanilla's Special ♡ Sundaes, Cupcakes &amp; Brownies</p>
+        </button>
+
+        <button type="button" class="station-card" data-open-station="coffee">
+          <svg viewBox="0 0 64 56" width="54" height="48" aria-hidden="true">
+            <rect x="14" y="20" width="32" height="28" rx="7" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2.2"/>
+            <path d="M46 26 C54 26, 54 40, 46 40" fill="none" stroke="#5A3B2B" stroke-width="2.5"/>
+            <path d="M24 14 Q21 8 25 4" fill="none" stroke="#E9BF80" stroke-width="2" stroke-linecap="round"/>
+            <path d="M34 14 Q37 8 33 4" fill="none" stroke="#C77D87" stroke-width="2" stroke-linecap="round"/>
+            <text x="30" y="39" text-anchor="middle" font-size="14" fill="#C77D87">♡</text>
+          </svg>
+          <h3>Vanilla Coffee Bar</h3>
+          <p>Brew Vanilla Lattes, Frappés &amp; Latte Art</p>
+        </button>
+
+        <button type="button" class="station-card" data-open-station="photobooth">
+          <svg viewBox="0 0 64 56" width="54" height="48" aria-hidden="true">
+            <rect x="10" y="16" width="44" height="30" rx="7" fill="#F4DCE0" stroke="#5A3B2B" stroke-width="2.2"/>
+            <rect x="22" y="10" width="16" height="8" rx="3" fill="#E9BF80" stroke="#5A3B2B" stroke-width="2"/>
+            <circle cx="32" cy="31" r="9.5" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2.2"/>
+            <circle cx="32" cy="31" r="4.5" fill="#C77D87"/>
+            <circle cx="46" cy="23" r="2.5" fill="#E9BF80"/>
+          </svg>
+          <h3>Table Photo Booth</h3>
+          <p>Snap a Polaroid at the table with your ordered meal!</p>
+        </button>
+
+        <button type="button" class="station-card" data-open-station="counter">
+          <svg viewBox="0 0 64 56" width="54" height="48" aria-hidden="true">
+            <rect x="12" y="24" width="40" height="24" rx="6" fill="#E9BF80" stroke="#5A3B2B" stroke-width="2.2"/>
+            <rect x="20" y="8" width="24" height="20" rx="2" fill="#FFFDF8" stroke="#5A3B2B" stroke-width="2"/>
+            <line x1="25" y1="14" x2="39" y2="14" stroke="#C77D87" stroke-width="2"/>
+            <line x1="25" y1="20" x2="36" y2="20" stroke="#80543E" stroke-width="2"/>
+          </svg>
+          <h3>Counter &amp; Receipt</h3>
+          <p>Guests, Pets, Service Bell &amp; Final Receipt</p>
+        </button>
+
+        <button type="button" class="station-card" data-open-station="cabinet">
+          <svg viewBox="0 0 64 56" width="54" height="48" aria-hidden="true">
+            <rect x="12" y="10" width="40" height="40" rx="6" fill="#A57153" stroke="#5A3B2B" stroke-width="2.2"/>
+            <line x1="12" y1="30" x2="52" y2="30" stroke="#5A3B2B" stroke-width="2"/>
+            <circle cx="32" cy="20" r="3" fill="#E9BF80"/><circle cx="32" cy="40" r="3" fill="#E9BF80"/>
+          </svg>
+          <h3>Recipe Cabinet</h3>
+          <p>Saved Treats, Golden Teaspoon &amp; Memory Box</p>
+        </button>
+
+        <button type="button" class="station-card" data-open-station="jukebox">
+          <svg viewBox="0 0 64 56" width="54" height="48" aria-hidden="true">
+            <rect x="10" y="10" width="44" height="38" rx="8" fill="#543527" stroke="#E9BF80" stroke-width="2.2"/>
+            <rect x="16" y="16" width="32" height="14" rx="3" fill="#231811" stroke="#C59146" stroke-width="1.5"/>
+            <circle cx="24" cy="39" r="5" fill="#E9BF80"/><circle cx="40" cy="39" r="5" fill="#E9BF80"/>
+          </svg>
+          <h3>Vintage Music Box</h3>
+          <p>Coffee by beabadoobee &amp; Cozy Latte Corner</p>
+        </button>
+      </div>
+
+      <!-- 5 COZY HUB NOOKS (CORE TRADITIONS) -->
+      <div class="nooks-grid">
+        <!-- 1. Exact 3-Beat Heartbeat Vanilla Latte Mug -->
+        <div class="nook-card">
+          <h4>Heartbeat Latte ♡</h4>
+          <button id="hubHeartbeatBtn" type="button" class="hb-btn" aria-label="Tap to feel three gentle heartbeats">
+            <span class="hb-ring"></span>
+            <svg viewBox="0 0 80 72" width="76" height="68">
+              <ellipse cx="38" cy="60" rx="28" ry="7" fill="#D9B790" stroke="#5A3B2B" stroke-width="2"/>
+              <rect x="16" y="22" width="44" height="36" rx="10" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2.2"/>
+              <path d="M60 28 C70 28, 70 48, 60 48" fill="none" stroke="#5A3B2B" stroke-width="3"/>
+              <ellipse cx="38" cy="24" rx="20" ry="7" fill="#D8B388" stroke="#5A3B2B" stroke-width="1.6"/>
+              <path d="M38 28 C38 28, 30 23, 30 19.5 C30 17.5, 32 16.5, 34 16.5 C35.5 16.5, 37 17.6, 38 19 C39 17.6, 40.5 16.5, 42 16.5 C44 16.5, 46 17.5, 46 19.5 C46 23, 38 28, 38 28 Z" fill="#C77D87"/>
+            </svg>
+          </button>
+          <p id="hubHeartbeatMsg" class="nook-note">Tap the heart latte art (3 gentle beats)</p>
+        </div>
+
+        <!-- 2. Vanilla-Cream Secret Mailbox -->
+        <div class="nook-card">
+          <h4>Secret Mailbox</h4>
+          <button id="hubMailboxBtn" type="button" class="hb-btn" aria-label="Open vanilla-cream mailbox">
+            <svg viewBox="0 0 80 72" width="74" height="66">
+              <rect x="37" y="44" width="6" height="24" fill="#80543E"/>
+              <path d="M16 44 L16 26 C16 15, 25 10, 38 10 L50 10 C59 10, 64 16, 64 26 L64 44 Z" fill="#FFF4DB" stroke="#5A3B2B" stroke-width="2"/>
+              <path d="M16 44 L16 26 C16 16, 22 12, 29 12 C36 12, 40 16, 40 26 L40 44 Z" fill="#F4DCE0" stroke="#5A3B2B" stroke-width="1.6"/>
+              <line x1="54" y1="36" x2="54" y2="14" stroke="#E9BF80" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="54,14 68,18 54,22" fill="#E9BF80" stroke="#5A3B2B" stroke-width="1.2"/>
+            </svg>
+          </button>
+          <p class="nook-note">Vanilla-cream delivery box</p>
+        </div>
+
+        <!-- 3. Café Noticeboard Promise -->
+        <div class="nook-card">
+          <h4>Today's Promise 📌</h4>
+          <p class="nook-note" style="font-style:italic;">“To remember the little things that make you happy, pay attention to your preferences and put more thought into the things I create for you.”</p>
+        </div>
+
+        <!-- 4. Interactive Fortune Cookie -->
+        <div class="nook-card">
+          <h4>Daily Wish Cookie</h4>
+          <button id="hubCookieBtn" type="button" class="hb-btn" aria-label="Crack open fortune cookie">
+            <svg viewBox="0 0 80 70" width="74" height="64">
+              <path d="M16 42 C16 22, 32 14, 42 26 C52 14, 66 24, 64 42 C60 54, 46 56, 40 48 C34 56, 20 54, 16 42 Z" fill="#E9BF80" stroke="#5A3B2B" stroke-width="2.2"/>
+              <path d="M36 44 L44 44 L46 58 L34 58 Z" fill="#FFFDF8" stroke="#C77D87" stroke-width="1.4"/>
+            </svg>
+          </button>
+          <p class="nook-note">Tap to crack open your wish</p>
+        </div>
+
+        <!-- 5. Liftable Ceramic Cup Reminder -->
+        <div class="nook-card">
+          <h4>Quiet Table Cup</h4>
+          <button id="hubLiftCupBtn" type="button" class="cup-lift-btn" aria-label="Lift ceramic cup to read coaster note">
+            <svg class="cup-lift-svg" viewBox="0 0 76 54" width="66" height="46">
+              <rect x="16" y="10" width="38" height="32" rx="8" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2.2"/>
+              <path d="M54 16 C63 16, 63 32, 54 32" fill="none" stroke="#5A3B2B" stroke-width="2.5"/>
+              <circle cx="35" cy="26" r="5" fill="#A8B69B"/>
+            </svg>
+            <div class="coaster-msg">“You don't have to make everything perfect. Sometimes, simply enjoying what you're doing is enough.”</div>
+          </button>
+          <p class="nook-note">Tap to lift the mug</p>
+        </div>
+      </div>
+
+      <div class="hub-footer">
+        <button id="hubBackDoorBtn" type="button" class="btn-secondary">🚪 Back to Front Door</button>
+        <a href="../index.html" class="btn-secondary" data-return-link="1">← Back to our chapters</a>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 3. STATION: MISS VANILLA'S SPECIAL ♡ (DESSERT KITCHEN)            -->
+    <!-- ================================================================= -->
+    <section id="station-dessert" class="view-section">
+      <div class="station-header">
+        <h2>🍨 Miss Vanilla's Special ♡</h2>
+        <button type="button" class="btn-secondary" data-back-hub="1">← Back to Café Hub</button>
+      </div>
+
+      <div class="workbench-grid">
+        <div class="stage-panel" style="text-align:center;">
+          <div id="dessertStageWrap" class="interactive-stage" title="Tap anywhere on the dessert to place your selected topping">
+            <svg id="dessertSvg" viewBox="0 0 260 250"></svg>
+          </div>
+          <div style="font-size:11.5px; color:var(--ink-soft); margin-bottom:10px;">Tap directly on the dessert or use <strong>+ Place Topping</strong></div>
+          <div class="chip-row" style="justify-content:center;">
+            <button id="dessertPlaceBtn" type="button" class="btn-secondary">+ Place Topping</button>
+            <button id="dessertUndoBtn" type="button" class="btn-secondary">↩ Undo</button>
+            <button id="dessertResetBtn" type="button" class="btn-secondary">↺ Reset</button>
+          </div>
+          <div class="chip-row" style="justify-content:center; margin-top:8px;">
+            <button id="dessertSaveBtn" type="button" class="btn-secondary">💾 Save Recipe</button>
+            <button id="dessertPhotoBtn" type="button" class="btn-secondary">📷 Polaroid</button>
+            <button id="dessertServeBtn" type="button" class="btn-primary">Serve Dessert ✨</button>
+          </div>
+          <div id="dessertServeBanner" class="serve-banner">
+            <div id="dessertServeMsg">Served with love!</div>
+            <div class="chip-row" style="justify-content:center; margin-top:6px;">
+              <button type="button" class="btn-secondary" data-open-station="photobooth">📸 Take Table Polaroid</button>
+              <button type="button" class="btn-secondary" data-open-station="counter">🧾 Final Receipt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="ctrl-group">
+            <span class="ctrl-label">1. Dessert Base (Zero Pancakes/Waffles!)</span>
+            <div id="dessertModeRow" class="chip-row"></div>
+          </div>
+          <div id="dessertVesselGroup" class="ctrl-group">
+            <span class="ctrl-label">2. Serving Vessel</span>
+            <div id="dessertVesselRow" class="chip-row"></div>
+          </div>
+          <div id="dessertScoopGroup" class="ctrl-group">
+            <span class="ctrl-label">3. Vanilla Ice Cream Scoops</span>
+            <div class="chip-row">
+              <button id="scoopAddBtn" type="button" class="btn-secondary">+ Add Vanilla Scoop (<span id="scoopCountTxt">2</span>/3)</button>
+              <button id="whipToggleBtn" type="button" class="btn-chip">☁️ Whipped Cream</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-label">4. Pourable Syrup</span>
+            <div id="dessertSyrupRow" class="chip-row"></div>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-label">5. Select Topping to Place</span>
+            <div id="dessertToppingRow" class="chip-row"></div>
+          </div>
+          <div class="ctrl-group" style="margin-bottom:0;">
+            <span class="ctrl-label">6. Name Your Creation</span>
+            <input id="dessertNameInput" type="text" class="text-input" maxlength="32" value="Miss Vanilla's Special" placeholder="Name your creation..." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 4. STATION: VANILLA COFFEE BAR                                    -->
+    <!-- ================================================================= -->
+    <section id="station-coffee" class="view-section">
+      <div class="station-header">
+        <h2>☕ Vanilla Coffee Bar</h2>
+        <button type="button" class="btn-secondary" data-back-hub="1">← Back to Café Hub</button>
+      </div>
+
+      <div class="workbench-grid">
+        <div class="stage-panel" style="text-align:center;">
+          <div id="drinkStageWrap" class="interactive-stage" style="cursor:pointer;" title="Tap Heart Latte Art for 3 gentle heartbeats">
+            <svg id="drinkSvg" viewBox="0 0 260 250"></svg>
+          </div>
+          <div style="font-size:11.5px; color:var(--ink-soft); margin-bottom:10px;">Tap the mug when <strong>Heart ♡</strong> art is chosen for the 3-beat heartbeat!</div>
+          <div class="chip-row" style="justify-content:center;">
+            <button id="drinkFillBtn" type="button" class="btn-secondary">☕ Pour Drink</button>
+            <button id="drinkMilkBtn" type="button" class="btn-secondary">🥛 Milk / Foam</button>
+            <button id="drinkUndoBtn" type="button" class="btn-secondary">↩ Undo</button>
+            <button id="drinkResetBtn" type="button" class="btn-secondary">↺ Reset</button>
+          </div>
+          <div class="chip-row" style="justify-content:center; margin-top:8px;">
+            <button id="drinkSaveBtn" type="button" class="btn-secondary">💾 Save Recipe</button>
+            <button id="drinkPhotoBtn" type="button" class="btn-secondary">📷 Polaroid</button>
+            <button id="drinkServeBtn" type="button" class="btn-primary">Serve Drink ✨</button>
+          </div>
+          <div id="drinkServeBanner" class="serve-banner">
+            <div id="drinkServeMsg">Brewed to perfection!</div>
+            <div class="chip-row" style="justify-content:center; margin-top:6px;">
+              <button type="button" class="btn-secondary" data-open-station="photobooth">📸 Take Table Polaroid</button>
+              <button type="button" class="btn-secondary" data-open-station="counter">🧾 Final Receipt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="ctrl-group">
+            <span class="ctrl-label">1. Cup Design</span>
+            <div id="drinkCupRow" class="chip-row"></div>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-label">2. Drink Base</span>
+            <div id="drinkBaseRow" class="chip-row"></div>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-label">3. Toppings</span>
+            <div id="drinkTopRow" class="chip-row"></div>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-label">4. Latte Art</span>
+            <div id="drinkArtRow" class="chip-row"></div>
+          </div>
+          <div class="ctrl-group" style="margin-bottom:0;">
+            <span class="ctrl-label">5. Name Your Drink</span>
+            <input id="drinkNameInput" type="text" class="text-input" maxlength="32" value="Miss Vanilla Latte" placeholder="Name your drink..." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 4B. STATION: CAFÉ TABLE PHOTO BOOTH (MEAL + TABLE POLAROID)       -->
+    <!-- ================================================================= -->
+    <section id="station-photobooth" class="view-section">
+      <div class="station-header">
+        <h2>📸 Café Table Photo Booth</h2>
+        <button type="button" class="btn-secondary" data-back-hub="1">← Back to Café Hub</button>
+      </div>
+
+      <div class="workbench-grid">
+        <div class="stage-panel" style="text-align:center;">
+          <div id="boothMealBadge" class="booth-meal-badge">On your table: Miss Vanilla Latte + Miss Vanilla's Special</div>
+          <div class="booth-canvas-wrap">
+            <canvas id="tableBoothPreview" width="760" height="940"></canvas>
+          </div>
+          <button id="snapTablePolaroidBtn" type="button" class="btn-primary" style="width:100%; max-width:310px;">📷 Snap &amp; Download Table Polaroid</button>
+          <p style="margin:8px 0 0; font-size:11px; color:var(--ink-soft);">100% private — your photo never leaves this browser ♡</p>
+        </div>
+
+        <div class="controls-panel">
+          <div class="ctrl-group">
+            <span class="ctrl-label">1. Who's Sitting at the Table?</span>
+            <div class="chip-row">
+              <label for="boothPhotoInput" class="btn-secondary" style="cursor:pointer;">📸 Upload / Take Photo</label>
+              <input id="boothPhotoInput" type="file" accept="image/*" class="hidden" />
+              <button id="boothUseDoodleBtn" type="button" class="btn-chip active">🎨 Cute Childhood Doodle</button>
+            </div>
+            <div id="boothPhotoAdjust" class="hidden" style="margin-top:8px; padding:10px; border-radius:12px; background:var(--parchment); border:1.5px solid var(--card-border);">
+              <div class="booth-slider-row">
+                <span>Zoom</span>
+                <input id="boothZoomSlider" type="range" min="1" max="1.8" step="0.05" value="1.05" />
+              </div>
+              <div class="booth-slider-row">
+                <span>Up / Down</span>
+                <input id="boothPosYSlider" type="range" min="-120" max="120" step="4" value="0" />
+              </div>
+              <button id="boothRemovePhotoBtn" type="button" class="btn-chip" style="margin-top:8px;">✕ Remove Photo</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label">2. Ordered Meal on Your Table</span>
+            <div class="chip-row">
+              <button id="boothToggleDrinkBtn" type="button" class="btn-chip active">☕ My Drink</button>
+              <button id="boothToggleDessertBtn" type="button" class="btn-chip active">🍨 My Dessert</button>
+              <button id="boothToggleTeddyBtn" type="button" class="btn-chip active">🧸 Pink Teddy</button>
+              <button id="boothToggleVaseBtn" type="button" class="btn-chip active">🌼 Vanilla Vase</button>
+            </div>
+            <div class="chip-row" style="margin-top:8px;">
+              <button type="button" class="btn-secondary" style="font-size:11px; padding:5px 10px;" data-open-station="coffee">Edit Drink ☕</button>
+              <button type="button" class="btn-secondary" style="font-size:11px; padding:5px 10px;" data-open-station="dessert">Edit Dessert 🍨</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label">3. Café Backdrop Mood</span>
+            <div id="boothMoodRow" class="chip-row"></div>
+          </div>
+
+          <div class="ctrl-group" style="margin-bottom:0;">
+            <span class="ctrl-label">4. Polaroid Caption</span>
+            <input id="boothCaptionInput" type="text" class="text-input" maxlength="38" value="My cozy table at Café Jagriti ♡" placeholder="Write a cute caption..." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 5. STATION: CUSTOMER COUNTER, PETS, BELL & FINAL THERMAL RECEIPT  -->
+    <!-- ================================================================= -->
+    <section id="station-counter" class="view-section">
+      <div class="station-header">
+        <h2>🧾 Counter &amp; Final Receipt</h2>
+        <button type="button" class="btn-secondary" data-back-hub="1">← Back to Café Hub</button>
+      </div>
+
+      <div class="counter-grid">
+        <div>
+          <!-- Guests & Service Bell -->
+          <div class="stage-panel" style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-family:'Fraunces',serif; font-size:15px;">Cozy Guests</strong>
+              <button id="freeCookToggleBtn" type="button" class="btn-chip">Free-Cooking: OFF</button>
+            </div>
+            <div id="guestBox" class="guest-box"></div>
+            <div class="chip-row" style="justify-content:center;">
+              <button id="serveGuestBtn" type="button" class="btn-primary">Serve Guest ✨</button>
+              <button id="nextGuestBtn" type="button" class="btn-secondary">Next Guest →</button>
+              <button id="serviceBellBtn" type="button" class="btn-secondary">🔔 Ring Bell</button>
+            </div>
+          </div>
+
+          <!-- Familiar Visitors Corner (Strictly Pet-Safe) -->
+          <div class="stage-panel">
+            <strong style="display:block; font-family:'Fraunces',serif; font-size:15px; margin-bottom:4px;">Familiar Visitors Corner 🐾</strong>
+            <p style="margin:0 0 10px; font-size:11.5px; color:var(--ink-soft);">Pet-safe water bowls, gentle pets &amp; crunchy pet treats only!</p>
+            <div id="familiarGrid" class="familiar-grid"></div>
+          </div>
+        </div>
+
+        <!-- Thermal Receipt Printer (Exclusively Here) -->
+        <div class="receipt-printer-box">
+          <h3 style="margin:0 0 4px; font-family:'Fraunces',serif;">Thermal Receipt Printer</h3>
+          <p style="margin:0 0 10px; font-size:12px; color:var(--ink-soft);">Ready to see your special café note &amp; final kiss tab?</p>
+          <button id="printReceiptBtn" type="button" class="btn-primary">🧾 Print Final Special Receipt</button>
+          <div class="printer-slot"></div>
+
+          <div id="receiptPaper" class="receipt-paper">
+            <div class="receipt-center">
+              <strong>CAFÉ JAGRITI ♡</strong><br />
+              Est. 13th December 2026<br />
+              Head Chef: Miss Jagriti 👩‍🍳<br />
+              Special occasion: Eight days until eighteen!
+            </div>
+            <hr class="receipt-hr" />
+            <strong>YOUR SPECIAL ORDER</strong><br />
+            1 cup of happiness ☕<br />
+            2 spoonfuls of confidence ✨️<br />
+            3 generous servings of giggles 😝<br />
+            A handful of beautiful memories 🦋<br />
+            Unlimited appreciation 💖
+            <hr class="receipt-hr" />
+            <strong>A little note from your very unqualified assistant chef:</strong><br /><br />
+            Surpriseee! 😝<br /><br />
+            No lengthy letter to read today, Miss Chef. I thought you deserved a little break from all those paragraphs and a café of your very own instead.<br /><br />
+            And of course, vanilla is the star of today's menu. No pancakes, no waffles — this is YOUR café, after all. Hehehe. 😝<br /><br />
+            Make something delicious, experiment with the ingredients, create the weirdest combinations imaginable and enjoy being the boss of your little kitchen.<br /><br />
+            Not every day needs to be serious or filled with meaningful words. Sometimes, having a little fun is more than enough.<br /><br />
+            I hope your eighteenth year brings you plenty of opportunities to do the things you enjoy, discover new favourites and create wonderful memories.<br /><br />
+            And yes, your assistant chef is still waiting for some cooking lessons. 😭<br /><br />
+            Happy eight days until eighteen, Chef Jagriti! 🥹💌✨️<br />
+
+            <button id="receiptSigBtn" type="button" class="receipt-sig-btn" aria-label="Tap Devanshu's signature 5 times">
+              — Devanshu ♡
+              <span id="sigDots" class="tap-dots" aria-hidden="true">
+                <span class="tap-dot"></span><span class="tap-dot"></span><span class="tap-dot"></span><span class="tap-dot"></span><span class="tap-dot"></span>
+              </span>
+            </button>
+
+            <hr class="receipt-hr" />
+            <div class="receipt-center">
+              <strong>TOTAL: 5 Kisses 💋</strong><br />
+              Payment accepted: 5 kisses straight — no bargaining allowed, Miss Chef! 😝💋
+            </div>
+
+            <div class="iou-box">
+              <strong>Little IOU Note 💌💋</strong><br />
+              <span id="receiptTabText">Ordered today: Ready for your first vanilla treat — 5 kisses straight owed!</span>
+            </div>
+
+            <div class="receipt-center" style="margin-top:10px;">
+              <button id="stampReceiptBtn" type="button" class="btn-primary">💋 Stamp Receipt &amp; Seal the Promise</button>
+            </div>
+
+            <div id="receiptInkStamp" class="ink-stamp">
+              SEALED WITH A KISS 💋<br />PAID IN PROMISED KISSES
+            </div>
+
+            <div id="receiptPromiseSlip" class="promise-slip">
+              <strong>OFFICIAL CAFÉ PROMISE 💋</strong><br />
+              “You owe Devanshu those 5 Kisses! Whenever you see him first after visiting this site, you have to kiss him on spot. No excuses, Miss Chef! 😝💋”
+            </div>
+
+            <hr class="receipt-hr" />
+            <div class="receipt-center"><strong>Thank you for visiting!</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 6. STATION: RECIPE & TREASURE CABINET                             -->
+    <!-- ================================================================= -->
+    <section id="station-cabinet" class="view-section">
+      <div class="station-header">
+        <h2>🗄️ Recipe &amp; Treasure Cabinet</h2>
+        <button type="button" class="btn-secondary" data-back-hub="1">← Back to Café Hub</button>
+      </div>
+
+      <div class="chip-row" style="margin-bottom:12px;">
+        <button type="button" class="btn-chip active" data-cab-tab="house">📖 House Vanilla Recipes</button>
+        <button type="button" class="btn-chip" data-cab-tab="saved">💾 My Saved Creations</button>
+        <button type="button" class="btn-chip" data-cab-tab="mystery">✨ Velvet Mystery Drawer</button>
+        <button type="button" class="btn-chip" data-cab-tab="memory">🗝️ Memory Box</button>
+      </div>
+
+      <div id="cab-house" class="stage-panel"></div>
+      <div id="cab-saved" class="stage-panel hidden"></div>
+      <div id="cab-mystery" class="stage-panel hidden">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+          <div class="nook-card">
+            <h4>🥄 The Golden Teaspoon</h4>
+            <p class="nook-note">Permanent Collectible 03 of 10 — “A little spoonful of happiness.”</p>
+            <button id="collectSpoonBtn" type="button" class="btn-primary">Collect Golden Teaspoon 🥄</button>
+          </div>
+          <div class="nook-card">
+            <h4>📜 Hidden Handwritten Recipe</h4>
+            <p class="nook-note">Permanent Day 11 Diary Entry — tucked behind the velvet lining.</p>
+            <button id="collectDiaryBtn" type="button" class="btn-primary">Read &amp; Save Recipe Note 📜</button>
+          </div>
+        </div>
+      </div>
+      <div id="cab-memory" class="stage-panel hidden">
+        <section data-memory-box id="memoryBoxMount"></section>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 7. STATION: VINTAGE MUSIC BOX & LATTE CORNER                      -->
+    <!-- ================================================================= -->
+    <section id="station-jukebox" class="view-section">
+      <div class="station-header">
+        <h2>📻 Vintage Music Box &amp; Latte Corner</h2>
+        <button type="button" class="btn-secondary" data-back-hub="1">← Back to Café Hub</button>
+      </div>
+
+      <div class="music-layout">
+        <div id="musicBoxCabinet" class="music-cabinet">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-family:'Fraunces',serif; color:#E9BF80;">Coffee • beabadoobee</strong>
+            <span id="musicModeBadge" style="font-family:'JetBrains Mono',monospace; font-size:10.5px; padding:2px 8px; border-radius:999px; background:rgba(233,191,128,0.2); color:#E9BF80;">PAUSED</span>
+          </div>
+
+          <div class="lyric-screen">
+            <div id="lyricPrev" class="lyric-line">...</div>
+            <div id="lyricCurr" class="lyric-line curr">♪ Press Play or turn on Night Lamps ♪</div>
+            <div id="lyricNext" class="lyric-line">Warm vanilla steam curling in the morning light...</div>
+          </div>
+
+          <div class="reels-row" aria-hidden="true">
+            <div class="brass-reel">✦</div>
+            <div class="brass-reel">✦</div>
+          </div>
+
+          <div class="progress-track"><div id="musicProgressFill" class="progress-fill"></div></div>
+
+          <div class="chip-row" style="justify-content:center; margin-bottom:10px;">
+            <button id="musicPrevBtn" type="button" class="btn-secondary">⏮</button>
+            <button id="musicPlayBtn" type="button" class="btn-primary">▶ Play</button>
+            <button id="musicNextBtn" type="button" class="btn-secondary">⏭</button>
+            <button id="musicLampsBtn" type="button" class="btn-secondary">🌙 Lamps</button>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:11.5px;">
+            <span>Vol</span>
+            <input id="musicVolSlider" type="range" min="0" max="1" step="0.05" value="0.7" style="width:130px;" />
+          </div>
+        </div>
+
+        <!-- Same Childhood-Photo Doodle Side-by-Side with the Music Box -->
+        <div id="jukeboxDoodleCard" class="doodle-booth-card" role="button" tabindex="0" aria-label="Tap her table to take a cozy sip">
+          <div class="booth-badge">Cozy Latte Table ♡</div>
+          <div id="jukeboxDoodleThought" class="thought-bubble">Coffee by beabadoobee hits different here ♪</div>
+          <div id="jukeboxDoodleSlot"></div>
+          <div style="font-size:11px; font-weight:700; color:var(--ink-soft);">Tap her table for a happy sip ☕</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING BOTTOM-RIGHT MINIATURE VINTAGE MUSIC BOX PILL -->
+  <div id="miniMusicPill" class="mini-music-pill">
+    <span class="mini-led"></span>
+    <span id="miniLyricText" class="mini-lyric" title="Open Music Box">Coffee • beabadoobee</span>
+    <button id="miniPlayBtn" type="button" class="mini-btn" aria-label="Play or pause music">▶</button>
+    <button id="miniOpenJukeboxBtn" type="button" class="mini-btn" aria-label="Open Music Box">📻</button>
+  </div>
+
+  <!-- SHARED INFO MODAL -->
+  <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="1">×</button>
+      <div id="infoModalIcon" style="font-size:36px; margin-bottom:6px;">✨</div>
+      <h3 id="infoModalTitle" style="margin:0 0 8px; font-family:'Fraunces',serif;"></h3>
+      <p id="infoModalText" style="margin:0 0 14px; font-size:14px; line-height:1.55; color:var(--ink-soft); white-space:pre-line;"></p>
+      <button type="button" class="btn-primary" data-close-modal="1">Lovely ♡</button>
+    </div>
+  </div>
+
+  <!-- SECRET MENU MODAL -->
+  <div id="secretMenuModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="1">×</button>
+      <div style="font-size:32px; margin-bottom:4px;">🌸</div>
+      <h3 style="margin:0 0 6px; font-family:'Fraunces',serif;">Miss Vanilla's Secret Menu</h3>
+      <p style="margin:0 0 12px; font-size:12.5px; color:var(--ink-soft);">Tap any secret item to load it straight into your kitchen!</p>
+      <div id="secretMenuButtons" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- SECRETS PROGRESS MODAL (0/9) -->
+  <div id="secretsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="1">×</button>
+      <h3 id="secretsModalTitle" style="margin:0 0 4px; font-family:'Fraunces',serif;">Café Secrets · 0/9</h3>
+      <p style="margin:0 0 8px; font-size:12px; color:var(--ink-soft);">Spoiler-free tracker for Café Jagriti ♡</p>
+      <ul id="secretsList" class="secrets-list"></ul>
+      <button type="button" class="btn-primary" data-close-modal="1">Keep Exploring ☕</button>
+    </div>
+  </div>
+
+  <!-- POLAROID PREVIEW & DOWNLOAD MODAL -->
+  <div id="polaroidModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="1">×</button>
+      <h3 style="margin:0 0 8px; font-family:'Fraunces',serif;">📷 Fresh Polaroid Ready!</h3>
+      <img id="polaroidPreviewImg" alt="Café Jagriti Polaroid" style="width:100%; max-width:280px; border-radius:10px; border:2px solid var(--card-border); margin-bottom:10px;" />
+      <div class="chip-row" style="justify-content:center; margin-bottom:8px;">
+        <button id="polaroidDownloadBtn" type="button" class="btn-primary">⬇️ Download Polaroid (.png)</button>
+      </div>
+      <p style="margin:0; font-size:11px; color:var(--ink-soft);">Mobile tip: You can also long-press the Polaroid image above to save it directly to your gallery.</p>
+    </div>
+  </div>
+
+  <div id="cafeToast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      if (window.__day11CafeInit) return;
+      window.__day11CafeInit = true;
+
+      // ===================================================================
+      // 1. ALL CONSTANTS & STATE AT TOP LEVEL (ZERO TDZ / REFERENCE ERRORS)
+      // ===================================================================
+      const DAY_NUM = 11;
+      const SECRETS_KEY = 'bday18_day11_secrets_v1';
+      const RECIPES_KEY = 'bday18_day11_saved_recipes_v1';
+      const THEME_KEY = 'bday18_day11_night_v1';
+      const STAMP_KEY = 'bday18_day11_receipt_stamped_v1';
+      const DIARY_NOTE = "Life doesn't always need a perfect recipe. Sometimes, the best moments are made by adding a little imagination and enjoying the process.";
+
+      const SECRETS_META = [
+        { id: 'golden-teaspoon', label: '🥄 Golden Teaspoon (Collectible 03/10)' },
+        { id: 'secret-recipe', label: '📜 Secret Handwritten Recipe (Diary)' },
+        { id: 'cafe-mailbox', label: '💌 Vanilla-Cream Secret Mailbox' },
+        { id: 'mystery-customer', label: '🔔 Mystery Customer (3 Bell Taps)' },
+        { id: 'chefs-special', label: "🍨 Chef's Special (Serve Vanilla Sundae)" },
+        { id: 'secret-menu', label: '🌸 Hidden Vanilla Orchid Menu' },
+        { id: 'special-receipt', label: '🧾 Special Delivery Receipt' },
+        { id: 'secret-signature', label: '✍️ Secret Signature (5 Taps)' },
+        { id: 'fortune-cookie', label: '🥠 Daily Wish Fortune Cookie' }
+      ];
+
+      const DESSERT_MODES = [
+        { id: 'sundae', label: '🍨 Vanilla Sundae' },
+        { id: 'cupcake', label: '🧁 Vanilla Cupcake' },
+        { id: 'cake', label: '🍰 Vanilla Cream Cake' },
+        { id: 'brownie', label: '🍫 Choco Brownie' },
+        { id: 'cookie', label: '🍪 Decoratable Cookie' }
+      ];
+      const VESSELS = [
+        { id: 'parfait', label: 'Parfait Glass' },
+        { id: 'bowl', label: 'Cream Bowl' },
+        { id: 'cup', label: 'Biscuit Cup' }
+      ];
+      const SYRUPS = [
+        { id: 'none', label: 'No Syrup', color: 'transparent' },
+        { id: 'caramel', label: '🍯 Caramel', color: '#D59648' },
+        { id: 'chocolate', label: '🍫 Chocolate', color: '#5A3422' },
+        { id: 'strawberry', label: '🍓 Strawberry', color: '#D9536F' },
+        { id: 'honey', label: '🐝 Honey', color: '#E9B949' }
+      ];
+      const TOPPINGS = [
+        { id: 'strawberry', label: '🍓 Strawberry' },
+        { id: 'blueberry', label: '🫐 Blueberry' },
+        { id: 'cherry', label: '🍒 Cherry' },
+        { id: 'banana', label: '🍌 Banana' },
+        { id: 'pod', label: '🌿 Vanilla Pod' },
+        { id: 'sprinkles', label: '✨ Sprinkles' },
+        { id: 'chips', label: '🍫 Choco Chips' },
+        { id: 'heart', label: '💖 Sugar Heart' }
+      ];
+      const CUPS = [
+        { id: 'cream', label: 'Vanilla Mug', fill: '#FFF8EC' },
+        { id: 'blush', label: 'Blush Cup', fill: '#F4DCE0' },
+        { id: 'matcha', label: 'Matcha Cup', fill: '#D8E2D0' },
+        { id: 'glass', label: 'Iced Glass', fill: '#EEF5F8' }
+      ];
+      const BASES = [
+        { id: 'vlatte', label: 'Vanilla Latte', color: '#D4A878' },
+        { id: 'vmilkshake', label: 'Vanilla Milkshake', color: '#FFF2D6' },
+        { id: 'vfrappe', label: 'Vanilla Frappé', color: '#E8C99E' },
+        { id: 'capp', label: 'Cappuccino', color: '#A6724D' },
+        { id: 'hotchoc', label: 'Hot Chocolate', color: '#6E422C' },
+        { id: 'matcha', label: 'Matcha Latte', color: '#9AB389' }
+      ];
+      const DRINK_TOPS = ['Whipped Cream', 'Caramel Drizzle', 'Vanilla Bean', 'Cinnamon', 'Cocoa Dust', 'Mini Marshmallows'];
+      const ARTS = [
+        { id: 'heart', label: '♡ Heart' },
+        { id: 'flower', label: '✿ Vanilla Flower' },
+        { id: 'star', label: '★ Star' }
+      ];
+      const BOOTH_MOODS = [
+        { id: 'morning', label: '☀️ Morning Vanilla', top: '#FFF6E3', bot: '#EED9BC', lamps: false },
+        { id: 'blush', label: '🌸 Blush Café', top: '#FCE8EC', bot: '#E9C5CE', lamps: false },
+        { id: 'vintage', label: '🎞️ Warm Vintage', top: '#EFE0C6', bot: '#D2B48C', lamps: false },
+        { id: 'night', label: '🌙 After-Hours Lamps', top: '#2A1B14', bot: '#4A2F22', lamps: true }
+      ];
+      const GUESTS = [
+        { name: 'Sleepy Bunny 🐰', order: 'Could I please have a cozy Hot Chocolate or Vanilla Latte?', praise: 'Five stars for Chef Jagriti! So warm and cozy! ★★★★★' },
+        { name: 'Little Bear 🐻', order: 'Ooh, a Vanilla Ice Cream Sundae with strawberries sounds heavenly!', praise: 'This looks too pretty to eat! Best café ever! ★★★★★' },
+        { name: 'Cheerful Cat 🐱', order: 'One beautifully decorated Vanilla Cupcake, please!', praise: 'Purr-fect! I will definitely visit again! ★★★★★' },
+        { name: 'Tiny Bird 🐦', order: 'Surprise me with something colourful and sweet!', praise: 'Chirp! Ten out of ten for Miss Vanilla! ★★★★★' }
+      ];
+      const BELL_LINES = [
+        'Assistant chef reporting for duty! 👨‍🍳',
+        'Breaking news: the head chef deserves a snack break. 🍨',
+        "Today's kitchen rule: creativity before perfection. ✨"
+      ];
+      const PETS = ['Tuktuk', 'Khichdi', 'Motu', 'Tinny'];
+      const COZY_LINES = [
+        '♪ Now Playing: Coffee • beabadoobee ♪',
+        'Warm vanilla steam curling in the morning light...',
+        'Soft acoustic chords & gentle café hum...',
+        'Sipping sweet vanilla while the world slows down...',
+        'Eight days until eighteen, cozy & unhurried ♡',
+        'A quiet little table made just for Miss Jagriti...'
+      ];
+      const THOUGHTS = [
+        'Me & my pink teddy love vanilla lattes! 🧸☕',
+        'Pink gingham hat teddy approves this café! 💖',
+        'Coffee by beabadoobee hits different here ♪',
+        'Head Chef Jagriti on her cozy break 😝💛'
+      ];
+
+      // Safe DOM & Storage Helpers
+      const $ = (id) => document.getElementById(id);
+      const on = (el, ev, fn) => {
+        const node = typeof el === 'string' ? $(el) : el;
+        if (node) node.addEventListener(ev, fn);
+      };
+      const setText = (id, txt) => { const el = $(id); if (el) el.textContent = txt; };
+      const readJSON = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (_) { return def; } };
+      const writeJSON = (k, val) => { try { localStorage.setItem(k, JSON.stringify(val)); return true; } catch (_) { return false; } };
+
+      // Top-Level Canvas & Navigation Helpers
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function showView(id) {
+        document.querySelectorAll('.view-section').forEach((sec) => {
+          sec.classList.toggle('active', sec.id === id);
+        });
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
+      }
+
+      // Mutable App State (Declared at Top Level)
+      const foundSecrets = new Set(readJSON(SECRETS_KEY, []));
+      let celebrated9 = foundSecrets.size >= 9;
+      let sfxEnabled = true;
+      let toastTimer = null;
+      let hbActive = false;
+      let hbTimers = [];
+      const orderedItems = [];
+      const dessert = { mode: 'sundae', vessel: 'parfait', scoops: 2, syrup: 'caramel', whip: true, selTop: 'strawberry', placed: [], name: "Miss Vanilla's Special" };
+      const dessertHistory = [];
+      const drink = { cup: 'cream', base: 'vlatte', filled: true, milk: true, tops: ['Whipped Cream'], art: 'heart', name: 'Miss Vanilla Latte' };
+      const booth = {
+        userImg: null, zoom: 1.05, posY: 0,
+        showDrink: true, showDessert: true, showTeddy: true, showVase: true,
+        mood: 'morning', caption: 'My cozy table at Café Jagriti ♡'
+      };
+      let lastPolaroidCanvas = null;
+      let lastPolaroidDataUrl = '';
+      let lastPolaroidFile = 'cafe-jagriti-polaroid.png';
+      let guestIdx = 0;
+      let freeCook = false;
+      let bellTaps = 0;
+      let sigTaps = 0;
+      let musicPlaying = false;
+      let audioFallback = false;
+      let lineIdx = 0;
+      let thoughtIdx = 0;
+      let lyricTimer = null;
+
+      // ===================================================================
+      // 2. EXACT 1ST CHILDHOOD-PHOTO DOODLE (SVG — HUB & MUSIC BOX)
+      //    Smooth Close-Cropped Hair (#1A1311 + #2E221E Sheen, 2 Wisps)
+      // ===================================================================
+      function renderChildhoodDoodleSVG(prefix) {
+        const pat = prefix + 'Gingham';
+        const skinGrad = prefix + 'Skin';
+        return `
+          <svg class="doodle-svg" viewBox="0 0 240 210" role="img" aria-label="Little Jagriti in her butter-yellow bear-print tee hugging her pink gingham-hat teddy bear while sipping a vanilla latte">
+            <defs>
+              <pattern id="${pat}" width="8" height="8" patternUnits="userSpaceOnUse">
+                <rect width="8" height="8" fill="#FFFFFF"/>
+                <rect width="4" height="8" fill="#F29BB5" opacity="0.58"/>
+                <rect width="8" height="4" fill="#F29BB5" opacity="0.58"/>
+              </pattern>
+              <radialGradient id="${skinGrad}" cx="45%" cy="38%" r="62%">
+                <stop offset="0%" stop-color="#F8D6BF"/>
+                <stop offset="72%" stop-color="#F1C6AA"/>
+                <stop offset="100%" stop-color="#EBB89B"/>
+              </radialGradient>
+            </defs>
+            <path class="steam-path" d="M188 102 Q182 90 190 80" fill="none" stroke="#C59146" stroke-width="2" stroke-linecap="round"/>
+            <path class="steam-path" d="M198 104 Q204 92 196 82" fill="none" stroke="#C77D87" stroke-width="2" stroke-linecap="round"/>
+            <text x="22" y="44" font-size="16" fill="#C77D87">♪</text>
+            <text x="202" y="48" font-size="15" fill="#C59146">♡</text>
+            <g class="doodle-body">
+              <!-- Fluffy Pastel-Pink Teddy Bear in Pink-and-White Gingham Bucket Hat -->
+              <g transform="translate(122, 82)">
+                <ellipse cx="32" cy="68" rx="28" ry="30" fill="#F7B5C8" stroke="#6E3E4B" stroke-width="1.8"/>
+                <circle cx="32" cy="36" r="23" fill="#F7B5C8" stroke="#6E3E4B" stroke-width="1.8"/>
+                <circle cx="15" cy="14" r="8.5" fill="#F7B5C8" stroke="#6E3E4B" stroke-width="1.6"/>
+                <circle cx="15" cy="14" r="4.5" fill="#FFF6F3"/>
+                <circle cx="49" cy="14" r="8.5" fill="#F7B5C8" stroke="#6E3E4B" stroke-width="1.6"/>
+                <circle cx="49" cy="14" r="4.5" fill="#FFF6F3"/>
+                <path d="M11 26 C13 8, 51 8, 53 26 Z" fill="url(#${pat})" stroke="#C76D8E" stroke-width="1.6"/>
+                <path d="M4 28 Q18 22 32 25 Q46 22 60 28 Q46 35 32 32 Q18 35 4 28 Z" fill="url(#${pat})" stroke="#C76D8E" stroke-width="1.6"/>
+                <ellipse cx="32" cy="43" rx="14" ry="11" fill="#FFF6F3" stroke="#E8B9C4" stroke-width="1.2"/>
+                <circle cx="23" cy="37" r="3" fill="#261814"/><circle cx="24" cy="36" r="1" fill="#FFF"/>
+                <circle cx="41" cy="37" r="3" fill="#261814"/><circle cx="42" cy="36" r="1" fill="#FFF"/>
+                <ellipse cx="32" cy="41.5" rx="4" ry="2.8" fill="#EE6D96" stroke="#C4507C" stroke-width="0.9"/>
+                <ellipse cx="30.8" cy="40.6" rx="1.2" ry="0.7" fill="#FFF" opacity="0.85"/>
+                <path d="M27.5 46.5 Q29.8 49.5 32 46.8 Q34.2 49.5 36.5 46.5" fill="none" stroke="#6E3E4B" stroke-width="1.2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Little Jagriti (Butter-Yellow Bear-Print Tee) -->
+              <path d="M52 170 C54 130, 70 118, 94 118 C116 118, 130 130, 132 170 Z" fill="#F9E892" stroke="#4A2E22" stroke-width="2"/>
+              <path d="M80 120 Q94 130 108 120" fill="none" stroke="#EAD36C" stroke-width="3.5" stroke-linecap="round"/>
+              <g opacity="0.94">
+                <rect x="64" y="138" width="13" height="13" rx="3" fill="#FDF3DF" stroke="#C49A6C" stroke-width="1"/>
+                <circle cx="70.5" cy="145" r="3.6" fill="#C49A6C"/><circle cx="67.5" cy="141.5" r="1.4" fill="#A87C4F"/><circle cx="73.5" cy="141.5" r="1.4" fill="#A87C4F"/>
+                <rect x="82" y="148" width="13" height="13" rx="3" fill="#FDF3DF" stroke="#C49A6C" stroke-width="1"/>
+                <circle cx="88.5" cy="155" r="3.6" fill="#C49A6C"/><circle cx="85.5" cy="151.5" r="1.4" fill="#A87C4F"/><circle cx="91.5" cy="151.5" r="1.4" fill="#A87C4F"/>
+                <rect x="60" y="155" width="12" height="12" rx="3" fill="#FDF3DF" stroke="#C49A6C" stroke-width="1"/>
+                <circle cx="66" cy="161.5" r="3.2" fill="#C49A6C"/>
+              </g>
+
+              <!-- Gently Clockwise-Tilted Head (~7 deg) -->
+              <g transform="rotate(7 95 92)">
+                <ellipse cx="64" cy="92" rx="5.5" ry="7.8" fill="#EBB89B" stroke="#4A2E22" stroke-width="1.8"/>
+                <ellipse cx="126" cy="92" rx="5.5" ry="7.8" fill="#EBB89B" stroke="#4A2E22" stroke-width="1.8"/>
+                <circle cx="95" cy="90" r="30" fill="url(#${skinGrad})" stroke="#4A2E22" stroke-width="2"/>
+                <!-- Smooth Close-Cropped Rounded Jet-Black Toddler Hair Dome (IDENTICAL TO PHOTO BOOTH) -->
+                <path d="M64 85 C62 58, 76 47, 95 47 C114 47, 128 58, 126 85 C121 71, 113 65, 95 65 C77 65, 69 71, 64 85 Z" fill="#1A1311" stroke="#120D0B" stroke-width="1.4"/>
+                <path d="M78 56 Q95 49 112 56" fill="none" stroke="#2E221E" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M88 65 Q91 71 95 68 M98 65 Q102 71 106 68" fill="none" stroke="#1A1311" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M78 79 Q84 76.5 90 78.5" fill="none" stroke="#3A261E" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M100 78.5 Q106 76.5 112 79" fill="none" stroke="#3A261E" stroke-width="1.6" stroke-linecap="round"/>
+                <ellipse cx="78" cy="99" rx="6" ry="3.4" fill="#EEA3A8" opacity="0.62"/>
+                <ellipse cx="112" cy="99" rx="6" ry="3.4" fill="#EEA3A8" opacity="0.62"/>
+                <g class="eyes-open">
+                  <circle cx="84" cy="89" r="5" fill="#261814"/><circle cx="82.4" cy="87.2" r="1.7" fill="#FFF"/><circle cx="86" cy="90.8" r="0.8" fill="#FFF"/>
+                  <circle cx="106" cy="89" r="5" fill="#261814"/><circle cx="104.4" cy="87.2" r="1.7" fill="#FFF"/><circle cx="108" cy="90.8" r="0.8" fill="#FFF"/>
+                </g>
+                <g class="eyes-happy" fill="none" stroke="#261814" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M79 90 Q84 83 89 90"/><path d="M101 90 Q106 83 111 90"/>
+                </g>
+                <path d="M93.5 96.5 Q95 98.5 96.5 96.5" fill="none" stroke="#B98268" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M88 103.5 Q95 108.5 102 103.5" fill="none" stroke="#B86B6B" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Smoothly Curved Hugging Arm -->
+              <path d="M72 146 Q106 162 144 152" fill="none" stroke="#4A2E22" stroke-width="12" stroke-linecap="round"/>
+              <path d="M72 146 Q106 162 144 152" fill="none" stroke="#F1C6AA" stroke-width="8.5" stroke-linecap="round"/>
+
+              <!-- Sipping Vanilla Latte Mug -->
+              <g class="sip-arm">
+                <rect x="172" y="136" width="26" height="24" rx="6" fill="#FFF8EC" stroke="#4A2E22" stroke-width="2"/>
+                <path d="M198 142 C204 142, 204 153, 198 153" fill="none" stroke="#4A2E22" stroke-width="2.2"/>
+                <text x="185" y="152" text-anchor="middle" font-size="11" fill="#C77D87">♡</text>
+              </g>
+            </g>
+            <ellipse cx="120" cy="170" rx="88" ry="15" fill="#A57153" stroke="#4A2E22" stroke-width="2.4"/>
+            <rect x="114" y="182" width="12" height="26" fill="#80543E"/>
+          </svg>`;
+      }
+
+      function init() {
+        function refreshDoodleSlots() {
+          const hubSlot = $('hubDoodleSlot');
+          const jukeSlot = $('jukeboxDoodleSlot');
+          if (hubSlot) hubSlot.innerHTML = renderChildhoodDoodleSVG('hub');
+          if (jukeSlot) jukeSlot.innerHTML = renderChildhoodDoodleSVG('juke');
+        }
+
+        // 3. REALISTIC SYNTHESIZED WEB AUDIO SFX ENGINE
+        const SFX = (() => {
+          let ctx = null;
+          function getCtx() {
+            if (!sfxEnabled) return null;
+            try {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return null;
+              if (!ctx) ctx = new AC();
+              if (ctx.state === 'suspended') ctx.resume();
+              return ctx;
+            } catch (_) { return null; }
+          }
+          function tone(f, dur, vol, type, delay) {
+            const c = getCtx(); if (!c) return;
+            try {
+              const t = c.currentTime + (delay || 0);
+              const o = c.createOscillator(), g = c.createGain();
+              o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.linearRampToValueAtTime(vol || 0.05, t + 0.01);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+              o.connect(g); g.connect(c.destination);
+              o.start(t); o.stop(t + dur + 0.04);
+            } catch (_) {}
+          }
+          function noise(dur, freq, vol, delay) {
+            const c = getCtx(); if (!c) return;
+            try {
+              const t = c.currentTime + (delay || 0);
+              const buf = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
+              const data = buf.getChannelData(0);
+              for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (data.length * 0.6));
+              const src = c.createBufferSource(); src.buffer = buf;
+              const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = freq || 900;
+              const g = c.createGain(); g.gain.setValueAtTime(vol || 0.04, t);
+              src.connect(flt); flt.connect(g); g.connect(c.destination);
+              src.start(t);
+            } catch (_) {}
+          }
+          return {
+            uiTap: () => tone(520, 0.05, 0.03, 'triangle'),
+            doorbell: () => { tone(880, 0.45, 0.06, 'sine', 0); tone(1174.6, 0.6, 0.05, 'sine', 0.14); },
+            cupLift: () => { noise(0.11, 700, 0.04); tone(380, 0.08, 0.035, 'triangle', 0.04); },
+            cupPlace: () => { tone(240, 0.08, 0.05, 'triangle', 0); tone(620, 0.06, 0.03, 'sine', 0.02); },
+            sipSound: () => { noise(0.18, 1200, 0.045); tone(460, 0.12, 0.025, 'sine', 0.08); },
+            pourLiquid: () => { noise(0.35, 950, 0.05); tone(340, 0.16, 0.02, 'sine', 0.12); },
+            pourMilk: () => { noise(0.3, 680, 0.045); tone(290, 0.14, 0.02, 'sine', 0.08); },
+            scoopIceCream: () => { noise(0.14, 520, 0.04); tone(280, 0.11, 0.04, 'sine', 0.03); },
+            pourSyrup: () => { noise(0.24, 500, 0.035); tone(220, 0.14, 0.025, 'triangle', 0.06); },
+            placeTopping: () => tone(640, 0.07, 0.04, 'sine'),
+            serviceBell: () => { tone(1320, 0.9, 0.07, 'sine', 0); tone(2640, 0.55, 0.03, 'sine', 0); },
+            receiptPrint: () => { for (let i = 0; i < 6; i++) noise(0.05, 1800, 0.03, i * 0.07); },
+            stampThump: () => { tone(125, 0.14, 0.14, 'triangle', 0); noise(0.08, 320, 0.07, 0.01); },
+            cookieCrack: () => { noise(0.08, 2200, 0.07, 0); noise(0.09, 1500, 0.05, 0.06); },
+            mailboxOpen: () => { tone(360, 0.12, 0.04, 'triangle', 0); tone(580, 0.16, 0.04, 'sine', 0.1); },
+            drawerSlide: () => noise(0.16, 480, 0.04),
+            cameraShutter: () => { noise(0.05, 2600, 0.07, 0); tone(900, 0.05, 0.04, 'square', 0.03); },
+            lampSwitch: () => { tone(420, 0.04, 0.05, 'square', 0); tone(760, 0.05, 0.04, 'triangle', 0.03); },
+            petHappy: () => { tone(660, 0.12, 0.04, 'sine', 0); tone(880, 0.16, 0.04, 'sine', 0.09); },
+            waterPour: () => noise(0.22, 1100, 0.04),
+            treatCrunch: () => { noise(0.07, 1900, 0.06, 0); noise(0.07, 1600, 0.05, 0.08); },
+            lubDub: () => { tone(78, 0.15, 0.22, 'sine', 0); tone(92, 0.17, 0.18, 'sine', 0.18); },
+            secretFound: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.35, 0.045, 'triangle', i * 0.065)),
+            fanfare: () => [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.55, 0.05, 'triangle', i * 0.07))
+          };
+        })();
+
+        on('sfxToggleBtn', 'click', () => {
+          sfxEnabled = !sfxEnabled;
+          setText('sfxToggleBtn', sfxEnabled ? '🔊' : '🔇');
+          if (sfxEnabled) SFX.uiTap();
+        });
+
+        // 4. TOAST, MODALS & CONFETTI
+        function showToast(msg, ms) {
+          const t = $('cafeToast'); if (!t) return;
+          t.textContent = msg; t.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => t.classList.remove('show'), ms || 3000);
+        }
+        function openInfoModal(icon, title, text) {
+          setText('infoModalIcon', icon || '✨');
+          setText('infoModalTitle', title || '');
+          setText('infoModalText', text || '');
+          const m = $('infoModal'); if (m) m.classList.add('open');
+        }
+        function closeAllModals() {
+          document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+        }
+        document.querySelectorAll('[data-close-modal="1"]').forEach((b) => on(b, 'click', closeAllModals));
+        document.querySelectorAll('.modal-backdrop').forEach((m) => on(m, 'click', (e) => { if (e.target === m) closeAllModals(); }));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllModals(); });
+
+        // Guard relative ../index.html in sandboxed/blob Canvas preview
+        document.querySelectorAll('[data-return-link="1"]').forEach((a) => {
+          on(a, 'click', (e) => {
+            try {
+              const p = window.location.protocol;
+              if (p === 'about:' || p === 'blob:' || p === 'data:' || window.location.href === 'about:srcdoc') {
+                e.preventDefault();
+                showToast('On GitHub Pages, this returns to the 18 Chapters countdown 🗝️', 2800);
+              }
+            } catch (_) { e.preventDefault(); }
+          });
+        });
+
+        function launchConfetti() {
+          const c = $('confettiCanvas'); if (!c) return;
+          const ctx = c.getContext('2d'); if (!ctx) return;
+          c.width = window.innerWidth; c.height = window.innerHeight;
+          const cols = ['#C77D87', '#E9BF80', '#A8B69B', '#FFF8EC', '#80543E'];
+          const pcs = Array.from({ length: 75 }, (_, i) => ({
+            x: Math.random() * c.width, y: -15 - Math.random() * 120,
+            vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 2.5,
+            w: 7, h: 5, a: Math.random() * 6, va: (Math.random() - 0.5) * 0.16, col: cols[i % cols.length]
+          }));
+          let frames = 0;
+          function tick() {
+            ctx.clearRect(0, 0, c.width, c.height);
+            pcs.forEach((p) => {
+              p.x += p.vx; p.y += p.vy; p.a += p.va;
+              ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+              ctx.fillStyle = p.col; ctx.fillRect(-3.5, -2.5, p.w, p.h); ctx.restore();
+            });
+            if (++frames < 140) requestAnimationFrame(tick);
+            else ctx.clearRect(0, 0, c.width, c.height);
+          }
+          requestAnimationFrame(tick);
+        }
+
+        // 5. EXACT 9-SECRET REGISTRY
+        function updateSecretsUI(bumped) {
+          setText('secretsCountTxt', `${foundSecrets.size}/9`);
+          const btn = $('secretsTicketBtn');
+          if (bumped && btn) { btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump'); }
+          if (foundSecrets.size >= 9 && !celebrated9) {
+            celebrated9 = true;
+            setTimeout(() => {
+              SFX.fanfare(); launchConfetti();
+              openInfoModal('🏆', '9/9 Café Secrets Found!', "Five-star chef AND a five-star detective! 😝💖 You've discovered all nine little café secrets. 🍨✨️");
+            }, 500);
+          }
+        }
+        function unlockSecret(id) {
+          if (!SECRETS_META.some((s) => s.id === id) || foundSecrets.has(id)) return false;
+          foundSecrets.add(id);
+          writeJSON(SECRETS_KEY, Array.from(foundSecrets));
+          try { if (window.MemoryBox && typeof window.MemoryBox.recordEasterEgg === 'function') window.MemoryBox.recordEasterEgg(DAY_NUM, id); } catch (_) {}
+          updateSecretsUI(true);
+          return true;
+        }
+        on('secretsTicketBtn', 'click', () => {
+          SFX.uiTap();
+          setText('secretsModalTitle', `Café Secrets · ${foundSecrets.size}/9`);
+          const ul = $('secretsList');
+          if (ul) {
+            ul.innerHTML = SECRETS_META.map((s) => {
+              const ok = foundSecrets.has(s.id);
+              return `<li class="secret-row ${ok ? 'found' : ''}"><span>${ok ? s.label : '✦ Hidden Café Secret'}</span><strong>${ok ? 'Found ✓' : 'Locked'}</strong></li>`;
+            }).join('');
+          }
+          const m = $('secretsModal'); if (m) m.classList.add('open');
+        });
+        updateSecretsUI(false);
+
+        // 6. VIEW & STATION NAVIGATION
+        function openStation(name) {
+          SFX.uiTap();
+          showView('station-' + name);
+          if (name === 'photobooth') renderTableBoothCanvas();
+        }
+        function openFrontDoor() {
+          SFX.uiTap();
+          const sw = $('storefrontWrap');
+          if (sw) sw.classList.remove('cafe-open', 'door-swing');
+          showView('view-storefront');
+        }
+        on('topFrontDoorBtn', 'click', openFrontDoor);
+        on('hubBackDoorBtn', 'click', openFrontDoor);
+        on('hubSnapBoothBtn', 'click', (e) => { e.stopPropagation(); openStation('photobooth'); });
+        on('skipStorefrontBtn', 'click', () => { SFX.doorbell(); showView('view-hub'); });
+        document.querySelectorAll('[data-open-station]').forEach((b) => on(b, 'click', () => openStation(b.dataset.openStation)));
+        document.querySelectorAll('[data-back-hub="1"]').forEach((b) => on(b, 'click', () => { SFX.uiTap(); showView('view-hub'); }));
+
+        // Storefront 3D Door & Flip-Board Sign
+        function triggerOpenCafe() {
+          const sw = $('storefrontWrap');
+          if (!sw || sw.classList.contains('cafe-open')) return;
+          SFX.doorbell();
+          sw.classList.add('cafe-open');
+          setTimeout(() => sw.classList.add('door-swing'), 420);
+          setTimeout(() => {
+            showView('view-hub');
+            showToast("Welcome to your very own little café, Miss Chef! And obviously, vanilla had to be our signature flavour. 😝🍨💖", 4200);
+          }, 1250);
+        }
+        on('flipSignBtn', 'click', (e) => { e.stopPropagation(); triggerOpenCafe(); });
+        on('cafeDoorPanel', 'click', triggerOpenCafe);
+        on('cafeDoorPanel', 'keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerOpenCafe(); } });
+
+        // 7. EXACT 3-BEAT HEARTBEAT SURPRISE (UNCAPPED REPLAY, STOPS AFTER 3 BEATS)
+        function stopHeartbeat() {
+          hbTimers.forEach(clearTimeout); hbTimers = []; hbActive = false;
+          const b = $('hubHeartbeatBtn'), g = $('heartbeatGlow');
+          if (b) b.classList.remove('beating');
+          if (g) g.classList.remove('pulse');
+        }
+        function triggerThreeBeatHeartbeat() {
+          if (hbActive) { stopHeartbeat(); return; }
+          hbActive = true;
+          setText('hubHeartbeatMsg', '“May your days always contain little moments worth smiling about. 💖”');
+          try { if (navigator && navigator.vibrate) navigator.vibrate([70, 90, 60, 640, 70, 90, 60, 640, 70, 90, 60]); } catch (_) {}
+          const b = $('hubHeartbeatBtn'), g = $('heartbeatGlow');
+          [0, 920, 1840].forEach((ms) => {
+            hbTimers.push(setTimeout(() => {
+              SFX.lubDub();
+              if (b) { b.classList.remove('beating'); void b.offsetWidth; b.classList.add('beating'); }
+              if (g) { g.classList.add('pulse'); setTimeout(() => g.classList.remove('pulse'), 320); }
+            }, ms));
+          });
+          hbTimers.push(setTimeout(stopHeartbeat, 2650));
+        }
+        on('hubHeartbeatBtn', 'click', triggerThreeBeatHeartbeat);
+
+        // 6. HUB NOOKS (MAILBOX, FORTUNE COOKIE, LIFTABLE CUP, ORCHID SECRET MENU)
+        on('hubMailboxBtn', 'click', () => {
+          SFX.mailboxOpen();
+          unlockSecret('cafe-mailbox');
+          openInfoModal('💌', 'Special Delivery!', "Special delivery for Miss Vanilla! Your little café has received an unlimited supply of happiness, giggles and appreciation. 😝🍨💌");
+        });
+        on('hubCookieBtn', 'click', () => {
+          SFX.cookieCrack();
+          unlockSecret('fortune-cookie');
+          openInfoModal('🥠', "Today's Little Wish", "May your life always have a generous serving of happiness, a little sweetness and plenty of opportunities to do the things you enjoy.");
+        });
+        on('hubLiftCupBtn', 'click', () => {
+          const btn = $('hubLiftCupBtn'); if (!btn) return;
+          const lifted = btn.classList.toggle('lifted');
+          if (lifted) SFX.cupLift(); else SFX.cupPlace();
+        });
+
+        // 9. LIVE 5-KISSES IOU TAB (QUIET LOGGING, NO AUTO RECEIPT POPUP)
+        function logOrderItem(name) {
+          orderedItems.push(name);
+          const list = orderedItems.slice(-5).join(', ');
+          setText('receiptTabText', `Ordered today (${orderedItems.length}): ${list}. Every single treat adds extra sweet interest to your 5 kisses straight! 💋`);
+        }
+
+        // 10. DESSERT KITCHEN — MISS VANILLA'S SPECIAL ♡ (ZERO PANCAKES/WAFFLES)
+        function renderToppingSVG(id, x, y) {
+          if (id === 'strawberry') return `<g transform="translate(${x},${y})"><path d="M0 -11 C9 -11, 11 -1, 0 11 C-11 -1, -9 -11, 0 -11 Z" fill="#D9536F" stroke="#5A3B2B" stroke-width="1.6"/><circle cx="0" cy="-9" r="3.8" fill="#6F8261"/></g>`;
+          if (id === 'blueberry') return `<circle cx="${x}" cy="${y}" r="7.5" fill="#4A5D8F" stroke="#3B241A" stroke-width="1.5"/>`;
+          if (id === 'cherry') return `<g transform="translate(${x},${y})"><path d="M0 -5 Q5 -14 10 -16" fill="none" stroke="#6F8261" stroke-width="2"/><circle cx="0" cy="2" r="8" fill="#C43B52" stroke="#5A3B2B" stroke-width="1.6"/></g>`;
+          if (id === 'banana') return `<circle cx="${x}" cy="${y}" r="8.5" fill="#FFF2B2" stroke="#C59146" stroke-width="1.6"/>`;
+          if (id === 'pod') return `<rect x="${x - 3}" y="${y - 16}" width="6" height="32" rx="3" fill="#5A3422" transform="rotate(-24 ${x} ${y})"/>`;
+          if (id === 'sprinkles') return `<g transform="translate(${x},${y})"><rect x="-8" y="-4" width="7" height="3" rx="1.5" fill="#C77D87" transform="rotate(20)"/><rect x="1" y="-6" width="7" height="3" rx="1.5" fill="#A8B69B" transform="rotate(-20)"/><rect x="-3" y="2" width="7" height="3" rx="1.5" fill="#E9BF80"/></g>`;
+          if (id === 'chips') return `<polygon points="${x},${y - 8} ${x + 7},${y + 6} ${x - 7},${y + 6}" fill="#4A2C1D"/>`;
+          return `<path d="M${x} ${y + 7} C${x - 9} ${y + 1}, ${x - 9} ${y - 7}, ${x - 3} ${y - 7} C${x - 1} ${y - 7}, ${x} ${y - 4}, ${x} ${y - 4} C${x} ${y - 4}, ${x + 1} ${y - 7}, ${x + 3} ${y - 7} C${x + 9} ${y - 7}, ${x + 9} ${y + 1}, ${x} ${y + 7} Z" fill="#E598A3" stroke="#5A3B2B" stroke-width="1.4"/>`;
+        }
+
+        function renderDessert() {
+          const svg = $('dessertSvg'); if (!svg) return;
+          const syr = SYRUPS.find((s) => s.id === dessert.syrup) || SYRUPS[0];
+          let body = '';
+          if (dessert.mode === 'sundae') {
+            if (dessert.vessel === 'parfait') body += `<path d="M84 156 L176 156 L156 210 L104 210 Z" fill="rgba(255,255,255,0.85)" stroke="#5A3B2B" stroke-width="2.5"/><rect x="122" y="210" width="16" height="18" fill="#E9BF80" stroke="#5A3B2B" stroke-width="2"/><ellipse cx="130" cy="230" rx="34" ry="8" fill="#E9BF80" stroke="#5A3B2B" stroke-width="2"/>`;
+            else if (dessert.vessel === 'bowl') body += `<path d="M68 156 Q68 218 130 218 Q192 218 192 156 Z" fill="#F4DCE0" stroke="#5A3B2B" stroke-width="2.5"/>`;
+            else body += `<path d="M78 156 L182 156 L168 216 L92 216 Z" fill="#E2B986" stroke="#5A3B2B" stroke-width="2.5"/>`;
+            if (dessert.scoops >= 1) body += `<circle cx="106" cy="144" r="30" fill="#FFF6DE" stroke="#5A3B2B" stroke-width="2.4"/>`;
+            if (dessert.scoops >= 2) body += `<circle cx="152" cy="144" r="30" fill="#FFF2CE" stroke="#5A3B2B" stroke-width="2.4"/>`;
+            if (dessert.scoops >= 3) body += `<circle cx="130" cy="112" r="31" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2.4"/>`;
+          } else if (dessert.mode === 'cupcake') {
+            body += `<path d="M88 154 L172 154 L158 216 L102 216 Z" fill="#C77D87" stroke="#5A3B2B" stroke-width="2.5"/><path d="M78 154 Q84 100 130 100 Q176 100 182 154 Z" fill="#FFF6DE" stroke="#5A3B2B" stroke-width="2.5"/>`;
+          } else if (dessert.mode === 'cake') {
+            body += `<ellipse cx="130" cy="212" rx="82" ry="16" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2.2"/><rect x="74" y="130" width="112" height="78" rx="8" fill="#FFF4DB" stroke="#5A3B2B" stroke-width="2.5"/><rect x="76" y="164" width="108" height="12" fill="#F4DCE0"/>`;
+          } else if (dessert.mode === 'brownie') {
+            body += `<ellipse cx="130" cy="212" rx="80" ry="15" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2.2"/><rect x="76" y="148" width="108" height="58" rx="8" fill="#5A3422" stroke="#3B241A" stroke-width="2.5"/>`;
+            if (dessert.scoops > 0) body += `<circle cx="130" cy="134" r="28" fill="#FFF6DE" stroke="#5A3B2B" stroke-width="2.4"/>`;
+          } else {
+            body += `<ellipse cx="130" cy="212" rx="82" ry="15" fill="#FFF8EC" stroke="#5A3B2B" stroke-width="2.2"/><circle cx="130" cy="154" r="56" fill="#E2B986" stroke="#5A3B2B" stroke-width="2.5"/>`;
+          }
+          if (dessert.syrup !== 'none') {
+            body += `<path d="M92 128 Q110 148 128 130 Q146 150 166 130" fill="none" stroke="${syr.color}" stroke-width="9" stroke-linecap="round"/>`;
+          }
+          if (dessert.whip) {
+            body += `<path d="M108 98 Q130 62 152 98 Q130 108 108 98 Z" fill="#FFFFFF" stroke="#D9B790" stroke-width="2"/>`;
+          }
+          dessert.placed.forEach((p) => { body += renderToppingSVG(p.id, p.x, p.y); });
+          svg.innerHTML = body;
+
+          setText('scoopCountTxt', String(dessert.scoops));
+          const vg = $('dessertVesselGroup'); if (vg) vg.classList.toggle('hidden', dessert.mode !== 'sundae');
+          const wb = $('whipToggleBtn'); if (wb) wb.classList.toggle('active', dessert.whip);
+          const ni = $('dessertNameInput'); if (ni && ni.value !== dessert.name) ni.value = dessert.name;
+          renderDessertChips();
+        }
+
+        function renderDessertChips() {
+          const mr = $('dessertModeRow');
+          if (mr) mr.innerHTML = DESSERT_MODES.map((m) => `<button type="button" class="btn-chip ${dessert.mode === m.id ? 'active' : ''}" data-dmode="${m.id}">${m.label}</button>`).join('');
+          const vr = $('dessertVesselRow');
+          if (vr) vr.innerHTML = VESSELS.map((v) => `<button type="button" class="btn-chip ${dessert.vessel === v.id ? 'active' : ''}" data-dvessel="${v.id}">${v.label}</button>`).join('');
+          const sr = $('dessertSyrupRow');
+          if (sr) sr.innerHTML = SYRUPS.map((s) => `<button type="button" class="btn-chip ${dessert.syrup === s.id ? 'active' : ''}" data-dsyrup="${s.id}">${s.label}</button>`).join('');
+          const tr = $('dessertToppingRow');
+          if (tr) tr.innerHTML = TOPPINGS.map((t) => `<button type="button" class="btn-chip ${dessert.selTop === t.id ? 'active' : ''}" data-dtop="${t.id}">${t.label}</button>`).join('');
+        }
+
+        on('dessertModeRow', 'click', (e) => {
+          const b = e.target.closest('[data-dmode]'); if (!b) return;
+          SFX.uiTap(); dessert.mode = b.dataset.dmode; renderDessert();
+        });
+        on('dessertVesselRow', 'click', (e) => {
+          const b = e.target.closest('[data-dvessel]'); if (!b) return;
+          SFX.uiTap(); dessert.vessel = b.dataset.dvessel; renderDessert();
+        });
+        on('dessertSyrupRow', 'click', (e) => {
+          const b = e.target.closest('[data-dsyrup]'); if (!b) return;
+          SFX.pourSyrup(); dessert.syrup = b.dataset.dsyrup; renderDessert();
+        });
+        on('dessertToppingRow', 'click', (e) => {
+          const b = e.target.closest('[data-dtop]'); if (!b) return;
+          SFX.uiTap(); dessert.selTop = b.dataset.dtop; renderDessertChips();
+        });
+        on('scoopAddBtn', 'click', () => {
+          SFX.scoopIceCream(); dessert.scoops = (dessert.scoops % 3) + 1; renderDessert();
+        });
+        on('whipToggleBtn', 'click', () => {
+          SFX.placeTopping(); dessert.whip = !dessert.whip; renderDessert();
+        });
+        on('dessertNameInput', 'input', (e) => { dessert.name = e.target.value; });
+
+        function addDessertTopping(x, y) {
+          SFX.placeTopping();
+          dessertHistory.push(dessert.placed.length);
+          dessert.placed.push({ id: dessert.selTop, x: Math.round(x), y: Math.round(y) });
+          renderDessert();
+        }
+        on('dessertStageWrap', 'click', (e) => {
+          const svg = $('dessertSvg'); if (!svg) return;
+          const r = svg.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 260;
+          const y = ((e.clientY - r.top) / r.height) * 250;
+          addDessertTopping(Math.max(60, Math.min(200, x)), Math.max(70, Math.min(185, y)));
+        });
+        on('dessertPlaceBtn', 'click', () => {
+          addDessertTopping(98 + Math.random() * 64, 104 + Math.random() * 52);
+        });
+        on('dessertUndoBtn', 'click', () => {
+          SFX.uiTap(); if (dessert.placed.length) { dessert.placed.pop(); renderDessert(); }
+        });
+        on('dessertResetBtn', 'click', () => {
+          SFX.uiTap(); dessert.placed = []; dessert.syrup = 'none'; dessert.whip = false; renderDessert();
+        });
+        on('dessertServeBtn', 'click', () => {
+          SFX.secretFound();
+          const nm = (dessert.name || "Miss Vanilla's Special").trim();
+          logOrderItem(nm);
+          if (dessert.mode === 'sundae') unlockSecret('chefs-special');
+          setText('dessertServeMsg', `✨ "${nm}" served! Added to your final café tab.`);
+          const b = $('dessertServeBanner'); if (b) b.classList.add('show');
+        });
+
+        // 11. VANILLA COFFEE BAR
+        function renderDrink() {
+          const svg = $('drinkSvg'); if (!svg) return;
+          const cupObj = CUPS.find((c) => c.id === drink.cup) || CUPS[0];
+          const baseObj = BASES.find((b) => b.id === drink.base) || BASES[0];
+          const artSym = drink.art === 'heart' ? '♡' : (drink.art === 'flower' ? '✿' : '★');
+          let s = `<ellipse cx="130" cy="216" rx="76" ry="14" fill="#D9B790" stroke="#5A3B2B" stroke-width="2.5"/>`;
+          s += `<path d="M180 124 C206 124, 206 174, 180 174" fill="none" stroke="#5A3B2B" stroke-width="8" stroke-linecap="round"/>`;
+          s += `<rect x="78" y="102" width="104" height="108" rx="18" fill="${cupObj.fill}" stroke="#5A3B2B" stroke-width="2.8"/>`;
+          if (drink.filled) s += `<rect x="84" y="118" width="92" height="84" rx="12" fill="${baseObj.color}"/>`;
+          if (drink.milk) s += `<ellipse cx="130" cy="116" rx="46" ry="13" fill="#FFFDF7" stroke="#D9B790" stroke-width="2"/>`;
+          if (drink.tops.includes('Whipped Cream')) s += `<path d="M98 112 Q130 74 162 112 Z" fill="#FFFFFF" stroke="#D9B790" stroke-width="2"/>`;
+          if (drink.tops.includes('Caramel Drizzle')) s += `<path d="M104 108 Q130 122 156 108" fill="none" stroke="#D59648" stroke-width="4" stroke-linecap="round"/>`;
+          s += `<text x="130" y="168" text-anchor="middle" font-size="34" fill="#FFFDF7">${artSym}</text>`;
+          s += `<path class="steam-path" d="M114 78 Q108 62 116 50" fill="none" stroke="#C59146" stroke-width="2.4" stroke-linecap="round"/>`;
+          s += `<path class="steam-path" d="M144 78 Q150 62 142 50" fill="none" stroke="#C77D87" stroke-width="2.4" stroke-linecap="round"/>`;
+          svg.innerHTML = s;
+
+          const ni = $('drinkNameInput'); if (ni && ni.value !== drink.name) ni.value = drink.name;
+          const cr = $('drinkCupRow'); if (cr) cr.innerHTML = CUPS.map((c) => `<button type="button" class="btn-chip ${drink.cup === c.id ? 'active' : ''}" data-cup="${c.id}">${c.label}</button>`).join('');
+          const br = $('drinkBaseRow'); if (br) br.innerHTML = BASES.map((b) => `<button type="button" class="btn-chip ${drink.base === b.id ? 'active' : ''}" data-base="${b.id}">${b.label}</button>`).join('');
+          const tr = $('drinkTopRow'); if (tr) tr.innerHTML = DRINK_TOPS.map((t) => `<button type="button" class="btn-chip ${drink.tops.includes(t) ? 'active' : ''}" data-top="${t}">${t}</button>`).join('');
+          const ar = $('drinkArtRow'); if (ar) ar.innerHTML = ARTS.map((a) => `<button type="button" class="btn-chip ${drink.art === a.id ? 'active' : ''}" data-art="${a.id}">${a.label}</button>`).join('');
+        }
+
+        on('drinkCupRow', 'click', (e) => { const b = e.target.closest('[data-cup]'); if (!b) return; SFX.uiTap(); drink.cup = b.dataset.cup; renderDrink(); });
+        on('drinkBaseRow', 'click', (e) => { const b = e.target.closest('[data-base]'); if (!b) return; SFX.pourLiquid(); drink.base = b.dataset.base; drink.filled = true; renderDrink(); });
+        on('drinkTopRow', 'click', (e) => {
+          const b = e.target.closest('[data-top]'); if (!b) return;
+          SFX.placeTopping(); const t = b.dataset.top;
+          if (drink.tops.includes(t)) drink.tops = drink.tops.filter((x) => x !== t); else drink.tops.push(t);
+          renderDrink();
+        });
+        on('drinkArtRow', 'click', (e) => { const b = e.target.closest('[data-art]'); if (!b) return; SFX.uiTap(); drink.art = b.dataset.art; renderDrink(); });
+        on('drinkFillBtn', 'click', () => { SFX.pourLiquid(); drink.filled = true; renderDrink(); });
+        on('drinkMilkBtn', 'click', () => { SFX.pourMilk(); drink.milk = !drink.milk; renderDrink(); });
+        on('drinkUndoBtn', 'click', () => { SFX.uiTap(); if (drink.tops.length) drink.tops.pop(); renderDrink(); });
+        on('drinkResetBtn', 'click', () => { SFX.uiTap(); drink.filled = false; drink.milk = false; drink.tops = []; renderDrink(); });
+        on('drinkNameInput', 'input', (e) => { drink.name = e.target.value; });
+        on('drinkStageWrap', 'click', () => { if (drink.art === 'heart') triggerThreeBeatHeartbeat(); else SFX.sipSound(); });
+        on('drinkServeBtn', 'click', () => {
+          SFX.secretFound();
+          const nm = (drink.name || 'Vanilla Latte').trim();
+          logOrderItem(nm);
+          setText('drinkServeMsg', `☕ "${nm}" served! Added to your final café tab.`);
+          const b = $('drinkServeBanner'); if (b) b.classList.add('show');
+        });
+
+        // 12. 100% WORKING NATIVE CANVAS 2D POLAROID PHOTO EXPORT
+        function triggerPolaroidDownload() {
+          if (!lastPolaroidCanvas) return;
+          try {
+            if (typeof lastPolaroidCanvas.toBlob === 'function') {
+              lastPolaroidCanvas.toBlob((blob) => {
+                if (!blob) return;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = lastPolaroidFile;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+              }, 'image/png');
+              return;
+            }
+          } catch (_) {}
+          try {
+            const a = document.createElement('a'); a.href = lastPolaroidDataUrl; a.download = lastPolaroidFile;
+            document.body.appendChild(a); a.click(); a.remove();
+          } catch (_) { showToast('Long-press the Polaroid image to save it!', 2800); }
+        }
+        on('polaroidDownloadBtn', 'click', () => { SFX.uiTap(); triggerPolaroidDownload(); });
+
+        function drawTopCanvas(ctx, id, x, y) {
+          ctx.save(); ctx.translate(x, y);
+          if (id === 'strawberry') {
+            ctx.fillStyle = '#D9536F'; ctx.strokeStyle = '#5A3B2B'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(0, -14); ctx.bezierCurveTo(12, -14, 14, -2, 0, 14); ctx.bezierCurveTo(-14, -2, -12, -14, 0, -14); ctx.fill(); ctx.stroke();
+          } else if (id === 'blueberry') {
+            ctx.fillStyle = '#4A5D8F'; ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
+          } else if (id === 'cherry') {
+            ctx.fillStyle = '#C43B52'; ctx.beginPath(); ctx.arc(0, 2, 10.5, 0, Math.PI * 2); ctx.fill();
+          } else if (id === 'banana') {
+            ctx.fillStyle = '#FFF2B2'; ctx.strokeStyle = '#C59146'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          } else if (id === 'pod') {
+            ctx.rotate(-0.45); ctx.fillStyle = '#5A3422'; ctx.fillRect(-5, -20, 10, 40);
+          } else if (id === 'sprinkles') {
+            ctx.fillStyle = '#C77D87'; ctx.fillRect(-10, -5, 10, 4); ctx.fillStyle = '#A8B69B'; ctx.fillRect(2, -8, 10, 4);
+          } else if (id === 'chips') {
+            ctx.fillStyle = '#4A2C1D'; ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(9, 8); ctx.lineTo(-9, 8); ctx.closePath(); ctx.fill();
+          } else {
+            ctx.fillStyle = '#E598A3'; ctx.beginPath(); ctx.arc(-4, -3, 6, 0, Math.PI * 2); ctx.arc(4, -3, 6, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        function exportPolaroid(kind, caption) {
+          SFX.cameraShutter();
+          try {
+            const c = document.createElement('canvas'); c.width = 720; c.height = 880;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#FFFDF7'; ctx.fillRect(0, 0, 720, 880);
+            ctx.strokeStyle = '#D9B790'; ctx.lineWidth = 5; ctx.strokeRect(10, 10, 700, 860);
+            const g = ctx.createLinearGradient(0, 46, 0, 674);
+            g.addColorStop(0, '#FFF4DB'); g.addColorStop(1, '#EFE0C8');
+            ctx.fillStyle = g; ctx.fillRect(46, 46, 628, 628);
+
+            const sx = (v) => 98 + (v / 260) * 524, sy = (v) => 98 + (v / 250) * 524, sr = (v) => (v / 260) * 524;
+            ctx.lineWidth = 5; ctx.strokeStyle = '#5A3B2B';
+
+            if (kind === 'dessert') {
+              const syr = SYRUPS.find((s) => s.id === dessert.syrup) || SYRUPS[0];
+              if (dessert.mode === 'sundae') {
+                ctx.fillStyle = dessert.vessel === 'bowl' ? '#F4DCE0' : '#E2B986';
+                ctx.beginPath(); ctx.moveTo(sx(80), sy(156)); ctx.lineTo(sx(180), sy(156)); ctx.lineTo(sx(162), sy(216)); ctx.lineTo(sx(98), sy(216)); ctx.closePath(); ctx.fill(); ctx.stroke();
+                if (dessert.scoops >= 1) { ctx.fillStyle = '#FFF6DE'; ctx.beginPath(); ctx.arc(sx(106), sy(144), sr(30), 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+                if (dessert.scoops >= 2) { ctx.fillStyle = '#FFF2CE'; ctx.beginPath(); ctx.arc(sx(152), sy(144), sr(30), 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+                if (dessert.scoops >= 3) { ctx.fillStyle = '#FFF8EC'; ctx.beginPath(); ctx.arc(sx(130), sy(112), sr(31), 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+              } else if (dessert.mode === 'cupcake') {
+                ctx.fillStyle = '#C77D87'; ctx.beginPath(); ctx.moveTo(sx(88), sy(154)); ctx.lineTo(sx(172), sy(154)); ctx.lineTo(sx(158), sy(216)); ctx.lineTo(sx(102), sy(216)); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#FFF6DE'; ctx.beginPath(); ctx.arc(sx(130), sy(134), sr(44), Math.PI, 0); ctx.fill(); ctx.stroke();
+              } else if (dessert.mode === 'cake') {
+                ctx.fillStyle = '#FFF4DB'; ctx.fillRect(sx(74), sy(130), sr(112), sr(78)); ctx.strokeRect(sx(74), sy(130), sr(112), sr(78));
+              } else if (dessert.mode === 'brownie') {
+                ctx.fillStyle = '#5A3422'; ctx.fillRect(sx(76), sy(148), sr(108), sr(58)); ctx.strokeRect(sx(76), sy(148), sr(108), sr(58));
+                if (dessert.scoops > 0) { ctx.fillStyle = '#FFF6DE'; ctx.beginPath(); ctx.arc(sx(130), sy(134), sr(28), 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+              } else {
+                ctx.fillStyle = '#E2B986'; ctx.beginPath(); ctx.arc(sx(130), sy(154), sr(56), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              }
+              if (dessert.syrup !== 'none') {
+                ctx.strokeStyle = syr.color; ctx.lineWidth = 14; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(sx(92), sy(128)); ctx.quadraticCurveTo(sx(110), sy(148), sx(128), sy(130)); ctx.quadraticCurveTo(sx(146), sy(150), sx(166), sy(130)); ctx.stroke();
+              }
+              if (dessert.whip) {
+                ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#D9B790'; ctx.lineWidth = 4;
+                ctx.beginPath(); ctx.moveTo(sx(108), sy(98)); ctx.quadraticCurveTo(sx(130), sy(62), sx(152), sy(98)); ctx.closePath(); ctx.fill(); ctx.stroke();
+              }
+              dessert.placed.forEach((p) => drawTopCanvas(ctx, p.id, sx(p.x), sy(p.y)));
+            } else {
+              const cupObj = CUPS.find((u) => u.id === drink.cup) || CUPS[0];
+              const baseObj = BASES.find((b) => b.id === drink.base) || BASES[0];
+              const artSym = drink.art === 'heart' ? '♡' : (drink.art === 'flower' ? '✿' : '★');
+              ctx.fillStyle = cupObj.fill; ctx.fillRect(sx(78), sy(102), sr(104), sr(108)); ctx.strokeRect(sx(78), sy(102), sr(104), sr(108));
+              if (drink.filled) { ctx.fillStyle = baseObj.color; ctx.fillRect(sx(84), sy(118), sr(92), sr(84)); }
+              if (drink.milk) { ctx.fillStyle = '#FFFDF7'; ctx.beginPath(); ctx.ellipse(sx(130), sy(116), sr(46), sr(13), 0, 0, Math.PI * 2); ctx.fill(); }
+              ctx.fillStyle = '#FFFDF7'; ctx.font = 'bold 72px Georgia, serif'; ctx.textAlign = 'center'; ctx.fillText(artSym, sx(130), sy(170));
+            }
+
+            ctx.fillStyle = '#3B241A'; ctx.font = 'bold 34px Georgia, serif'; ctx.textAlign = 'center';
+            ctx.fillText((caption || "Miss Vanilla's Creation").slice(0, 28), 360, 748);
+            ctx.fillStyle = '#80543E'; ctx.font = '600 22px sans-serif';
+            ctx.fillText('Café Jagriti ♡  •  13 Dec 2026', 360, 796);
+
+            lastPolaroidCanvas = c;
+            lastPolaroidDataUrl = c.toDataURL('image/png');
+            lastPolaroidFile = 'cafe-jagriti-' + (caption || 'polaroid').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
+            const img = $('polaroidPreviewImg'); if (img) img.src = lastPolaroidDataUrl;
+            const m = $('polaroidModal'); if (m) m.classList.add('open');
+            triggerPolaroidDownload();
+          } catch (_) { showToast('Polaroid export unavailable in this browser.', 2600); }
+        }
+        on('dessertPhotoBtn', 'click', () => exportPolaroid('dessert', dessert.name));
+        on('drinkPhotoBtn', 'click', () => exportPolaroid('drink', drink.name));
+
+        // 12B. CAFÉ TABLE PHOTO BOOTH (LIVE 760×940 CANVAS 2D POLAROID)
+        function drawMiniPinkTeddy(ctx, cx, cy, scale) {
+          ctx.save(); ctx.translate(cx, cy); ctx.scale(scale, scale);
+          ctx.fillStyle = '#F7B5C8'; ctx.strokeStyle = '#6E3E4B'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.ellipse(0, 38, 30, 32, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = 'rgba(243, 155, 181, 0.45)';
+          ctx.beginPath(); ctx.ellipse(6, 44, 22, 22, 0, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = '#F7B5C8';
+          ctx.beginPath(); ctx.arc(0, 2, 25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          [[-17, -21], [17, -21]].forEach(([ex, ey]) => {
+            ctx.fillStyle = '#F7B5C8'; ctx.strokeStyle = '#6E3E4B'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.arc(ex, ey, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#FFF6F3';
+            ctx.beginPath(); ctx.arc(ex, ey, 5, 0, Math.PI * 2); ctx.fill();
+          });
+
+          // Clipped Pink-and-White Gingham Checkered Bucket Hat
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(0, -10, 22, Math.PI, 0);
+          ctx.quadraticCurveTo(28, -8, 30, -3);
+          ctx.quadraticCurveTo(14, 3, 0, -1);
+          ctx.quadraticCurveTo(-14, 3, -30, -3);
+          ctx.quadraticCurveTo(-28, -8, -22, -10);
+          ctx.closePath();
+          ctx.fillStyle = '#FFFFFF'; ctx.fill();
+          ctx.save();
+          ctx.clip();
+          ctx.fillStyle = 'rgba(242, 155, 181, 0.62)';
+          for (let gx = -32; gx <= 32; gx += 8) ctx.fillRect(gx, -36, 4, 44);
+          for (let gy = -36; gy <= 8; gy += 8) ctx.fillRect(-34, gy, 68, 4);
+          ctx.restore();
+          ctx.strokeStyle = '#C76D8E'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#FFF6F3'; ctx.strokeStyle = '#E8B9C4'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.ellipse(0, 9, 16, 12.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          [[-9, 3], [9, 3]].forEach(([bx, by]) => {
+            ctx.fillStyle = '#261814';
+            ctx.beginPath(); ctx.arc(bx, by, 3.4, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(bx - 1, by - 1, 1.1, 0, Math.PI * 2); ctx.fill();
+          });
+
+          ctx.fillStyle = '#EE6D96'; ctx.strokeStyle = '#C4507C'; ctx.lineWidth = 1.1;
+          ctx.beginPath(); ctx.ellipse(0, 8, 4.6, 3.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,0.85)';
+          ctx.beginPath(); ctx.ellipse(-1.4, 7, 1.5, 0.9, -0.3, 0, Math.PI * 2); ctx.fill();
+
+          ctx.strokeStyle = '#6E3E4B'; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-5, 13.6); ctx.quadraticCurveTo(-2.5, 17.5, 0, 14.2);
+          ctx.quadraticCurveTo(2.5, 17.5, 5, 13.6);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawJagritiChildhoodDoodle(ctx, cx, cy, scale, isNight) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(scale, scale);
+
+          // 1. Fluffy Pastel-Pink Teddy Bear in Gingham Hat
+          drawMiniPinkTeddy(ctx, 138, 46, 2.35);
+
+          // 2. Butter-Yellow Crew-Neck Tee with Bear Prints
+          ctx.fillStyle = '#F9E892'; ctx.strokeStyle = '#4A2E22'; ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(-124, 190);
+          ctx.bezierCurveTo(-120, 82, -74, 48, -10, 48);
+          ctx.bezierCurveTo(56, 48, 94, 82, 98, 190);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+
+          ctx.strokeStyle = '#EAD36C'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-48, 54); ctx.quadraticCurveTo(-10, 78, 28, 54); ctx.stroke();
+
+          [[-92, 108], [-44, 124], [-96, 152], [-22, 162]].forEach(([px, py]) => {
+            ctx.save(); ctx.translate(px, py); ctx.rotate(-0.12);
+            ctx.fillStyle = '#FDF3DF'; ctx.strokeStyle = '#C49A6C'; ctx.lineWidth = 2;
+            roundRectPath(ctx, -14, -14, 28, 28, 6); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#A87C4F';
+            ctx.beginPath(); ctx.arc(-6, -6, 3.2, 0, Math.PI * 2); ctx.arc(6, -6, 3.2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#C49A6C';
+            ctx.beginPath(); ctx.arc(0, 1, 7.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FFF8EC';
+            ctx.beginPath(); ctx.ellipse(0, 3.5, 4, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          });
+
+          // 3. Neck & Gently Clockwise-Tilted Head (~7 deg)
+          ctx.fillStyle = '#EBB89B';
+          ctx.fillRect(-26, 26, 34, 32);
+
+          ctx.save();
+          ctx.translate(-8, -32);
+          ctx.rotate(7 * Math.PI / 180);
+
+          [[-78, 8], [78, 8]].forEach(([ex, ey]) => {
+            ctx.fillStyle = '#EBB89B'; ctx.strokeStyle = '#4A2E22'; ctx.lineWidth = 3.6;
+            ctx.beginPath(); ctx.ellipse(ex, ey, 14, 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = '#C99577'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.arc(ex * 0.96, ey + 2, 6, 0.4, 2.6); ctx.stroke();
+          });
+
+          const faceGrad = ctx.createRadialGradient(-16, -20, 12, 0, 4, 88);
+          faceGrad.addColorStop(0, '#F8D6BF');
+          faceGrad.addColorStop(0.68, '#F1C6AA');
+          faceGrad.addColorStop(1, '#EBB89B');
+          ctx.fillStyle = faceGrad; ctx.strokeStyle = '#4A2E22'; ctx.lineWidth = 3.8;
+          ctx.beginPath(); ctx.ellipse(0, 2, 76, 80, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          // Smooth Close-Cropped Rounded Jet-Black Toddler Hair Dome (100% IDENTICAL TO SVG!)
+          ctx.fillStyle = '#1A1311'; ctx.strokeStyle = '#120D0B'; ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(-76, -12);
+          ctx.bezierCurveTo(-80, -76, -44, -92, 0, -92);
+          ctx.bezierCurveTo(44, -92, 80, -76, 76, -12);
+          ctx.bezierCurveTo(64, -44, 42, -52, 0, -52);
+          ctx.bezierCurveTo(-42, -52, -64, -44, -76, -12);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+
+          ctx.strokeStyle = '#2E221E'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-40, -70); ctx.quadraticCurveTo(0, -86, 40, -70); ctx.stroke();
+
+          ctx.strokeStyle = '#1A1311'; ctx.lineWidth = 3.6; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-16, -52); ctx.quadraticCurveTo(-8, -38, 2, -44); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(8, -52); ctx.quadraticCurveTo(18, -38, 28, -44); ctx.stroke();
+
+          ctx.strokeStyle = '#3A261E'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-44, -22); ctx.quadraticCurveTo(-30, -28, -16, -23); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(16, -23); ctx.quadraticCurveTo(30, -28, 44, -22); ctx.stroke();
+
+          ctx.fillStyle = 'rgba(238, 163, 168, 0.6)';
+          ctx.beginPath(); ctx.ellipse(-44, 24, 18, 10, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(44, 24, 18, 10, 0, 0, Math.PI * 2); ctx.fill();
+
+          [[-30, 0], [30, 0]].forEach(([ex, ey]) => {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.ellipse(ex, ey, 14.5, 12.5, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#261814';
+            ctx.beginPath(); ctx.arc(ex, ey, 11.2, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#150D0A'; ctx.lineWidth = 3.4;
+            ctx.beginPath(); ctx.arc(ex, ey + 1, 13.5, 3.4, 6.0); ctx.stroke();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(ex - 3.8, ey - 3.8, 3.8, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(ex + 3.6, ey + 3.4, 1.7, 0, Math.PI * 2); ctx.fill();
+          });
+
+          ctx.fillStyle = 'rgba(185, 128, 98, 0.45)';
+          ctx.beginPath(); ctx.ellipse(0, 21, 7, 4, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255, 244, 232, 0.72)';
+          ctx.beginPath(); ctx.arc(-2, 17.5, 2.2, 0, Math.PI * 2); ctx.fill();
+
+          ctx.strokeStyle = '#B86B6B'; ctx.lineWidth = 4.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-18, 37); ctx.quadraticCurveTo(0, 48, 18, 37); ctx.stroke();
+          ctx.restore();
+
+          // 4. Smoothly Curved Hugging Arm
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#4A2E22'; ctx.lineWidth = 30;
+          ctx.beginPath(); ctx.moveTo(-82, 132); ctx.quadraticCurveTo(22, 178, 146, 146); ctx.stroke();
+          ctx.strokeStyle = '#F1C6AA'; ctx.lineWidth = 22.5;
+          ctx.beginPath(); ctx.moveTo(-82, 132); ctx.quadraticCurveTo(22, 178, 146, 146); ctx.stroke();
+
+          if (isNight) {
+            ctx.fillStyle = 'rgba(255, 224, 150, 0.08)';
+            ctx.beginPath(); ctx.arc(20, 0, 185, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        function renderTableBoothCanvas() {
+          const c = $('tableBoothPreview'); if (!c) return;
+          const ctx = c.getContext('2d'); if (!ctx) return;
+          const moodObj = BOOTH_MOODS.find((m) => m.id === booth.mood) || BOOTH_MOODS[0];
+
+          // Update live meal badge
+          const parts = [];
+          if (booth.showDrink) parts.push((drink.name || 'Vanilla Latte').trim());
+          if (booth.showDessert) parts.push((dessert.name || "Miss Vanilla's Special").trim());
+          setText('boothMealBadge', parts.length ? `On your table: ${parts.join(' + ')}` : 'Cozy café table ready for your meal ♡');
+
+          // Polaroid paper frame
+          ctx.fillStyle = '#FFFDF7'; ctx.fillRect(0, 0, 760, 940);
+          ctx.strokeStyle = '#D9B790'; ctx.lineWidth = 6; ctx.strokeRect(10, 10, 740, 920);
+
+          // Clipped inner photo window (46, 46, 668, 690)
+          ctx.save();
+          ctx.beginPath(); ctx.rect(46, 46, 668, 690); ctx.clip();
+
+          // Backdrop gradient
+          const bg = ctx.createLinearGradient(0, 46, 0, 736);
+          bg.addColorStop(0, moodObj.top); bg.addColorStop(1, moodObj.bot);
+          ctx.fillStyle = bg; ctx.fillRect(46, 46, 668, 690);
+
+          // Cozy striped café awning header inside backdrop
+          for (let sx = 46, idx = 0; sx < 714; sx += 48, idx++) {
+            ctx.fillStyle = idx % 2 === 0 ? 'rgba(199, 125, 135, 0.72)' : 'rgba(255, 248, 236, 0.82)';
+            ctx.fillRect(sx, 46, 48, 34);
+          }
+
+          // Warm hanging pendant lamps in After-Hours Lamps mode
+          if (moodObj.lamps) {
+            [180, 580].forEach((lx) => {
+              const halo = ctx.createRadialGradient(lx, 122, 10, lx, 122, 115);
+              halo.addColorStop(0, 'rgba(255, 224, 150, 0.55)');
+              halo.addColorStop(1, 'rgba(255, 224, 150, 0)');
+              ctx.fillStyle = halo;
+              ctx.beginPath(); ctx.arc(lx, 122, 115, 0, Math.PI * 2); ctx.fill();
+              ctx.strokeStyle = '#E9BF80'; ctx.lineWidth = 3;
+              ctx.beginPath(); ctx.moveTo(lx, 80); ctx.lineTo(lx, 108); ctx.stroke();
+              ctx.fillStyle = '#E9BF80';
+              ctx.beginPath(); ctx.arc(lx, 120, 16, Math.PI, 0); ctx.closePath(); ctx.fill();
+            });
+          }
+
+          // Portrait Layer: Uploaded Photo OR Smooth-Haired Childhood Doodle
+          if (booth.userImg) {
+            const iw = booth.userImg.width, ih = booth.userImg.height;
+            const targetW = 668, targetH = 540;
+            const scale = Math.max(targetW / iw, targetH / ih) * booth.zoom;
+            const dw = iw * scale, dh = ih * scale;
+            const dx = 46 + (targetW - dw) / 2;
+            const dy = 46 + (targetH - dh) / 2 + booth.posY;
+            ctx.drawImage(booth.userImg, dx, dy, dw, dh);
+          } else {
+            drawJagritiChildhoodDoodle(ctx, 326, 314, 1.0, moodObj.lamps);
+          }
+
+          // Cozy Wooden Café Tabletop in Foreground
+          const tbl = ctx.createLinearGradient(0, 488, 0, 736);
+          tbl.addColorStop(0, '#B9825A'); tbl.addColorStop(0.25, '#9A6644'); tbl.addColorStop(1, '#6E462E');
+          ctx.fillStyle = tbl; ctx.fillRect(46, 488, 668, 248);
+          ctx.strokeStyle = '#5A3B2B'; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(46, 488); ctx.lineTo(714, 488); ctx.stroke();
+
+          // Optional Vanilla Vase & Café Table Tent
+          if (booth.showVase) {
+            ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.strokeStyle = '#5A3B2B'; ctx.lineWidth = 3;
+            roundRectPath(ctx, 86, 444, 34, 62, 10); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = '#6F8261'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(103, 444); ctx.lineTo(103, 412); ctx.stroke();
+            ctx.fillStyle = '#FFF8EC'; ctx.strokeStyle = '#D5AD76'; ctx.lineWidth = 2;
+            [[103, 400], [103, 422], [92, 411], [114, 411]].forEach(([fx, fy]) => {
+              ctx.beginPath(); ctx.arc(fx, fy, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            });
+            ctx.fillStyle = '#E9BF80'; ctx.beginPath(); ctx.arc(103, 411, 5, 0, Math.PI * 2); ctx.fill();
+            // Miniature Table Tent Sign
+            ctx.fillStyle = '#FFF8EC'; ctx.strokeStyle = '#5A3B2B'; ctx.lineWidth = 3;
+            ctx.fillRect(584, 456, 98, 54); ctx.strokeRect(584, 456, 98, 54);
+            ctx.fillStyle = '#80543E'; ctx.font = 'bold 14px Georgia, serif'; ctx.textAlign = 'center';
+            ctx.fillText('Café', 633, 478); ctx.fillText('Jagriti ♡', 633, 498);
+          }
+
+          // Optional Mini Pink Teddy on Table (when using an uploaded selfie/photo)
+          if (booth.userImg && booth.showTeddy) {
+            drawMiniPinkTeddy(ctx, 614, 595, 1.35);
+          }
+
+          // Optional Ordered Drink on Table (Left-Center)
+          if (booth.showDrink) {
+            const cupObj = CUPS.find((u) => u.id === drink.cup) || CUPS[0];
+            const baseObj = BASES.find((b) => b.id === drink.base) || BASES[0];
+            const artSym = drink.art === 'heart' ? '♡' : (drink.art === 'flower' ? '✿' : '★');
+            ctx.save(); ctx.translate(226, 610);
+            ctx.fillStyle = '#D9B790'; ctx.strokeStyle = '#5A3B2B'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.ellipse(0, 56, 72, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.arc(54, 4, 24, -Math.PI / 2, Math.PI / 2); ctx.lineWidth = 8; ctx.stroke();
+            ctx.lineWidth = 4; ctx.fillStyle = cupObj.fill;
+            roundRectPath(ctx, -52, -48, 104, 102, 16); ctx.fill(); ctx.stroke();
+            if (drink.filled) { ctx.fillStyle = baseObj.color; ctx.fillRect(-44, -30, 88, 76); }
+            if (drink.milk) { ctx.fillStyle = '#FFFDF7'; ctx.beginPath(); ctx.ellipse(0, -32, 44, 12, 0, 0, Math.PI * 2); ctx.fill(); }
+            if (drink.tops.includes('Whipped Cream')) {
+              ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.moveTo(-34, -34); ctx.quadraticCurveTo(0, -78, 34, -34); ctx.closePath(); ctx.fill(); ctx.stroke();
+            }
+            ctx.fillStyle = '#FFFDF7'; ctx.font = 'bold 34px Georgia, serif'; ctx.textAlign = 'center'; ctx.fillText(artSym, 0, 18);
+            ctx.restore();
+          }
+
+          // Optional Ordered Dessert on Table (Right-Center)
+          if (booth.showDessert) {
+            const syr = SYRUPS.find((s) => s.id === dessert.syrup) || SYRUPS[0];
+            ctx.save(); ctx.translate(454, 608);
+            const sx = (v) => (v - 130) * 1.12, sy = (v) => (v - 165) * 1.12, sr = (v) => v * 1.12;
+            ctx.strokeStyle = '#5A3B2B'; ctx.lineWidth = 4;
+            if (dessert.mode === 'sundae') {
+              ctx.fillStyle = dessert.vessel === 'bowl' ? '#F4DCE0' : '#E2B986';
+              ctx.beginPath(); ctx.moveTo(sx(80), sy(156)); ctx.lineTo(sx(180), sy(156)); ctx.lineTo(sx(162), sy(216)); ctx.lineTo(sx(98), sy(216)); ctx.closePath(); ctx.fill(); ctx.stroke();
+              if (dessert.scoops >= 1) { ctx.fillStyle = '#FFF6DE'; ctx.beginPath(); ctx.arc(sx(106), sy(144), sr(30), 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+              if (dessert.scoops >= 2) { ctx.fillStyle = '#FFF2CE'; ctx.beginPath(); ctx.arc(sx(152), sy(144), sr(30), 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+              if (dessert.scoops >= 3) { ctx.fillStyle = '#FFF8EC'; ctx.beginPath(); ctx.arc(sx(130), sy(112), sr(31), 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+            } else if (dessert.mode === 'cupcake') {
+              ctx.fillStyle = '#C77D87'; ctx.beginPath(); ctx.moveTo(sx(88), sy(154)); ctx.lineTo(sx(172), sy(154)); ctx.lineTo(sx(158), sy(216)); ctx.lineTo(sx(102), sy(216)); ctx.closePath(); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = '#FFF6DE'; ctx.beginPath(); ctx.arc(sx(130), sy(134), sr(44), Math.PI, 0); ctx.fill(); ctx.stroke();
+            } else if (dessert.mode === 'cake') {
+              ctx.fillStyle = '#FFF4DB'; ctx.fillRect(sx(74), sy(130), sr(112), sr(78)); ctx.strokeRect(sx(74), sy(130), sr(112), sr(78));
+            } else if (dessert.mode === 'brownie') {
+              ctx.fillStyle = '#5A3422'; ctx.fillRect(sx(76), sy(148), sr(108), sr(58)); ctx.strokeRect(sx(76), sy(148), sr(108), sr(58));
+              if (dessert.scoops > 0) { ctx.fillStyle = '#FFF6DE'; ctx.beginPath(); ctx.arc(sx(130), sy(134), sr(28), 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+            } else {
+              ctx.fillStyle = '#E2B986'; ctx.beginPath(); ctx.arc(sx(130), sy(154), sr(56), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            }
+            if (dessert.syrup !== 'none') {
+              ctx.strokeStyle = syr.color; ctx.lineWidth = 10; ctx.lineCap = 'round';
+              ctx.beginPath(); ctx.moveTo(sx(92), sy(128)); ctx.quadraticCurveTo(sx(110), sy(148), sx(128), sy(130)); ctx.quadraticCurveTo(sx(146), sy(150), sx(166), sy(130)); ctx.stroke();
+            }
+            if (dessert.whip) {
+              ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#D9B790'; ctx.lineWidth = 3;
+              ctx.beginPath(); ctx.moveTo(sx(108), sy(98)); ctx.quadraticCurveTo(sx(130), sy(62), sx(152), sy(98)); ctx.closePath(); ctx.fill(); ctx.stroke();
+            }
+            dessert.placed.forEach((p) => drawTopCanvas(ctx, p.id, sx(p.x), sy(p.y)));
+            ctx.restore();
+          }
+
+          ctx.restore(); // End photo window clip
+
+          // Polaroid Bottom Caption & Watermark
+          ctx.fillStyle = '#3B241A'; ctx.font = 'bold 34px Georgia, serif'; ctx.textAlign = 'center';
+          ctx.fillText((booth.caption || 'My cozy table at Café Jagriti ♡').slice(0, 36), 380, 818);
+          ctx.fillStyle = '#80543E'; ctx.font = '600 22px sans-serif';
+          ctx.fillText('Café Jagriti ♡  •  13 Dec 2026', 380, 872);
+
+          // Render Mood Chips
+          const mr = $('boothMoodRow');
+          if (mr) mr.innerHTML = BOOTH_MOODS.map((m) => `<button type="button" class="btn-chip ${booth.mood === m.id ? 'active' : ''}" data-bmood="${m.id}">${m.label}</button>`).join('');
+        }
+
+        on('boothMoodRow', 'click', (e) => {
+          const b = e.target.closest('[data-bmood]'); if (!b) return;
+          SFX.uiTap(); booth.mood = b.dataset.bmood; renderTableBoothCanvas();
+        });
+        on('boothPhotoInput', 'change', (e) => {
+          const file = e.target.files && e.target.files[0]; if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              booth.userImg = img;
+              const adj = $('boothPhotoAdjust'); if (adj) adj.classList.remove('hidden');
+              const db = $('boothUseDoodleBtn'); if (db) db.classList.remove('active');
+              SFX.cameraShutter();
+              renderTableBoothCanvas();
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+        function switchBoothToDoodle() {
+          booth.userImg = null;
+          const inp = $('boothPhotoInput'); if (inp) inp.value = '';
+          const adj = $('boothPhotoAdjust'); if (adj) adj.classList.add('hidden');
+          const db = $('boothUseDoodleBtn'); if (db) db.classList.add('active');
+          renderTableBoothCanvas();
+        }
+        on('boothUseDoodleBtn', 'click', () => { SFX.uiTap(); switchBoothToDoodle(); });
+        on('boothRemovePhotoBtn', 'click', () => { SFX.uiTap(); switchBoothToDoodle(); });
+        on('boothZoomSlider', 'input', (e) => { booth.zoom = Number(e.target.value); renderTableBoothCanvas(); });
+        on('boothPosYSlider', 'input', (e) => { booth.posY = Number(e.target.value); renderTableBoothCanvas(); });
+        on('boothCaptionInput', 'input', (e) => { booth.caption = e.target.value; renderTableBoothCanvas(); });
+
+        [['boothToggleDrinkBtn', 'showDrink'], ['boothToggleDessertBtn', 'showDessert'], ['boothToggleTeddyBtn', 'showTeddy'], ['boothToggleVaseBtn', 'showVase']].forEach(([id, key]) => {
+          on(id, 'click', () => {
+            SFX.uiTap(); booth[key] = !booth[key];
+            const el = $(id); if (el) el.classList.toggle('active', booth[key]);
+            renderTableBoothCanvas();
+          });
+        });
+
+        on('snapTablePolaroidBtn', 'click', () => {
+          SFX.cameraShutter();
+          const fl = $('cameraFlash');
+          if (fl) { fl.classList.add('flash'); setTimeout(() => fl.classList.remove('flash'), 120); }
+          renderTableBoothCanvas();
+          const c = $('tableBoothPreview'); if (!c) return;
+          try {
+            lastPolaroidCanvas = c;
+            lastPolaroidDataUrl = c.toDataURL('image/png');
+            lastPolaroidFile = 'cafe-jagriti-table-polaroid.png';
+            const img = $('polaroidPreviewImg'); if (img) img.src = lastPolaroidDataUrl;
+            const m = $('polaroidModal'); if (m) m.classList.add('open');
+            triggerPolaroidDownload();
+          } catch (_) { showToast('Polaroid export unavailable in this browser.', 2600); }
+        });
+
+        // 11. SECRET MENU PRESETS (HIDDEN VANILLA ORCHID)
+        const SECRET_PRESETS = [
+          { title: "1. Miss Vanilla's Special", sub: '3-scoop Vanilla Sundae + Caramel & Strawberries', run: () => { Object.assign(dessert, { mode: 'sundae', vessel: 'parfait', scoops: 3, syrup: 'caramel', whip: true, placed: [{ id: 'strawberry', x: 112, y: 120 }, { id: 'strawberry', x: 148, y: 120 }, { id: 'heart', x: 130, y: 92 }], name: "Miss Vanilla's Special" }); renderDessert(); openStation('dessert'); } },
+          { title: '2. Chocopie Delight', sub: 'Warm Brownie + Vanilla Ice Cream Scoop', run: () => { Object.assign(dessert, { mode: 'brownie', scoops: 1, syrup: 'chocolate', whip: true, placed: [{ id: 'chips', x: 115, y: 138 }, { id: 'cherry', x: 130, y: 92 }], name: 'Chocopie Delight' }); renderDessert(); openStation('dessert'); } },
+          { title: "3. Chef Jagriti's Signature", sub: 'Vanilla Cupcake + Sprinkles & Sugar Heart', run: () => { Object.assign(dessert, { mode: 'cupcake', syrup: 'strawberry', whip: true, placed: [{ id: 'sprinkles', x: 112, y: 124 }, { id: 'heart', x: 130, y: 94 }], name: "Chef Jagriti's Signature" }); renderDessert(); openStation('dessert'); } },
+          { title: '4. Eight-Day Delight', sub: 'Iced Vanilla Milkshake + Whipped Cream & Heart Art', run: () => { Object.assign(drink, { cup: 'glass', base: 'vmilkshake', filled: true, milk: true, tops: ['Whipped Cream', 'Caramel Drizzle'], art: 'heart', name: 'Eight-Day Delight' }); renderDrink(); openStation('coffee'); } }
+        ];
+        on('secretOrchidBtn', 'click', () => {
+          SFX.secretFound(); unlockSecret('secret-menu');
+          const box = $('secretMenuButtons');
+          if (box) {
+            box.innerHTML = SECRET_PRESETS.map((p, i) => `<button type="button" class="btn-secondary" style="flex-direction:column; padding:10px;" data-spreset="${i}"><strong>${p.title}</strong><span style="font-size:11px; opacity:0.8;">${p.sub}</span></button>`).join('');
+            box.querySelectorAll('[data-spreset]').forEach((b) => on(b, 'click', () => { closeAllModals(); SECRET_PRESETS[Number(b.dataset.spreset)].run(); }));
+          }
+          const m = $('secretMenuModal'); if (m) m.classList.add('open');
+        });
+
+        // 13. COUNTER: GUESTS, FAMILIAR VISITORS, 3-TAP SERVICE BELL, THERMAL RECEIPT & KISS STAMP
+        function renderGuest() {
+          const box = $('guestBox'); if (!box) return;
+          if (freeCook) { box.innerHTML = `<strong>Free-Cooking Mode ✨</strong><p style="margin:6px 0 0; font-size:12.5px; color:var(--ink-soft);">No orders — cook whatever makes you happy, Miss Chef!</p>`; return; }
+          const g = GUESTS[guestIdx];
+          box.innerHTML = `<strong style="font-family:'Fraunces',serif; font-size:15px;">${g.name}</strong><p style="margin:6px 0 0; font-size:12.5px; color:var(--ink-soft);">“${g.order}”</p>`;
+        }
+        on('freeCookToggleBtn', 'click', () => {
+          SFX.uiTap(); freeCook = !freeCook;
+          setText('freeCookToggleBtn', `Free-Cooking: ${freeCook ? 'ON' : 'OFF'}`);
+          const b = $('freeCookToggleBtn'); if (b) b.classList.toggle('active', freeCook);
+          renderGuest();
+        });
+        on('nextGuestBtn', 'click', () => { SFX.uiTap(); guestIdx = (guestIdx + 1) % GUESTS.length; renderGuest(); });
+        on('serveGuestBtn', 'click', () => {
+          SFX.secretFound();
+          const g = GUESTS[guestIdx];
+          logOrderItem(freeCook ? 'Free-Style Café Treat' : g.name + "'s Order");
+          showToast(freeCook ? 'Five stars for Chef Jagriti! ✨' : g.praise, 3200);
+        });
+        on('serviceBellBtn', 'click', () => {
+          SFX.serviceBell(); bellTaps++;
+          if (bellTaps === 3) {
+            unlockSecret('mystery-customer');
+            openInfoModal('🕵️‍♂️', 'Mystery Customer Revealed!', 'A familiar very-unqualified assistant chef sneaks in wearing a fake moustache: “One Vanilla Sundae and a cooking lesson, please, Miss Chef!” 😝🍨');
+          } else {
+            showToast(BELL_LINES[(bellTaps - 1) % BELL_LINES.length], 2600);
+          }
+        });
+
+        // Familiar Visitors Corner (Tuktuk, Khichdi, Motu, Tinny — Strictly Pet-Safe)
+        const fg = $('familiarGrid');
+        if (fg) {
+          fg.innerHTML = PETS.map((name) => `
+            <div class="pet-card">
+              <strong style="font-size:13px;">🐾 ${name}</strong>
+              <div class="chip-row" style="justify-content:center; margin-top:6px;">
+                <button type="button" class="btn-chip" data-pet="${name}" data-act="pet">Pet ♡</button>
+                <button type="button" class="btn-chip" data-pet="${name}" data-act="water">💧 Water</button>
+                <button type="button" class="btn-chip" data-pet="${name}" data-act="treat">🦴 Treat</button>
+              </div>
+            </div>`).join('');
+          on(fg, 'click', (e) => {
+            const b = e.target.closest('[data-pet]'); if (!b) return;
+            const nm = b.dataset.pet, act = b.dataset.act;
+            if (act === 'pet') { SFX.petHappy(); showToast(`${nm} wags happily for gentle pets! 🐾💖`, 2200); }
+            else if (act === 'water') { SFX.waterPour(); showToast(`Fresh cool water bowl served to ${nm}! 💧`, 2200); }
+            else { SFX.treatCrunch(); showToast(`${nm} crunches a yummy pet-safe treat! 🦴✨`, 2200); }
+          });
+        }
+
+        // Thermal Receipt Printer, 5-Tap Signature & Kiss Stamp Promise
+        on('printReceiptBtn', 'click', () => {
+          SFX.receiptPrint();
+          const rp = $('receiptPaper'); if (rp) rp.classList.add('printed');
+          unlockSecret('special-receipt');
+        });
+        const sigDots = $('sigDots') ? Array.from($('sigDots').querySelectorAll('.tap-dot')) : [];
+        on('receiptSigBtn', 'click', () => {
+          SFX.uiTap(); sigTaps++;
+          sigDots.forEach((d, i) => d.classList.toggle('lit', i < Math.min(sigTaps, 5)));
+          if (sigTaps >= 5) {
+            SFX.secretFound(); unlockSecret('secret-signature');
+            openInfoModal('💌', 'Secret Signature Unlocked!', 'Every little detail of today’s café was chosen with you in mind. Especially the vanilla. 😝💖');
+          }
+        });
+        function applyReceiptStamp(fromClick) {
+          const st = $('receiptInkStamp'), pr = $('receiptPromiseSlip'), btn = $('stampReceiptBtn');
+          if (st) st.classList.add('stamped');
+          if (pr) pr.classList.add('stamped');
+          if (btn) btn.textContent = '💋 Promise Sealed by Miss Chef!';
+          if (fromClick) {
+            SFX.stampThump(); writeJSON(STAMP_KEY, true);
+            showToast('Official Café Promise sealed! 5 kisses owed on spot! 😝💋', 3400);
+          }
+        }
+        if (readJSON(STAMP_KEY, false)) applyReceiptStamp(false);
+        on('stampReceiptBtn', 'click', () => applyReceiptStamp(true));
+
+        // 13. RECIPE & TREASURE CABINET + MEMORY BOX
+        document.querySelectorAll('[data-cab-tab]').forEach((btn) => {
+          on(btn, 'click', () => {
+            SFX.drawerSlide();
+            document.querySelectorAll('[data-cab-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+            ['house', 'saved', 'mystery', 'memory'].forEach((t) => {
+              const p = $('cab-' + t); if (p) p.classList.toggle('hidden', t !== btn.dataset.cabTab);
+            });
+            if (btn.dataset.cabTab === 'saved') renderSavedRecipes();
+            if (btn.dataset.cabTab === 'memory') renderMemoryBoxFallback();
+          });
+        });
+        const houseBox = $('cab-house');
+        if (houseBox) {
+          houseBox.innerHTML = `<div class="chip-row">${SECRET_PRESETS.map((p, i) => `<button type="button" class="btn-secondary" data-hpreset="${i}">${p.title}</button>`).join('')}</div>`;
+          on(houseBox, 'click', (e) => {
+            const b = e.target.closest('[data-hpreset]'); if (b) SECRET_PRESETS[Number(b.dataset.hpreset)].run();
+          });
+        }
+        function saveCreation(kind, item) {
+          const list = readJSON(RECIPES_KEY, []);
+          list.unshift({ id: Date.now(), kind, name: item.name || 'Vanilla Creation', data: JSON.parse(JSON.stringify(item)) });
+          const ok = writeJSON(RECIPES_KEY, list.slice(0, 12));
+          showToast(ok ? 'Saved to your private browser Recipe Cabinet! 💾' : 'Saved for this session only.', 2600);
+        }
+        on('dessertSaveBtn', 'click', () => { SFX.uiTap(); saveCreation('dessert', dessert); });
+        on('drinkSaveBtn', 'click', () => { SFX.uiTap(); saveCreation('drink', drink); });
+        function renderSavedRecipes() {
+          const box = $('cab-saved'); if (!box) return;
+          const list = readJSON(RECIPES_KEY, []);
+          if (!list.length) { box.innerHTML = `<p class="nook-note">No saved creations yet — save a sundae or drink from the kitchen! (Saved privately on this browser.)</p>`; return; }
+          box.innerHTML = list.map((r, i) => `<div class="secret-row"><span>${r.kind === 'dessert' ? '🍨' : '☕'} <strong>${r.name}</strong></span><div><button type="button" class="btn-chip" data-loadr="${i}">Load</button> <button type="button" class="btn-chip" data-delr="${i}">✕</button></div></div>`).join('');
+          box.querySelectorAll('[data-loadr]').forEach((b) => on(b, 'click', () => {
+            const rec = list[Number(b.dataset.loadr)];
+            if (rec.kind === 'dessert') { Object.assign(dessert, rec.data); renderDessert(); openStation('dessert'); }
+            else { Object.assign(drink, rec.data); renderDrink(); openStation('coffee'); }
+          }));
+          box.querySelectorAll('[data-delr]').forEach((b) => on(b, 'click', () => {
+            list.splice(Number(b.dataset.delr), 1); writeJSON(RECIPES_KEY, list); renderSavedRecipes();
+          }));
+        }
+
+        on('collectSpoonBtn', 'click', () => {
+          SFX.secretFound(); unlockSecret('golden-teaspoon');
+          try {
+            if (window.MemoryBox && typeof window.MemoryBox.saveCollectible === 'function') {
+              window.MemoryBox.saveCollectible(DAY_NUM, '🥄', 'The Golden Teaspoon');
+            }
+          } catch (_) {}
+          openInfoModal('🥄', 'The Golden Teaspoon (03 of 10)', 'A little spoonful of happiness has been added to your Memory Box! ✨');
+        });
+        on('collectDiaryBtn', 'click', () => {
+          SFX.secretFound(); unlockSecret('secret-recipe');
+          try {
+            if (window.MemoryBox && typeof window.MemoryBox.saveDiary === 'function') {
+              window.MemoryBox.saveDiary(DAY_NUM, DIARY_NOTE);
+            }
+          } catch (_) {}
+          openInfoModal('📜', 'Hidden Handwritten Recipe', `“${DIARY_NOTE}”`);
+        });
+        function renderMemoryBoxFallback() {
+          const m = $('memoryBoxMount');
+          if (!m || m.dataset.sharedRendered === '1') return;
+          m.innerHTML = `<p class="nook-note">Your unified Memory Box treasures &amp; diary entries appear here automatically on GitHub Pages. (Day 11 Golden Teaspoon &amp; Diary unlocked: ${foundSecrets.has('golden-teaspoon') ? '🥄 ✓' : '🥄 —'} / ${foundSecrets.has('secret-recipe') ? '📜 ✓' : '📜 —'})</p>`;
+        }
+
+        // 15. VINTAGE MUSIC BOX, CHILDHOOD DOODLE SIPPING & DARK MODE AUTO-PLAY
+        const audio = $('cafeAudio');
+        function updateLyricUI() {
+          const prev = COZY_LINES[(lineIdx - 1 + COZY_LINES.length) % COZY_LINES.length];
+          const curr = COZY_LINES[lineIdx % COZY_LINES.length];
+          const next = COZY_LINES[(lineIdx + 1) % COZY_LINES.length];
+          setText('lyricPrev', prev); setText('lyricCurr', curr); setText('lyricNext', next);
+          setText('miniLyricText', curr.replace(/^♪\s*/, ''));
+          const fill = $('musicProgressFill');
+          if (fill) fill.style.width = (((lineIdx % COZY_LINES.length) + 1) / COZY_LINES.length) * 100 + '%';
+        }
+        function triggerCozySip(withSound) {
+          ['hubDoodleCard', 'jukeboxDoodleCard'].forEach((id) => {
+            const card = $(id);
+            if (card) { card.classList.add('sipping'); setTimeout(() => card.classList.remove('sipping'), 900); }
+          });
+          if (withSound) SFX.sipSound();
+          thoughtIdx = (thoughtIdx + 1) % THOUGHTS.length;
+          setText('hubDoodleThought', THOUGHTS[thoughtIdx]);
+          setText('jukeboxDoodleThought', THOUGHTS[thoughtIdx]);
+        }
+        function setMusicPlayingUI(playing, label) {
+          musicPlaying = playing;
+          ['musicBoxCabinet', 'miniMusicPill'].forEach((id) => { const el = $(id); if (el) el.classList.toggle('playing', playing); });
+          ['hubDoodleCard', 'jukeboxDoodleCard'].forEach((id) => { const el = $(id); if (el) el.classList.toggle('swaying', playing); });
+          setText('musicPlayBtn', playing ? '⏸ Pause' : '▶ Play');
+          setText('miniPlayBtn', playing ? '⏸' : '▶');
+          setText('musicModeBadge', label || (playing ? 'PLAYING' : 'PAUSED'));
+          clearInterval(lyricTimer);
+          if (playing) {
+            updateLyricUI();
+            lyricTimer = setInterval(() => {
+              lineIdx = (lineIdx + 1) % COZY_LINES.length; updateLyricUI();
+              if (lineIdx % 2 === 0) triggerCozySip(false);
+            }, 4200);
+          }
+        }
+        function startMusic(fromNight) {
+          if (musicPlaying) return;
+          if (audio && !audioFallback) {
+            try {
+              const vol = $('musicVolSlider'); audio.volume = vol ? Number(vol.value) : 0.7;
+              const p = audio.play();
+              if (p && typeof p.then === 'function') {
+                p.then(() => setMusicPlayingUI(true, 'PLAYING')).catch(() => {
+                  audioFallback = true; setMusicPlayingUI(true, 'COZY MODE');
+                  if (!fromNight) showToast('Cozy Lyric-Screen Mode ♪ (place msc_11.mp3 in day11/ for audio)', 3000);
+                });
+                return;
+              }
+            } catch (_) { audioFallback = true; }
+          }
+          setMusicPlayingUI(true, 'COZY MODE');
+        }
+        function pauseMusic() { try { if (audio) audio.pause(); } catch (_) {} setMusicPlayingUI(false, 'PAUSED'); }
+        function toggleMusic() { SFX.uiTap(); if (musicPlaying) pauseMusic(); else startMusic(false); }
+
+        on('musicPlayBtn', 'click', toggleMusic);
+        on('miniPlayBtn', 'click', toggleMusic);
+        on('miniOpenJukeboxBtn', 'click', () => openStation('jukebox'));
+        on('miniLyricText', 'click', () => openStation('jukebox'));
+        on('musicPrevBtn', 'click', () => { SFX.uiTap(); lineIdx = (lineIdx - 1 + COZY_LINES.length) % COZY_LINES.length; updateLyricUI(); });
+        on('musicNextBtn', 'click', () => { SFX.uiTap(); lineIdx = (lineIdx + 1) % COZY_LINES.length; updateLyricUI(); });
+        on('musicVolSlider', 'input', (e) => { try { if (audio) audio.volume = Number(e.target.value); } catch (_) {} });
+        ['hubDoodleCard', 'jukeboxDoodleCard'].forEach((id) => {
+          on(id, 'click', () => triggerCozySip(true));
+          on(id, 'keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerCozySip(true); } });
+        });
+
+        function applyNightMode(isNight, fromUser) {
+          document.body.classList.toggle('night-mode', isNight);
+          setText('nightToggleBtn', isNight ? '☀️' : '🌙');
+          setText('musicLampsBtn', isNight ? '☀️ Day' : '🌙 Lamps');
+          writeJSON(THEME_KEY, isNight);
+          if (fromUser) {
+            SFX.lampSwitch();
+            if (isNight) { startMusic(true); showToast('After-Hours Cozy Lamps ON • Playing Coffee ♪🌙', 2800); }
+            else showToast('Warm Morning Café Sunlight ON ☀️', 2200);
+          }
+        }
+        if (readJSON(THEME_KEY, false)) applyNightMode(true, false);
+        on('nightToggleBtn', 'click', () => applyNightMode(!document.body.classList.contains('night-mode'), true));
+        on('musicLampsBtn', 'click', () => applyNightMode(!document.body.classList.contains('night-mode'), true));
+
+        // Initial Renders (Safe after all constants & state are initialized)
+        refreshDoodleSlots();
+        renderDessert();
+        renderDrink();
+        renderGuest();
+        renderTableBoothCanvas();
+        updateLyricUI();
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+      else init();
+    })();
+  </script>
+</body>
+</html>
