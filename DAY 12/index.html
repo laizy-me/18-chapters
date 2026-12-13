@@ -1591,6 +1591,10 @@
 .portrait-studio{max-width:680px;margin:auto;background:linear-gradient(135deg,#302a22,#181716);color:#f1e5cb;border:2px solid #a28b60;padding:20px}.portrait-studio label{display:block;margin:12px 0}.portrait-studio input,.portrait-studio select{display:block;max-width:100%;color:inherit;background:#29251f;padding:8px}.portrait-studio canvas{display:block;width:100%;height:auto;max-width:440px;margin:18px auto;box-shadow:0 8px 24px #0009}.developing{animation:developPrint 1.4s ease-out}@keyframes developPrint{from{filter:brightness(2) blur(5px)}to{filter:none}}
 @media(max-width:700px){#view-office .hotspot-btn{background:radial-gradient(ellipse at 50% 10%,#a28a5740,transparent 70%),repeating-linear-gradient(3deg,#32291f,#32291f 4px,#3c3023 5px,#33291f 9px)!important;border:2px solid #89734d!important;color:#f1e5cb!important;box-shadow:inset 0 0 18px #0008,0 5px 12px #0005!important;min-height:150px}#view-office .office-object-art{height:112px!important;filter:sepia(.45) drop-shadow(0 5px 5px #000a)!important}#view-office .hotspot-btn[data-spot="radio"] .office-object-art,#view-office .hotspot-btn[data-spot="casefile"] .office-object-art{height:160px!important}}
 @media(prefers-reduced-motion:reduce){.comic-art-frame:after,.developing{animation:none!important}}body.no-motion .comic-art-frame:after,body.no-motion .developing{animation:none!important}
+</style><style>
+.noir-booth-entry{display:flex;align-items:center;gap:16px;width:100%;margin:16px 0;padding:10px;background:linear-gradient(135deg,#493426,#171719);color:#f2e3c5;border:2px solid #a68b5e;box-shadow:0 7px 18px #0007;text-align:left;cursor:pointer}.noir-booth-entry svg{width:48%;max-width:280px;height:auto}.noir-booth-entry strong,.noir-booth-entry small{display:block}.noir-booth-entry strong{font: bold 21px Georgia}.noir-booth-entry small{margin-top:8px;line-height:1.5}.portrait-studio>.studio-camera{display:block;width:100%;max-width:360px;margin:12px auto}.studio-instruction{font-size:12px;letter-spacing:.04em}.comic-art-frame:after{inset:-60px;background:repeating-linear-gradient(110deg,transparent 0 16px,#ddd5 17px 18px,transparent 19px 32px);animation:rainSweep .65s linear infinite}@keyframes rainSweep{from{transform:translate(0,-32px)}to{transform:translate(-12px,0)}}#comicPanel2 .comic-art-frame:after,#comicPanel3 .comic-art-frame:after{display:none}.street-glow{opacity:.3;transition:opacity .5s}.comic-lit .street-glow{opacity:1}.comic-spider{transform:translate(210px,-80px);transition:transform .8s cubic-bezier(.2,.7,.3,1.3)}.comic-lit .comic-spider{transform:translate(210px,0)}.knock-art{opacity:0;transform-origin:190px 136px}.comic-lit .knock-art{animation:knockPulse .55s ease-out 3}@keyframes knockPulse{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(1.8)}}.wax-art{transform-origin:147px 160px;transition:transform .7s,opacity .7s}.comic-lit .wax-art{transform:translate(25px,15px) rotate(45deg);opacity:.25}.comic-reply:not([hidden]){animation:replyIn .4s ease-out}@keyframes replyIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.comic-strip{grid-template-columns:1fr;max-width:720px;margin-inline:auto}.comic-art-frame{aspect-ratio:16/10}.comic-art-frame svg{object-fit:cover}.comic-panel-card{border-color:#b7a17b}.comic-extra{min-height:44px}.comic-reply{color:#eee!important}.portrait-studio button{min-height:44px;margin:5px}.portrait-studio input{width:100%;box-sizing:border-box}.portrait-studio canvas{border:4px solid #b39a70;box-sizing:border-box}
+@media(max-width:600px){.noir-booth-entry{flex-direction:column;text-align:center}.noir-booth-entry svg{width:100%;max-width:none}#view-office .office-svg{min-height:230px}#view-office .hotspot-btn{min-height:128px!important}#view-office .office-object-art{height:95px!important}}
+@media(prefers-reduced-motion:reduce){.comic-art-frame:after,.knock-art,.comic-reply{animation:none!important}.comic-spider,.wax-art,.street-glow{transition:none!important}}body.no-motion .comic-art-frame:after,body.no-motion .knock-art,body.no-motion .comic-reply{animation:none!important}
 </style></head>
 <body>
   <!-- Primary Radio & Ambient Audio Elements (Lazy-loaded, User-Controlled Only) -->
@@ -1790,7 +1794,7 @@
               </g>
               <!-- Wet street -->
               <rect x="0" y="170" width="280" height="40" fill="#191919" stroke="#555" stroke-width="1.2" />
-            </svg>
+            <g class="street-glow"><path d="M30 172V65Q30 48 49 48H60" fill="none" stroke="#aaa" stroke-width="3"/><path d="M49 53H72L65 42H56Z" fill="#c9b58b"/><path d="M49 54H72L100 170H10Z" fill="#e6c77c" opacity=".22"/></g><g class="comic-spider"><path d="M0 0V55" stroke="#ddd"/><ellipse cy="62" rx="6" ry="8" fill="#111" stroke="#ccc"/><path d="M-5 58L-13 52M-6 61L-15 60M-6 64L-14 69M-4 67L-10 75M5 58L13 52M6 61L15 60M6 64L14 69M4 67L10 75" stroke="#ccc" fill="none"/></g></svg>
           </div>
           <div class="narration-box"><span id="comicNarr1"></span><span class="type-cursor"></span></div><button class="action-ink-btn comic-extra" type="button" data-comic="1">Light the streetlamp</button><p class="comic-reply" id="comicReply1" hidden>A tiny spider is watching the rainy street. 🕷️</p>
         </article>
@@ -1807,7 +1811,7 @@
               <text x="140" y="92" text-anchor="middle" fill="#EDEDED" font-family="Courier Prime, monospace" font-size="8.5" font-weight="700">INVESTIGATOR</text>
               <!-- Brass mail slot -->
               <rect x="108" y="162" width="64" height="12" rx="2" fill="#D4C9B3" stroke="#101010" stroke-width="1.5" />
-            </svg>
+            <g class="knock-art"><circle cx="190" cy="136" r="7" fill="#b59b70" stroke="#eee"/><circle cx="190" cy="136" r="14" fill="none" stroke="#d6c9ac"/><circle cx="190" cy="136" r="23" fill="none" stroke="#d6c9ac"/></g></svg>
           </div>
           <div class="narration-box"><span id="comicNarr2"></span><span class="type-cursor"></span></div><button class="action-ink-btn comic-extra" type="button" data-comic="2">Knock on the door</button><p class="comic-reply" id="comicReply2" hidden>Welcome to headquarters, Miss Detective!</p>
         </article>
@@ -1825,7 +1829,7 @@
               <polygon points="54,136 168,124 192,166 76,178" fill="#D4C9B3" stroke="#101010" stroke-width="2" />
               <text x="122" y="156" text-anchor="middle" fill="#843D3D" font-family="Courier Prime, monospace" font-size="10" font-weight="700">CASE 012</text>
               <rect x="0" y="166" width="280" height="44" fill="#292929" stroke="#555" stroke-width="1.2" />
-            </svg>
+            <g class="wax-art"><circle cx="147" cy="160" r="12" fill="#843d3d" stroke="#c07866" stroke-width="2"/><path d="M140 160L154 160M147 153V167" stroke="#d9b2a0"/></g></svg>
           </div>
           <div class="narration-box"><span id="comicNarr3"></span><span class="type-cursor"></span></div><button class="action-ink-btn comic-extra" type="button" data-comic="3">Break the seal</button><p class="comic-reply" id="comicReply3" hidden>CONFIDENTIAL: Recover the Silver Crescent.</p>
         </article>
@@ -1974,6 +1978,7 @@
         <button type="button" class="hotspot-btn" data-spot="lamp" style="left:91%; top:46%;"><svg class="office-object-art" viewBox="685 205 75 185" aria-hidden="true"><use href="#officeArtwork"/></svg><span>💡</span><span>Desk Lamp</span></button>
       </div>
 
+      <button type="button" class="noir-booth-entry" data-route="#portrait-studio"><svg viewBox="0 0 360 220" class="studio-camera" aria-hidden="true"><defs><linearGradient id="camWood"><stop stop-color="#201710"/><stop offset=".5" stop-color="#795237"/><stop offset="1" stop-color="#261a12"/></linearGradient><radialGradient id="camGlass"><stop stop-color="#b5c5c4"/><stop offset=".25" stop-color="#50666c"/><stop offset=".65" stop-color="#19262d"/><stop offset="1" stop-color="#080b0e"/></radialGradient></defs><rect width="360" height="220" fill="#171819"/><path d="M0 0H65L48 220H0M360 0H295L312 220H360" fill="#593a37"/><path d="M15 0L8 220M34 0L28 220M326 0L334 220M345 0L354 220" stroke="#a47864" opacity=".5" stroke-width="3"/><ellipse cx="180" cy="205" rx="110" ry="9" fill="#080808"/><path d="M180 135L119 209M180 135L240 209M180 135V211" stroke="#b09a6d" stroke-width="8"/><rect x="82" y="49" width="196" height="102" rx="8" fill="url(#camWood)" stroke="#c1a677" stroke-width="3"/><path d="M92 62H268V137H92Z" fill="none" stroke="#a7875d" stroke-width="2"/><rect x="117" y="35" width="55" height="15" rx="3" fill="#b5a17b"/><circle cx="180" cy="100" r="48" fill="#29231c" stroke="#c7ad7c" stroke-width="5"/><circle cx="180" cy="100" r="37" fill="url(#camGlass)" stroke="#78694d" stroke-width="5"/><circle cx="166" cy="85" r="9" fill="#e5e5cc" opacity=".65"/><path d="M105 69H123M105 75H123M105 81H123M238 69H255M238 75H255M238 81H255" stroke="#d5b783" stroke-width="2"/><text x="180" y="20" fill="#e2cda5" font-family="Georgia" font-size="13" text-anchor="middle" letter-spacing="3">PORTRAIT STUDIO</text></svg><span><strong>Noir Portrait Studio</strong><small>Enter the photo booth · Develop your own keepsakes</small></span></button>
       <!-- Optional Accessible Object List for Keyboard / Easy Selection -->
       <div id="objectDirectoryDrawer" class="object-drawer hidden">
         <strong class="font-noir" style="font-size:12px;">OFFICE DIRECTORY</strong>
@@ -3824,8 +3829,8 @@
         }
 
         if (r === '#detective-id' || r === '#portrait-studio') {
-          host.innerHTML = `<div class="noir-panel-card portrait-studio"><span class="crimson-stamp">NOIR PORTRAIT STUDIO • EST. 2008</span><h2>Headquarters Portraits</h2><p>Choose a photograph or use the agency insignia. Photos stay on this device.</p><label>Choose photo <input id="portraitFile" type="file" accept="image/*"></label><label>Take photo (supported phones) <input id="portraitCamera" type="file" accept="image/*" capture="user"></label><label>Film stock <select id="portraitFilter"><option value="grayscale(1)">Classic Noir</option><option value="sepia(1)">Antique Sepia</option><option value="grayscale(1) contrast(1.25)">Silver Screen</option><option value="sepia(.35) contrast(1.15)">Confidential Detective</option></select></label><label>Print format <select id="portraitFormat"><option value="id">Detective ID</option><option value="polaroid">Polaroid</option><option value="strip">Three-frame print</option><option value="certificate">Case certificate</option></select></label><canvas id="portraitCanvas" width="1200" height="1600" aria-label="Keepsake preview"></canvas><button id="developPortrait" class="action-ink-btn" type="button">Develop photograph</button><button id="savePortrait" class="action-ink-btn action-crimson-btn" type="button">Save PNG keepsake</button><p id="portraitStatus" role="status"></p></div>`;
-          let photo=null, loadVersion=0;
+          host.innerHTML = `<div class="noir-panel-card portrait-studio"><span class="crimson-stamp">NOIR PORTRAIT STUDIO • EST. 2008</span><h2>Headquarters Portraits</h2><svg viewBox="0 0 360 220" class="studio-camera" aria-hidden="true"><defs><linearGradient id="studioWood"><stop stop-color="#201710"/><stop offset=".5" stop-color="#795237"/><stop offset="1" stop-color="#261a12"/></linearGradient><radialGradient id="studioGlass"><stop stop-color="#b5c5c4"/><stop offset=".25" stop-color="#50666c"/><stop offset=".65" stop-color="#19262d"/><stop offset="1" stop-color="#080b0e"/></radialGradient></defs><rect width="360" height="220" fill="#171819"/><path d="M0 0H65L48 220H0M360 0H295L312 220H360" fill="#593a37"/><path d="M15 0L8 220M34 0L28 220M326 0L334 220M345 0L354 220" stroke="#a47864" opacity=".5" stroke-width="3"/><ellipse cx="180" cy="205" rx="110" ry="9" fill="#080808"/><path d="M180 135L119 209M180 135L240 209M180 135V211" stroke="#b09a6d" stroke-width="8"/><rect x="82" y="49" width="196" height="102" rx="8" fill="url(#studioWood)" stroke="#c1a677" stroke-width="3"/><path d="M92 62H268V137H92Z" fill="none" stroke="#a7875d" stroke-width="2"/><rect x="117" y="35" width="55" height="15" rx="3" fill="#b5a17b"/><circle cx="180" cy="100" r="48" fill="#29231c" stroke="#c7ad7c" stroke-width="5"/><circle cx="180" cy="100" r="37" fill="url(#studioGlass)" stroke="#78694d" stroke-width="5"/><circle cx="166" cy="85" r="9" fill="#e5e5cc" opacity=".65"/><path d="M105 69H123M105 75H123M105 81H123M238 69H255M238 75H255M238 81H255" stroke="#d5b783" stroke-width="2"/><text x="180" y="20" fill="#e2cda5" font-family="Georgia" font-size="13" text-anchor="middle" letter-spacing="3">PORTRAIT STUDIO</text></svg><p class="studio-instruction">01 · Choose a portrait &nbsp; 02 · Select film &nbsp; 03 · Develop &amp; save</p><p>Choose a photograph or use the agency insignia. Photos stay on this device.</p><label>Choose photo <input id="portraitFile" type="file" accept="image/*"></label><label>Take photo (supported phones) <input id="portraitCamera" type="file" accept="image/*" capture="user"></label><label>Film stock <select id="portraitFilter"><option value="grayscale(1)">Classic Noir</option><option value="sepia(1)">Antique Sepia</option><option value="grayscale(1) contrast(1.25)">Silver Screen</option><option value="sepia(.35) contrast(1.15)">Confidential Detective</option></select></label><label>Print format <select id="portraitFormat"><option value="id">Detective ID</option><option value="polaroid">Polaroid</option><option value="strip">Three-frame print</option><option value="certificate">Case certificate</option></select></label><canvas id="portraitCanvas" width="1200" height="1600" aria-label="Keepsake preview"></canvas><button id="developPortrait" class="action-ink-btn" type="button">Develop photograph</button><button id="savePortrait" class="action-ink-btn action-crimson-btn" type="button">Save PNG keepsake</button><p id="portraitStatus" role="status"></p></div>`;
+          let photo=studioPhoto, loadVersion=0;
           const c=$('portraitCanvas'), ctx=c.getContext('2d');
           if(r==='#portrait-studio') $('portraitFormat').value='polaroid';
           function drawPrint(){
@@ -3839,9 +3844,9 @@
             if(format==='strip'){for(let i=0;i<3;i++)frame(190,250+i*520,820,470);text('Three moments at headquarters',1870,44);}
             else if(format==='certificate'){text(state.vaultUnlocked?'CASE CLOSED':'CERTIFICATE OF ASSIGNMENT',410,60);text('JAGRITI',650,110);text('Chief Detective • Case 012',760,46);frame(420,840,360,360);}
             else{frame(150,250,900,850);text(format==='id'?'JAGRITI':'Miss Detective',1220,80);text(format==='id'?'CHIEF DETECTIVE • CASE 012':'A rainy night at headquarters',1300,40);}
-            text('14 DECEMBER 2026',h-155,35);text('FICTIONAL KEEPSAKE • THE NOIR FILES',h-90,27,'#843d3d');
+            ctx.strokeStyle='#78603d';ctx.lineWidth=3;for(const [x,y,dx,dy] of [[70,70,1,1],[1130,70,-1,1],[70,h-70,1,-1],[1130,h-70,-1,-1]]){for(let j=0;j<3;j++){ctx.beginPath();ctx.moveTo(x,y+dy*(30+j*15));ctx.lineTo(x+dx*(85-j*15),y+dy*(30+j*15));ctx.lineTo(x+dx*(85-j*15),y);ctx.stroke();}}ctx.save();ctx.translate(1000,h-220);ctx.rotate(-.15);ctx.strokeStyle='#843d3d';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,77,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(0,0,65,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#843d3d';ctx.font='bold 20px Georgia';ctx.textAlign='center';ctx.fillText('NOIR',0,-5);ctx.fillText('012',0,22);ctx.restore();text('14 DECEMBER 2026',h-155,35);text('FICTIONAL KEEPSAKE • THE NOIR FILES',h-90,27,'#843d3d');
           }
-          function loadPhoto(e){const f=e.target.files[0];if(!f)return;const v=++loadVersion;const url=URL.createObjectURL(f);const img=new Image();img.onload=()=>{URL.revokeObjectURL(url);if(v!==loadVersion||!c.isConnected)return;photo=img;drawPrint();};img.onerror=()=>{URL.revokeObjectURL(url);if(c.isConnected)setText('portraitStatus','Could not open this image. Try another.');};img.src=url;}
+          function loadPhoto(e){const f=e.target.files[0];if(!f)return;const v=++loadVersion;const url=URL.createObjectURL(f);const img=new Image();img.onload=()=>{URL.revokeObjectURL(url);if(v!==loadVersion||!c.isConnected)return;photo=img;studioPhoto=img;drawPrint();setText('portraitStatus','Portrait loaded. Choose your film and print format.');};img.onerror=()=>{URL.revokeObjectURL(url);if(c.isConnected)setText('portraitStatus','Could not open this image. Try another.');};img.src=url;}
           ['portraitFile','portraitCamera'].forEach(id=>on(id,'change',loadPhoto));['portraitFilter','portraitFormat'].forEach(id=>on(id,'change',drawPrint));
           on('developPortrait','click',()=>{drawPrint();c.classList.remove('developing');void c.offsetWidth;c.classList.add('developing');SFX.paper();setText('portraitStatus','Your print is ready.');});
           on('savePortrait','click',()=>{drawPrint();const a=document.createElement('a');a.download='jagriti-noir-'+$('portraitFormat').value+'.png';a.href=c.toDataURL('image/png');a.click();});drawPrint();return;
@@ -3900,6 +3905,7 @@
         setTimeout(() => curtain.classList.remove('active'), 240);
       }
 
+      let studioPhoto = null;
       function navigateRoute(hash, push = true) {
         const clean = VALID_ROUTES.has(hash) ? hash : '#office';
         currentActiveRoute = clean;
@@ -4297,29 +4303,18 @@
       }
       on('openCaseFile012Btn', 'click', enterOfficeFromComic);
       on('skipComicBtn', 'click', enterOfficeFromComic);
-      on('replayPrologue','click',()=>{disposeRouteEffects(); history.replaceState(null,'',location.pathname+location.search); document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active','visible')); $('view-comic').classList.add('active','visible'); window.scrollTo(0,0);});
-      document.querySelectorAll('[data-comic]').forEach(b=>b.addEventListener('click',()=>{SFX.paper(); const p=$('comicReply'+b.dataset.comic); p.hidden=!p.hidden; b.closest('article').classList.toggle('comic-lit',!p.hidden); b.setAttribute('aria-expanded',String(!p.hidden));}));
-
-      const comicLines = [
-        { el: 'comicNarr1', txt: 'December 14. A rainy night.' },
-        { el: 'comicNarr2', txt: 'Seven days remained.' },
-        { el: 'comicNarr3', txt: 'And there was a mystery to solve.' }
-      ];
-      comicLines.forEach((item, idx) => {
-        const card = $('comicPanel' + (idx + 1));
-        setTimeout(() => {
-          if (card) card.classList.add('revealed');
-          const target = $(item.el);
-          if (!target) return;
-          if (reducedMotion || !motionEnabled) { target.textContent = item.txt; return; }
-          let c = 0;
-          const iv = setInterval(() => {
-            c++;
-            target.textContent = item.txt.slice(0, c);
-            if (c >= item.txt.length) clearInterval(iv);
-          }, 26);
-        }, idx * 380);
-      });
+      let comicTimers=[];
+      const comicLines=['December 14. A rainy night.','Seven days remained.','And there was a mystery to solve.'];
+      function replayComicAnimation(){
+        comicTimers.forEach(clearTimeout);comicTimers=[];
+        comicLines.forEach((line,i)=>{const card=$('comicPanel'+(i+1)), target=$('comicNarr'+(i+1));card.classList.remove('revealed','comic-lit');target.textContent='';$('comicReply'+(i+1)).hidden=true;const b=card.querySelector('[data-comic]');b.setAttribute('aria-expanded','false');void card.offsetWidth;
+          comicTimers.push(setTimeout(()=>{card.classList.add('revealed');if(reducedMotion||!motionEnabled){target.textContent=line;return;}Array.from(line).forEach((_,j)=>comicTimers.push(setTimeout(()=>{target.textContent=line.slice(0,j+1);},j*28)));},i*420));
+        });
+      }
+      on('replayPrologue','click',()=>{disposeRouteEffects();history.replaceState(null,'',location.pathname+location.search);$('routeScreen').classList.remove('active','visible');document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active','visible'));$('view-comic').classList.add('active','visible');replayComicAnimation();window.scrollTo(0,0);});
+      on('topComicBtn','click',replayComicAnimation);
+      document.querySelectorAll('[data-comic]').forEach(b=>b.addEventListener('click',()=>{SFX.paper();const p=$('comicReply'+b.dataset.comic);p.hidden=!p.hidden;b.closest('article').classList.toggle('comic-lit',!p.hidden);b.setAttribute('aria-expanded',String(!p.hidden));}));
+      replayComicAnimation();
 
       const mascotLayer = $('spiderMascotLayer');
       const mascotBtn = $('spiderMascotBtn');
