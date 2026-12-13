@@ -1586,7 +1586,12 @@
       body.night-mode #view-office .hotspot-btn { background:linear-gradient(145deg,#322a20,#101010); border-color:#a18a65; }
     }
 </style>
-</head>
+<style>
+.comic-extra{margin:8px}.comic-reply{padding:10px;color:inherit}.comic-lit .comic-art-frame{filter:sepia(.45) brightness(1.35);transition:filter .4s}.comic-art-frame{position:relative;overflow:hidden}.comic-art-frame:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(110deg,transparent 0 28px,#ddd2 29px 30px,transparent 31px 48px);animation:noirRain 2s linear infinite}@keyframes noirRain{to{transform:translate(-18px,45px)}}
+.portrait-studio{max-width:680px;margin:auto;background:linear-gradient(135deg,#302a22,#181716);color:#f1e5cb;border:2px solid #a28b60;padding:20px}.portrait-studio label{display:block;margin:12px 0}.portrait-studio input,.portrait-studio select{display:block;max-width:100%;color:inherit;background:#29251f;padding:8px}.portrait-studio canvas{display:block;width:100%;height:auto;max-width:440px;margin:18px auto;box-shadow:0 8px 24px #0009}.developing{animation:developPrint 1.4s ease-out}@keyframes developPrint{from{filter:brightness(2) blur(5px)}to{filter:none}}
+@media(max-width:700px){#view-office .hotspot-btn{background:radial-gradient(ellipse at 50% 10%,#a28a5740,transparent 70%),repeating-linear-gradient(3deg,#32291f,#32291f 4px,#3c3023 5px,#33291f 9px)!important;border:2px solid #89734d!important;color:#f1e5cb!important;box-shadow:inset 0 0 18px #0008,0 5px 12px #0005!important;min-height:150px}#view-office .office-object-art{height:112px!important;filter:sepia(.45) drop-shadow(0 5px 5px #000a)!important}#view-office .hotspot-btn[data-spot="radio"] .office-object-art,#view-office .hotspot-btn[data-spot="casefile"] .office-object-art{height:160px!important}}
+@media(prefers-reduced-motion:reduce){.comic-art-frame:after,.developing{animation:none!important}}body.no-motion .comic-art-frame:after,body.no-motion .developing{animation:none!important}
+</style></head>
 <body>
   <!-- Primary Radio & Ambient Audio Elements (Lazy-loaded, User-Controlled Only) -->
   <audio id="radioAudio" preload="none"></audio>
@@ -1787,7 +1792,7 @@
               <rect x="0" y="170" width="280" height="40" fill="#191919" stroke="#555" stroke-width="1.2" />
             </svg>
           </div>
-          <div class="narration-box"><span id="comicNarr1"></span><span class="type-cursor"></span></div>
+          <div class="narration-box"><span id="comicNarr1"></span><span class="type-cursor"></span></div><button class="action-ink-btn comic-extra" type="button" data-comic="1">Light the streetlamp</button><p class="comic-reply" id="comicReply1" hidden>A tiny spider is watching the rainy street. 🕷️</p>
         </article>
 
         <!-- Panel 2: Frosted-Glass Office Door Labelled JAGRITI — PRIVATE INVESTIGATOR -->
@@ -1804,7 +1809,7 @@
               <rect x="108" y="162" width="64" height="12" rx="2" fill="#D4C9B3" stroke="#101010" stroke-width="1.5" />
             </svg>
           </div>
-          <div class="narration-box"><span id="comicNarr2"></span><span class="type-cursor"></span></div>
+          <div class="narration-box"><span id="comicNarr2"></span><span class="type-cursor"></span></div><button class="action-ink-btn comic-extra" type="button" data-comic="2">Knock on the door</button><p class="comic-reply" id="comicReply2" hidden>Welcome to headquarters, Miss Detective!</p>
         </article>
 
         <!-- Panel 3: Confidential Case File Lying Underneath a Desk Lamp -->
@@ -1822,7 +1827,7 @@
               <rect x="0" y="166" width="280" height="44" fill="#292929" stroke="#555" stroke-width="1.2" />
             </svg>
           </div>
-          <div class="narration-box"><span id="comicNarr3"></span><span class="type-cursor"></span></div>
+          <div class="narration-box"><span id="comicNarr3"></span><span class="type-cursor"></span></div><button class="action-ink-btn comic-extra" type="button" data-comic="3">Break the seal</button><p class="comic-reply" id="comicReply3" hidden>CONFIDENTIAL: Recover the Silver Crescent.</p>
         </article>
       </div>
 
@@ -2001,7 +2006,7 @@
         <button type="button" class="action-ink-btn" data-route="#laboratory">🔦 Secret Lab</button>
         <button type="button" class="action-ink-btn" data-route="#vault">🔒 Memory Vault</button>
         <button type="button" class="action-ink-btn" data-route="#detective-id">🪪 Detective ID</button>
-        <button type="button" class="action-ink-btn" data-route="#notebook">📓 Notebook</button>
+        <button type="button" class="action-ink-btn" data-route="#notebook">📓 Notebook</button><button type="button" class="action-ink-btn" data-route="#portrait-studio">Noir Portrait Studio</button><button type="button" class="action-ink-btn" id="replayPrologue">Replay Prologue</button>
       </div>
     </section>
 
@@ -3053,7 +3058,7 @@
       const VALID_ROUTES = new Set([
         '#office', '#case-file', '#evidence-board', '#cipher-room', '#witness-room',
         '#laboratory', '#telephone', '#heartbeat', '#vault', '#mail-room', '#archive',
-        '#notebook', '#radio', '#detective-id', '#code-of-honour', '#future-telegram', '#reminder'
+        '#notebook', '#radio', '#portrait-studio', '#detective-id', '#code-of-honour', '#future-telegram', '#reminder'
       ]);
 
       const SHUFFLED_FRAGS = [
@@ -3818,34 +3823,28 @@
           return;
         }
 
-        if (r === '#detective-id') {
-          host.innerHTML =
-            `<div class="noir-panel-card" style="text-align:center;">` +
-              `<span class="crimson-stamp">SPIDER-JAGRITI AGENCY INSIGNIA</span>` +
-              `<h2 class="font-serif-noir" style="margin:8px 0 4px;">Name: Jagriti</h2>` +
-              `<p class="font-noir" style="font-size:12px; margin:0 0 12px;">Rank: Chief Detective • Case assignment: 012 • Issued: 14 December 2026</p>` +
-              `<button id="exportIdPngBtn" type="button" class="action-ink-btn action-crimson-btn">Export Detective ID (.png)</button>` +
-            `</div>`;
-          on('exportIdPngBtn', 'click', () => {
-            SFX.stamp();
-            try {
-              const c = document.createElement('canvas'); c.width = 720; c.height = 440;
-              const ctx = c.getContext('2d');
-              ctx.fillStyle = '#D4C9B3'; ctx.fillRect(0, 0, 720, 440);
-              ctx.strokeStyle = '#101010'; ctx.lineWidth = 5; ctx.strokeRect(18, 18, 684, 404);
-              ctx.fillStyle = '#101010'; ctx.font = 'bold 20px monospace'; ctx.fillText('SPIDER-JAGRITI — THE NOIR FILES', 46, 74);
-              ctx.font = 'bold 28px Georgia, serif'; ctx.fillText('Name: Jagriti', 46, 146);
-              ctx.font = '20px monospace';
-              ctx.fillText('Rank: Chief Detective', 46, 194);
-              ctx.fillText('Case assignment: 012', 46, 234);
-              ctx.fillText('Issued: 14 December 2026', 46, 274);
-              ctx.strokeStyle = '#843D3D'; ctx.strokeRect(430, 68, 220, 62);
-              ctx.fillStyle = '#843D3D'; ctx.fillText('CHIEF DETECTIVE', 452, 106);
-              const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'jagriti-detective-id.png';
-              document.body.appendChild(a); a.click(); a.remove();
-            } catch (_) {}
-          });
-          return;
+        if (r === '#detective-id' || r === '#portrait-studio') {
+          host.innerHTML = `<div class="noir-panel-card portrait-studio"><span class="crimson-stamp">NOIR PORTRAIT STUDIO • EST. 2008</span><h2>Headquarters Portraits</h2><p>Choose a photograph or use the agency insignia. Photos stay on this device.</p><label>Choose photo <input id="portraitFile" type="file" accept="image/*"></label><label>Take photo (supported phones) <input id="portraitCamera" type="file" accept="image/*" capture="user"></label><label>Film stock <select id="portraitFilter"><option value="grayscale(1)">Classic Noir</option><option value="sepia(1)">Antique Sepia</option><option value="grayscale(1) contrast(1.25)">Silver Screen</option><option value="sepia(.35) contrast(1.15)">Confidential Detective</option></select></label><label>Print format <select id="portraitFormat"><option value="id">Detective ID</option><option value="polaroid">Polaroid</option><option value="strip">Three-frame print</option><option value="certificate">Case certificate</option></select></label><canvas id="portraitCanvas" width="1200" height="1600" aria-label="Keepsake preview"></canvas><button id="developPortrait" class="action-ink-btn" type="button">Develop photograph</button><button id="savePortrait" class="action-ink-btn action-crimson-btn" type="button">Save PNG keepsake</button><p id="portraitStatus" role="status"></p></div>`;
+          let photo=null, loadVersion=0;
+          const c=$('portraitCanvas'), ctx=c.getContext('2d');
+          if(r==='#portrait-studio') $('portraitFormat').value='polaroid';
+          function drawPrint(){
+            const format=$('portraitFormat').value;
+            c.width=1200; c.height=format==='strip'?2100:1600;
+            const h=c.height; const paper=ctx.createLinearGradient(0,0,1200,h); paper.addColorStop(0,'#f2e6cb');paper.addColorStop(1,'#b7a17b');ctx.fillStyle=paper;ctx.fillRect(0,0,1200,h);
+            ctx.strokeStyle='#50432f';ctx.lineWidth=5;ctx.strokeRect(36,36,1128,h-72);ctx.lineWidth=2;ctx.strokeRect(49,49,1102,h-98);
+            function text(t,y,size=40,color='#30271d'){ctx.fillStyle=color;ctx.font=`bold ${size}px Georgia`;ctx.textAlign='center';ctx.fillText(t,600,y,1060);}
+            function frame(x,y,w,hh){ctx.save();ctx.fillStyle='#242321';ctx.fillRect(x,y,w,hh);ctx.beginPath();ctx.rect(x,y,w,hh);ctx.clip();if(photo){const k=Math.max(w/photo.width,hh/photo.height);ctx.filter=$('portraitFilter').value;ctx.drawImage(photo,x+(w-photo.width*k)/2,y+(hh-photo.height*k)/2,photo.width*k,photo.height*k);ctx.filter='none';}else{ctx.strokeStyle='#c6b48c';ctx.lineWidth=4;for(let j=0;j<8;j++){let a=j*Math.PI/4;ctx.beginPath();ctx.moveTo(x+w/2,y+hh/2);ctx.lineTo(x+w/2+Math.cos(a)*w,y+hh/2+Math.sin(a)*hh);ctx.stroke();}for(let j=1;j<5;j++){ctx.beginPath();ctx.arc(x+w/2,y+hh/2,j*Math.min(w,hh)/10,0,Math.PI*2);ctx.stroke();}ctx.fillStyle='#242321';ctx.fillRect(x+w*.2,y+hh*.42,w*.6,hh*.16);ctx.fillStyle='#e4d5b4';ctx.font='bold 32px Georgia';ctx.textAlign='center';ctx.fillText('NOIR • 012',x+w/2,y+hh*.52,w*.58);}ctx.restore();ctx.strokeStyle='#766345';ctx.lineWidth=8;ctx.strokeRect(x,y,w,hh);}
+            text('SPIDER-JAGRITI',130,66);text('PRIVATE INVESTIGATOR • NOIR DIVISION',190,30);
+            if(format==='strip'){for(let i=0;i<3;i++)frame(190,250+i*520,820,470);text('Three moments at headquarters',1870,44);}
+            else if(format==='certificate'){text(state.vaultUnlocked?'CASE CLOSED':'CERTIFICATE OF ASSIGNMENT',410,60);text('JAGRITI',650,110);text('Chief Detective • Case 012',760,46);frame(420,840,360,360);}
+            else{frame(150,250,900,850);text(format==='id'?'JAGRITI':'Miss Detective',1220,80);text(format==='id'?'CHIEF DETECTIVE • CASE 012':'A rainy night at headquarters',1300,40);}
+            text('14 DECEMBER 2026',h-155,35);text('FICTIONAL KEEPSAKE • THE NOIR FILES',h-90,27,'#843d3d');
+          }
+          function loadPhoto(e){const f=e.target.files[0];if(!f)return;const v=++loadVersion;const url=URL.createObjectURL(f);const img=new Image();img.onload=()=>{URL.revokeObjectURL(url);if(v!==loadVersion||!c.isConnected)return;photo=img;drawPrint();};img.onerror=()=>{URL.revokeObjectURL(url);if(c.isConnected)setText('portraitStatus','Could not open this image. Try another.');};img.src=url;}
+          ['portraitFile','portraitCamera'].forEach(id=>on(id,'change',loadPhoto));['portraitFilter','portraitFormat'].forEach(id=>on(id,'change',drawPrint));
+          on('developPortrait','click',()=>{drawPrint();c.classList.remove('developing');void c.offsetWidth;c.classList.add('developing');SFX.paper();setText('portraitStatus','Your print is ready.');});
+          on('savePortrait','click',()=>{drawPrint();const a=document.createElement('a');a.download='jagriti-noir-'+$('portraitFormat').value+'.png';a.href=c.toDataURL('image/png');a.click();});drawPrint();return;
         }
 
         if (r === '#code-of-honour') {
@@ -4298,6 +4297,8 @@
       }
       on('openCaseFile012Btn', 'click', enterOfficeFromComic);
       on('skipComicBtn', 'click', enterOfficeFromComic);
+      on('replayPrologue','click',()=>{disposeRouteEffects(); history.replaceState(null,'',location.pathname+location.search); document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active','visible')); $('view-comic').classList.add('active','visible'); window.scrollTo(0,0);});
+      document.querySelectorAll('[data-comic]').forEach(b=>b.addEventListener('click',()=>{SFX.paper(); const p=$('comicReply'+b.dataset.comic); p.hidden=!p.hidden; b.closest('article').classList.toggle('comic-lit',!p.hidden); b.setAttribute('aria-expanded',String(!p.hidden));}));
 
       const comicLines = [
         { el: 'comicNarr1', txt: 'December 14. A rainy night.' },
@@ -4465,8 +4466,6 @@
       const initialHash = window.location.hash;
       if (VALID_ROUTES.has(initialHash) && initialHash !== '#office') {
         navigateRoute(initialHash, false);
-      } else if (state.comicDone) {
-        navigateRoute('#office', false);
       }
       if (navigator.getAutoplayPolicy && navigator.getAutoplayPolicy(radioAudio) === 'allowed') startDefaultNoir();
     })();
