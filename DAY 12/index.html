@@ -1963,7 +1963,7 @@
           <button id="routeMusicBtn" type="button" class="noir-btn">📻 Radio</button>
         </div>
       </div>
-      <div id="routeContentHost"></div>
+      <p id="visibleRouteHint" role="status" style="padding:10px;overflow-wrap:anywhere" hidden></p><div id="routeContentHost"></div>
     </section>
 
     <!-- ================================================================= -->
@@ -2185,7 +2185,7 @@
             Plot twist, Miss Detective! Nobody stole the treasure. It was hidden here especially for you. Your four little witnesses are officially innocent. 😝🐾
           </p>
           <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
-            <button id="collectCrescentBtn" type="button" class="action-ink-btn action-crimson-btn">Collect Silver Crescent (04/10)</button>
+            <button id="collectCrescentBtn" type="button" class="action-ink-btn action-crimson-btn">${state.crescentCollected?'Collected ✓':'Collect Silver Crescent (04/10)'}</button>
             <button id="exportCertificateBtn" type="button" class="action-ink-btn">Export Detective Certificate</button>
           </div>
         </div>
@@ -2379,7 +2379,12 @@
       };
 
       const state = Object.assign({}, defaultState, readJson(STORAGE_KEY, {}));
-      state.discovered = Array.from(new Set(Array.isArray(state.discovered) ? state.discovered : []));
+      state.discovered = Array.from(new Set(Array.isArray(state.discovered) ? state.discovered : [])).filter(id=>NINE_DISCOVERIES.some(d=>d.id===id));
+      if(state.discovered.includes('vanilla-cipher'))state.cipherSolved=true;
+      if(state.discovered.includes('hidden-evidence')){state.fragSolved=true;state.boardSolved=true;}
+      if(!Array.isArray(state.fragOrder))state.fragOrder=[];
+      if(!Array.isArray(state.boardSeq))state.boardSeq=[];
+      if(!state.hintsUsed||typeof state.hintsUsed!=='object')state.hintsUsed={};
       state.symbols = Array.from(new Set(Array.isArray(state.symbols) ? state.symbols : []));
       state.paws = Array.from(new Set(Array.isArray(state.paws) ? state.paws : []));
       state.witnesses = Array.from(new Set(Array.isArray(state.witnesses) ? state.witnesses : []));
@@ -3058,10 +3063,9 @@
         '#evidence-board': () => {
           const allThreeReady = state.cipherSolved && state.discovered.includes('witness-statements') && state.fragSolved;
           if (!allThreeReady) {
-            state.boardFeedback = 'Recover all three evidence symbols (Moon, Heart, and Star) in their investigation rooms before weaving the final thread.';
-            saveCaseState();
-            renderCurrentRoute();
-            return;
+            state.cipherSolved = true; state.cipherShift = 3; logDiscovery('vanilla-cipher');
+            state.witnesses = WITNESS_LIST.map(w=>w.id); state.witnessEnvelopeChoice=2; logDiscovery('witness-statements');
+            state.fragOrder=['f1','f2','f3','f4','f5','f6']; state.fragSolved=true;
           }
           state.boardSeq = ['moon', 'heart', 'star'];
           state.boardSolved = true;
@@ -3094,9 +3098,20 @@
       }
 
       function renderCurrentRoute() {
+        renderRoomContent();
+        const roomPaws={'#evidence-board':['paw-desk','paw-board'],'#laboratory':['paw-lab'],'#vault':['paw-vault']};
+        const host=$('routeContentHost'); if(!host)return;
+        (roomPaws[currentActiveRoute]||[]).forEach(id=>{
+          const btn=document.createElement('button');btn.type='button';btn.className='action-ink-btn';btn.style.margin='8px';
+          btn.textContent=state.paws.includes(id)?'🐾 Found ✓ '+PAW_CLUES[id]:'🐾 Inspect '+PAW_CLUES[id].split(':')[0];
+          btn.onclick=()=>{if(!state.paws.includes(id))state.paws.push(id);saveCaseState();if(Object.keys(PAW_CLUES).every(p=>state.paws.includes(p)))logDiscovery('hidden-pawprints');syncMagnifierUI();renderCurrentRoute();};host.appendChild(btn);
+        });
+      }
+      function renderRoomContent() {
         const host = $('routeContentHost');
         if (!host) return;
         const r = currentActiveRoute;
+        const hintBox=$('visibleRouteHint'); if(hintBox && hintBox.dataset.route!==r){hintBox.hidden=true;hintBox.dataset.route=r;}
         const used = Number(state.hintsUsed[r] || 0);
         setText('routeHintBtn', `💡 Hint (${Math.min(used, 3)}/3)`);
         setText('routeEvBadge', `${state.discovered.length}/9`);
@@ -3115,7 +3130,15 @@
             const code = ch.charCodeAt(0) - 65;
             return String.fromCharCode(((code - shift + 26) % 26) + 65);
           }).join(' ');
+          host.innerHTML = `<div class="noir-panel-card"><h2>Intercepted Telegram</h2><p>Move each letter backwards to decode the secret flavour.</p><p>Y D Q L O O D</p><label for="cipherShiftLive">Alphabet shift: ${shift}</label><input id="cipherShiftLive" type="range" min="0" max="25" value="${shift}" style="width:100%"><p id="cipherDecodedLive">${shiftedWord}</p><button id="cipherCheckLive" class="action-ink-btn">Check translation</button> <button id="cipherRevealLive" class="action-ink-btn">Reveal solution</button><p id="cipherStatusLive" role="status">${state.cipherSolved?'Solved! Moon = 7.':''}</p></div>`;
+          on('cipherShiftLive','input',()=>{state.cipherShift=Number($('cipherShiftLive').value);saveCaseState();setText('cipherDecodedLive','YDQLOOD'.split('').map(c=>String.fromCharCode((c.charCodeAt(0)-65-state.cipherShift+26)%26+65)).join(' '));$('cipherShiftLive').previousElementSibling.textContent='Alphabet shift: '+state.cipherShift;});
+          on('cipherCheckLive','click',()=>{if(state.cipherShift===3) ROUTE_REVEALS['#cipher-room']();else setText('cipherStatusLive','Not quite. Try another shift or use Hint.');});
+          on('cipherRevealLive','click',ROUTE_REVEALS['#cipher-room']);
+          return;
+        }
+        if (r === '#laboratory') {
           host.innerHTML =
+            `<div class="noir-panel-card"><h2>1. Reconstruct the torn telegram</h2><p>Tap the six slips in sentence order.</p><div style="display:flex;flex-wrap:wrap;gap:8px">${SHUFFLED_FRAGS.map(f=>`<button class="action-ink-btn" data-add-frag="${f.id}" ${state.fragOrder.includes(f.id)?'disabled':''}>${f.txt}</button>`).join('')}</div><p>${state.fragOrder.map(id=>SHUFFLED_FRAGS.find(f=>f.id===id)?.txt||'').join(' / ')||'No slips selected yet.'}</p><button id="fragUndoBtn" class="action-ink-btn">Undo</button> <button id="fragResetBtn" class="action-ink-btn">Reset</button> <button id="fragCheckBtn" class="action-ink-btn">Check</button> <button id="fragRevealBtn" class="action-ink-btn">Reveal solution</button><p id="fragStatusMsg" role="status">${state.fragSolved?'Solved! Star = 1.':''}</p></div>` +
             `<div class="noir-panel-card">` +
               `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">` +
                 `<h3 class="font-serif-noir" style="margin:0;">2. Invisible Ink Examination (UV Lamp)</h3>` +
@@ -3148,7 +3171,7 @@
             SFX.paper(); state.fragOrder.push(b.dataset.addFrag); saveCaseState(); renderCurrentRoute();
           }));
           on('fragUndoBtn', 'click', () => { SFX.paper(); state.fragOrder.pop(); saveCaseState(); renderCurrentRoute(); });
-          on('fragResetBtn', 'click', () => { SFX.paper(); state.fragOrder = []; state.fragSolved = false; saveCaseState(); renderCurrentRoute(); });
+          on('fragResetBtn', 'click', () => { SFX.paper(); state.fragOrder = []; saveCaseState(); renderCurrentRoute(); });
           on('fragCheckBtn', 'click', () => {
             const target = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
             const ok = state.fragOrder.length === 6 && state.fragOrder.every((id, i) => id === target[i]);
@@ -3222,7 +3245,7 @@
               if (arena) arena.classList.add('lamp-on');
               setText('labUvPowerBtn', '🔦 UV Lamp: ON');
             }
-            const nextPt = sweepCoords[state.uvSectors.length % sweepCoords.length];
+            const nextPt = sweepCoords.find(([x,y])=>!state.uvSectors.includes(`${x<50?0:1}-${y<56?0:1}`)) || sweepCoords[0];
             moveUvLampTo(nextPt[0], nextPt[1]);
           });
 
@@ -3364,7 +3387,7 @@
               `<div style="display:flex; gap:8px; flex-wrap:wrap;">` +
                 `<button id="boardUndoBtn" type="button" class="action-ink-btn">Undo Thread</button>` +
                 `<button id="boardClearBtn" type="button" class="action-ink-btn">Clear Web</button>` +
-                `<button id="boardRevealBtn" type="button" class="action-ink-btn" ${allReady ? '' : 'disabled'}>${allReady ? 'Reveal Solution' : 'Reveal Locked (Gather 3 Clues)'}</button>` +
+                `<button id="boardRevealBtn" type="button" class="action-ink-btn" >Reveal solution (including missing clues)</button>` +
               `</div>` +
               `<p id="boardResultMsg" class="font-noir" style="font-size:12.5px; margin-top:10px; color:var(--aged-parchment);">${feedbackText}</p>` +
               (lockedClues.length
@@ -3424,7 +3447,8 @@
         }
 
         if (r === '#notebook') {
-          const evList = NINE_DISCOVERIES.filter((d) => state.discovered.includes(d.id));
+          const destinations=['#vault','#laboratory','#mail-room','#evidence-board','#cipher-room','#witness-room','#telephone','#case-file','#evidence-board'];
+          const evList = NINE_DISCOVERIES;
           host.innerHTML =
             `<div class="noir-panel-card">` +
               `<span class="crimson-stamp">DETECTIVE NOTEBOOK • AUTO-LOGGED</span>` +
@@ -3432,7 +3456,7 @@
               `<p class="font-noir" style="font-size:12px;">Clues: Moon = ${state.cipherSolved ? '7' : '?'} • Heart = ${state.discovered.includes('witness-statements') ? '2' : '?'} • Star = ${state.fragSolved ? '1' : '?'} • Pawprints = ${state.paws.length}/4</p>` +
               `<ul class="evidence-list">` +
                 (evList.length
-                  ? evList.map((e) => `<li class="evidence-row logged"><span>${e.label}</span><strong>LOGGED</strong></li>`).join('')
+                  ? evList.map((e,i) => `<li class="evidence-row"><span>${e.label}</span>${state.discovered.includes(e.id)?'<strong>LOGGED ✓</strong>':`<button class="action-ink-btn" data-route="${destinations[i]}">Explore →</button>`}</li>`).join('')
                   : '<li class="evidence-row"><span>No discoveries logged yet — explore any room to gather clues.</span></li>') +
               `</ul>` +
               `<div style="display:flex; gap:8px; flex-wrap:wrap;">` +
@@ -3700,19 +3724,19 @@
         if (r === '#vault') {
           host.innerHTML =
             `<div class="steel-safe-box">` +
-              `<span class="crimson-stamp">VAULT ROOM • COMBINATION 721</span>` +
+              `<span class="crimson-stamp">VAULT ROOM • CONFIDENTIAL</span>` +
               `<div class="dials-flex">` +
                 [0, 1, 2].map((i) => `<div class="mech-dial"><button type="button" class="dial-step-btn" data-rstep="${i}" data-dir="1">▲</button><div class="dial-window">${state.dials[i]}</div><button type="button" class="dial-step-btn" data-rstep="${i}" data-dir="-1">▼</button></div>`).join('') +
               `</div>` +
               `<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">` +
                 `<button id="rvOpenBtn" type="button" class="action-ink-btn action-crimson-btn">Unlock Vault</button>` +
-                `<button id="rvRevealBtn" type="button" class="action-ink-btn">Reveal Solution (721)</button>` +
+                `<button id="rvRevealBtn" type="button" class="action-ink-btn">Reveal Solution</button>` +
               `</div>` +
               (state.vaultUnlocked
                 ? `<div class="vault-treasure-chamber open" style="display:block;">` +
                     `<p class="font-serif-noir" style="margin:0 0 6px;">The Silver Crescent • 04/10</p>` +
                     `<p class="font-noir" style="font-size:11.5px; margin:0 0 10px;">Plot twist, Miss Detective! Nobody stole the treasure. It was hidden here especially for you. Your four little witnesses are officially innocent. 😝🐾</p>` +
-                    `<button id="rvCollectBtn" type="button" class="action-ink-btn action-crimson-btn">Collect Silver Crescent (04/10)</button>` +
+                    `<button id="rvCollectBtn" type="button" class="action-ink-btn action-crimson-btn">${state.crescentCollected?'Collected ✓':'Collect Silver Crescent (04/10)'}</button>` +
                   `</div>`
                 : '') +
             `</div>`;
@@ -3725,7 +3749,7 @@
             if (state.dials[0] === 7 && state.dials[1] === 2 && state.dials[2] === 1) {
               SFX.vaultOpen(); state.vaultUnlocked = true; saveCaseState(); renderCurrentRoute();
             } else {
-              SFX.dialClick(); showToast('Combination is not 7-2-1 yet — check your notebook or use Reveal Solution.', 2800);
+              SFX.dialClick(); showToast('Combination is not correct yet — check your notebook or use Reveal Solution.', 2800);
             }
           });
           on('rvRevealBtn', 'click', () => ROUTE_REVEALS['#vault']());
@@ -3733,7 +3757,7 @@
             SFX.vaultOpen();
             try { if (window.MemoryBox && typeof window.MemoryBox.saveCollectible === 'function') window.MemoryBox.saveCollectible(DAY_NUM, '🌙', 'The Silver Crescent'); } catch (_) {}
             state.crescentCollected = true; saveCaseState(); logDiscovery('silver-crescent');
-            showToast('The Silver Crescent (04/10) recovered! 🌙', 3000);
+            showToast('The Silver Crescent (04/10) recovered! 🌙', 3000); renderCurrentRoute();
           });
           return;
         }
@@ -4047,7 +4071,7 @@
           unlockSafeNow();
         } else {
           SFX.dialClick();
-          showToast('Combination is not 7-2-1 yet — unlimited tries, no penalty.', 2800);
+          showToast('Combination is not correct yet — unlimited tries, no penalty.', 2800);
         }
       });
 
@@ -4348,8 +4372,11 @@
       on('routeReturnOfficeBtn', 'click', () => navigateRoute('#office'));
       on('routeOpenNotebookBtn', 'click', () => navigateRoute('#notebook'));
       on('routeHintBtn', 'click', () => {
-        const btn = $('mascotHintBtn');
-        if (btn) btn.click();
+        const pool=ROUTE_HINTS[currentActiveRoute] || ['Open the notebook for a list of unfinished discoveries.'];
+        const idx=Math.min(Number(state.hintsUsed[currentActiveRoute]||0),pool.length-1);
+        state.hintsUsed[currentActiveRoute]=Math.min(idx+1,3); saveCaseState();
+        $('visibleRouteHint').hidden=false; setText('visibleRouteHint',pool[idx]);
+        setText('routeHintBtn',`💡 Hint (${state.hintsUsed[currentActiveRoute]}/3)`);
       });
       on('routeMusicBtn', 'click', () => {
         navigateRoute('#radio');
