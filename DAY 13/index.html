@@ -1419,6 +1419,15 @@
           <div id="secretSigNote" class="secret-sig-reveal">
             “Even after writing eighteen letters, I think I'll still have a thousand little things left to tell you. 💌”
           </div>
+
+          <!-- Celestial Heartbeat Crystal (Discovery 10/11) -->
+          <div style="margin-top:16px;padding:14px;border-radius:16px;background:rgba(232,201,139,0.1);border:1px dashed rgba(232,201,139,0.45);text-align:center;">
+            <button id="celestialHeartbeatBtn" type="button" class="ghost-btn" style="border-color:var(--rose);color:var(--rose);font-size:13px;">
+              💓 Touch the Celestial Heartbeat Crystal
+            </button>
+            <p id="heartbeatStatusTxt" class="font-hand" style="margin:6px 0 0;font-size:19px;color:var(--lavender);"></p>
+          </div>
+
           <div style="margin-top:14px;">
             <button id="safeReplayBtn" type="button" class="ghost-btn">↺ Replay Journey (Keep Memories)</button>
           </div>
@@ -1426,6 +1435,21 @@
       </div>
     </section>
   </main>
+
+  <!-- ===================================================================== -->
+  <!-- SECRETS & CLUES TRACKER MODAL (✦ 0/11)                                -->
+  <!-- ===================================================================== -->
+  <div id="secretsTrackerBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Chapter XIII Secrets & Clues">
+    <div class="modal-card" style="max-width:440px;max-height:82dvh;overflow-y:auto;text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 id="secretsModalHeading" class="font-serif" style="margin:0;color:var(--gold);font-size:21px;">✦ Chapter XIII Secrets (0/11)</h3>
+        <button type="button" class="ghost-btn" style="padding:4px 10px;" data-close-modal="1">✕</button>
+      </div>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--lavender);">Tap any visited scene button to jump straight there and uncover what you missed:</p>
+      <ul id="secretsChecklistUl" style="list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:7px;"></ul>
+      <button type="button" class="storybook-btn" style="width:100%;" data-close-modal="1">Continue Adventure ✦</button>
+    </div>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- CELESTIAL TRAVEL JOURNAL OVERLAY (4 PAGES)                            -->
@@ -1518,17 +1542,17 @@
       }
 
       const EASTER_EGGS = [
-        { id: 'railway-ticket', label: 'Midnight Express Ticket' },
-        { id: 'luggage-secret', label: 'Luggage Compartment Note' },
-        { id: 'postal-mailbox', label: 'Celestial Postal Compartment' },
-        { id: 'spider-jagriti', label: 'Spider-Jagriti Cameo' },
-        { id: 'astronomer-diary', label: "Astronomer's Journal (Diary)" },
-        { id: 'constellation-sky', label: 'Living Constellation Sky (6/6)' },
-        { id: 'little-universe', label: 'Her Little Universe (6 Babies)' },
-        { id: 'lavender-comet', label: 'Rare Lavender Comet' },
-        { id: 'secret-signature', label: 'Secret Signature (5 Taps)' },
-        { id: 'celestial-heartbeat', label: 'Celestial Heartbeat Crystal' },
-        { id: 'day13-hoodie', label: 'Day 13 Hoodie Collectible' }
+        { id: 'railway-ticket', label: 'Midnight Express Ticket', scene: 'INVITATION', hint: 'Scene I (Invitation) — Tap the crescent-moon wax seal on the envelope.' },
+        { id: 'luggage-secret', label: 'Luggage Compartment Note', scene: 'MIDNIGHT_EXPRESS', hint: 'Scene II (Train) — Open the Overhead Trunk inside your carriage.' },
+        { id: 'postal-mailbox', label: 'Celestial Postal Compartment', scene: 'MIDNIGHT_EXPRESS', hint: 'Scene II (Train) — Check the Mail Compartment inside your carriage.' },
+        { id: 'spider-jagriti', label: 'Spider-Jagriti Cameo', scene: 'MIDNIGHT_EXPRESS', hint: 'Scene II (Train) — Check the Luggage Rack to spot stowaway Spider-Jagriti.' },
+        { id: 'astronomer-diary', label: "Astronomer's Journal (Diary)", scene: 'PALACE_OF_STARS', hint: "Scene III (Palace of Stars) — Tap Astronomer's Journal below the orrery." },
+        { id: 'constellation-sky', label: 'Living Constellation Sky (6/6)', scene: 'CELESTIAL_SKY', hint: 'Scene III-B (Living Night Sky) — Connect all 6 constellations in the sky.' },
+        { id: 'little-universe', label: 'Her Little Universe (6 Babies)', scene: 'GARDEN_OF_LITTLE_SOULS', hint: 'Scene IV (Garden of Little Souls) — Tap all 6 little stars (Tuktuk, Khichdi, Motu, Tinny, Appu, Chikku).' },
+        { id: 'lavender-comet', label: 'Rare Lavender Comet', scene: 'ISLAND_OF_WISHES', hint: 'Scene VI (Island of Wishes) — Tap Rare Lavender Comet in the wish sky.' },
+        { id: 'secret-signature', label: 'Secret Signature (5 Taps)', scene: 'MOONLIT_BALCONY', hint: 'Scene VII (Moonlit Balcony) — Unfold the letter and tap "— Devanshu ♡" 5 times.' },
+        { id: 'celestial-heartbeat', label: 'Celestial Heartbeat Crystal', scene: 'MOONLIT_BALCONY', hint: 'Scene VII (Moonlit Balcony) — Unfold the letter and touch the Celestial Heartbeat Crystal.' },
+        { id: 'day13-hoodie', label: 'Day 13 Hoodie Collectible', scene: 'MOONLIT_BALCONY', hint: 'Scene VII (Moonlit Balcony) — Open the celestial gift box to collect the Hoodie 🧥.' }
       ];
 
       const defaultState = {
@@ -1729,6 +1753,39 @@
         setText('eggCountTxt', `${state.eggs.length}/${EASTER_EGGS.length}`);
       }
 
+      function renderSecretsChecklist() {
+        const ul = $('secretsChecklistUl');
+        setText('secretsModalHeading', `✦ Chapter XIII Secrets (${state.eggs.length}/${EASTER_EGGS.length})`);
+        if (!ul) return;
+        ul.innerHTML = EASTER_EGGS.map((item) => {
+          const found = state.eggs.includes(item.id);
+          return (
+            `<li style="padding:9px 11px;border-radius:12px;border:1px solid ${found ? 'var(--gold)' : 'rgba(232,201,139,0.28)'};background:${found ? 'rgba(232,201,139,0.16)' : 'rgba(11,16,38,0.65)'};">` +
+              `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;font-weight:700;">` +
+                `<span style="color:${found ? 'var(--gold)' : 'var(--parchment)'};">${found ? '✦' : '🔒'} ${item.label}</span>` +
+                `<span style="font-size:10.5px;color:${found ? 'var(--gold)' : 'var(--lavender)'};">${found ? 'Found ✓' : 'Missing'}</span>` +
+              `</div>` +
+              `<div style="font-size:11px;color:var(--lavender);margin-top:3px;line-height:1.4;">${item.hint}</div>` +
+              (!found ? `<button type="button" class="ghost-btn" data-jump-egg-scene="${item.scene}" style="margin-top:6px;padding:4px 10px;font-size:10.5px;">Go to Scene →</button>` : '') +
+            `</li>`
+          );
+        }).join('');
+
+        ul.querySelectorAll('[data-jump-egg-scene]').forEach((btn) => {
+          on(btn, 'click', () => {
+            closeModals();
+            transitionToScene(btn.dataset.jumpEggScene);
+          });
+        });
+      }
+
+      on('eggCounterBtn', 'click', () => {
+        SFX.page();
+        renderSecretsChecklist();
+        const modal = $('secretsTrackerBackdrop');
+        if (modal) modal.classList.add('open');
+      });
+
       function recordEgg(id) {
         if (!EASTER_EGGS.some((e) => e.id === id) || state.eggs.includes(id)) return false;
         state.eggs.push(id);
@@ -1739,6 +1796,12 @@
             window.MemoryBox.saveEgg(DAY_NUM, id);
           }
         } catch (_) {}
+        if (state.eggs.length === EASTER_EGGS.length) {
+          setTimeout(() => {
+            SFX.chime();
+            openStoryModal('👑', 'All 11/11 Celestial Secrets Found!', 'You uncovered every single hidden star, note, and treasure across The Lost Celestial Kingdom, Miss Jagriti! ✨💜');
+          }, 400);
+        }
         return true;
       }
 
@@ -2724,6 +2787,21 @@
         if ($('secretSigNote')) $('secretSigNote').classList.add('show');
         if ($('secretSigBtn')) $('secretSigBtn').classList.add('glowing');
       }
+
+      if (state.heartbeatFound) {
+        setText('heartbeatStatusTxt', '“Every beat in this sky whispers your name, Jagriti. 💓✨”');
+      }
+
+      on('celestialHeartbeatBtn', 'click', () => {
+        SFX.lubDub();
+        setTimeout(() => SFX.lubDub(), 520);
+        try { if (navigator && navigator.vibrate) navigator.vibrate([70, 90, 60, 360, 70, 90, 60]); } catch (_) {}
+        state.heartbeatFound = true;
+        saveState();
+        recordEgg('celestial-heartbeat');
+        setText('heartbeatStatusTxt', '“Every beat in this sky whispers your name, Jagriti. 💓✨”');
+        showToast('💓 Celestial Heartbeat resonated across the balcony!', 2800);
+      });
 
       on('openHoodieBoxBtn', 'click', () => {
         SFX.chime();
