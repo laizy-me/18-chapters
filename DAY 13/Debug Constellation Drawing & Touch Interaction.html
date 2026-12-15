@@ -1,0 +1,2860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Chapter XIII — The Lost Celestial Kingdom • A Sky Full of Wishes</title>
+
+  <!-- Google Fonts with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Unified GitHub Pages Shared Essentials (Relative Paths Only) -->
+  <link rel="stylesheet" href="../essentials/memory.css" />
+  <link rel="stylesheet" href="../essentials/shared.css" />
+  <script defer src="../essentials/config.js"></script>
+  <script defer src="../essentials/memory.js"></script>
+  <script defer src="../essentials/shared.js"></script>
+
+  <style>
+    /* ===================================================================== */
+    /* 1. DESIGN TOKENS — CELESTIAL KINGDOM STORYBOOK PALETTE              */
+    /* ===================================================================== */
+    :root {
+      --midnight: #0B1026;
+      --purple: #29234D;
+      --lavender: #B9A2EA;
+      --gold: #E8C98B;
+      --parchment: #F5E9D8;
+      --rose: #D9A5BC;
+      --ink-dark: #16122B;
+      --ink-light: #F7EFE2;
+      --glass-hud: rgba(14, 20, 46, 0.82);
+      --glass-border: rgba(232, 201, 139, 0.44);
+      --shadow-celestial: 0 22px 54px -14px rgba(4, 7, 20, 0.85);
+    }
+
+    body.night-mode {
+      --midnight: #060917;
+      --purple: #1B1636;
+      --glass-hud: rgba(8, 12, 30, 0.9);
+      --glass-border: rgba(217, 165, 188, 0.52);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--parchment);
+      background-color: var(--midnight);
+      background-image:
+        radial-gradient(circle at 16% 14%, rgba(185, 162, 234, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 84% 18%, rgba(217, 165, 188, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(232, 201, 139, 0.14) 0%, transparent 56%),
+        linear-gradient(170deg, var(--midnight) 0%, var(--purple) 56%, #090D20 100%);
+      background-attachment: fixed;
+      min-height: 100dvh;
+      position: relative;
+    }
+
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .font-hand { font-family: 'Caveat', cursive; }
+    .font-mono { font-family: 'Courier Prime', monospace; }
+    .hidden { display: none !important; }
+
+    /* ===================================================================== */
+    /* 2. FULL-VIEWPORT 2.5D PARALLAX SKY & ATMOSPHERIC MIST               */
+    /* ===================================================================== */
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mist-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse at 20% 78%, rgba(185, 162, 234, 0.12) 0%, transparent 52%),
+        radial-gradient(ellipse at 82% 26%, rgba(232, 201, 139, 0.1) 0%, transparent 48%);
+      animation: mistDrift 18s ease-in-out infinite alternate;
+    }
+    @keyframes mistDrift {
+      from { transform: translateX(-18px); }
+      to { transform: translateX(18px); }
+    }
+
+    /* ===================================================================== */
+    /* 3. TOP BAR, JOURNAL BOOK ICON & VINYL MUSIC PLAYER                    */
+    /* ===================================================================== */
+    .top-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 62;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+      background: linear-gradient(180deg, rgba(11, 16, 38, 0.92) 0%, rgba(11, 16, 38, 0) 100%);
+      pointer-events: none;
+    }
+    .top-hud > * { pointer-events: auto; }
+    .hud-group { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-hud);
+      backdrop-filter: blur(10px);
+      color: var(--parchment);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .hud-btn:hover { border-color: var(--gold); }
+    .hud-btn:active { transform: scale(0.95); }
+    .hud-icon-btn { width: 34px; padding: 0; font-size: 15px; }
+
+    .journal-book-btn {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(41, 35, 77, 0.92), rgba(232, 201, 139, 0.22));
+      color: var(--gold);
+      box-shadow: 0 0 14px rgba(232, 201, 139, 0.35);
+      animation: bookFloat 3.4s ease-in-out infinite;
+    }
+    @keyframes bookFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    @media (max-width: 480px) {
+      .hide-xs { display: none; }
+      .hud-btn { padding: 0 8px; font-size: 10.5px; height: 32px; }
+      .hud-icon-btn { width: 32px; }
+    }
+
+    /* Continuous Vinyl Music Pill */
+    .vinyl-pill {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      right: 14px;
+      z-index: 61;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 13px 0 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--glass-border);
+      background: var(--glass-hud);
+      backdrop-filter: blur(12px);
+      color: var(--parchment);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-celestial);
+    }
+    .vinyl-disc-svg {
+      width: 22px;
+      height: 22px;
+      animation: vinylSpin 4.6s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-pill.playing .vinyl-disc-svg { animation-play-state: running; }
+    .vinyl-pill.playing { border-color: var(--gold); box-shadow: 0 0 18px rgba(232, 201, 139, 0.45); }
+    @keyframes vinylSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* ===================================================================== */
+    /* 4. FULL-VIEWPORT SCENE SHELL & CINEMATIC TRANSITION CURTAIN          */
+    /* ===================================================================== */
+    .kingdom-main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 64px 14px 86px;
+      min-height: 100dvh;
+    }
+
+    .scene-screen {
+      display: none;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scene-screen.active { display: block; }
+    .scene-screen.visible { opacity: 1; transform: translateY(0); }
+
+    .palace-chamber {
+      position: relative;
+      border-radius: 26px;
+      padding: 22px 18px;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(185, 162, 234, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 86% 88%, rgba(232, 201, 139, 0.14) 0%, transparent 50%),
+        rgba(18, 24, 54, 0.84);
+      border: 1.6px solid var(--glass-border);
+      box-shadow: var(--shadow-celestial), inset 0 0 0 1px rgba(245, 233, 216, 0.12);
+    }
+
+    .chapter-ribbon {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(232, 201, 139, 0.18);
+      border: 1px solid rgba(232, 201, 139, 0.5);
+      color: var(--gold);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .storybook-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1.4px solid var(--gold);
+      background: linear-gradient(135deg, #4B3C82 0%, #8968C7 55%, #C99A5B 100%);
+      color: #FFFDF9;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 24px -8px rgba(4, 7, 20, 0.75);
+      transition: transform 0.18s ease, box-shadow 0.25s ease;
+    }
+    .storybook-btn:hover { box-shadow: 0 0 18px rgba(232, 201, 139, 0.45); }
+    .storybook-btn:active { transform: scale(0.96); }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.2px solid rgba(232, 201, 139, 0.48);
+      background: rgba(245, 233, 216, 0.08);
+      color: var(--parchment);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cinematic-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 84;
+      pointer-events: none;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 45%, rgba(41, 35, 77, 0.94), rgba(11, 16, 38, 0.98) 78%);
+      transition: opacity 0.45s ease;
+    }
+    .cinematic-curtain.active { opacity: 1; pointer-events: auto; }
+    .curtain-narration {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.65rem, 5.4vw, 2.35rem);
+      color: var(--gold);
+      max-width: 520px;
+      line-height: 1.35;
+    }
+
+    /* ===================================================================== */
+    /* 5. SCENE 1 — ENVELOPE & MIDNIGHT EXPRESS RAILWAY TICKET              */
+    /* ===================================================================== */
+    .invitation-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+
+    .celestial-envelope {
+      position: relative;
+      width: min(90vw, 356px);
+      height: 228px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, #121B42 0%, #241D4F 60%, #16214A 100%);
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-celestial), 0 0 28px rgba(232, 201, 139, 0.24);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      perspective: 900px;
+      overflow: hidden;
+    }
+    .env-top-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 112px;
+      transform-origin: top center;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .env-top-flap.opened { transform: rotateX(174deg); }
+    .wax-seal-btn {
+      position: relative;
+      z-index: 5;
+      margin: auto;
+      width: 66px; height: 66px;
+      border-radius: 50%;
+      border: 2px solid #FFF3D4;
+      background: radial-gradient(circle at 30% 28%, #F8DF9E, #C99B4E 65%, #876124 100%);
+      color: #16122B;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .wax-seal-btn.broken { transform: scale(1.3); opacity: 0; pointer-events: none; }
+
+    .railway-ticket {
+      display: none;
+      width: min(92vw, 430px);
+      border-radius: 18px;
+      padding: 20px 20px 18px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(232, 201, 139, 0.25) 0%, transparent 48%),
+        linear-gradient(155deg, #FBF3E4 0%, #EFE1C6 100%);
+      color: var(--ink-dark);
+      border: 2px solid #B58C43;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      position: relative;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .railway-ticket.revealed { display: block; animation: ticketRise 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .railway-ticket.inspected { transform: scale(1.02) rotate(-0.6deg); box-shadow: 0 0 28px rgba(232, 201, 139, 0.65); }
+    .ticket-watermark {
+      display: none;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(181, 140, 67, 0.14);
+      border: 1px dashed #9B7432;
+      font-size: 11px;
+      font-weight: 700;
+      color: #5C3D14;
+    }
+    .railway-ticket.inspected .ticket-watermark { display: block; }
+    @keyframes ticketRise { from { opacity: 0; transform: translateY(18px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .ticket-meta { font-family: 'Courier Prime', monospace; font-size: 11px; font-weight: 700; color: #6E5225; margin: 6px 0; }
+    .ticket-keys { font-size: 22px; letter-spacing: 8px; margin: 8px 0; color: #4A3566; }
+
+    /* Front Page Illustrated Midnight Express Train & Station Scenery */
+    .front-train-stage {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      height: 176px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.6px solid rgba(232, 201, 139, 0.52);
+      background: linear-gradient(180deg, #090E24 0%, #1E1842 58%, #29224B 100%);
+      box-shadow: 0 18px 40px -12px rgba(4, 7, 20, 0.85);
+    }
+    .front-train-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .midnight-train-group {
+      animation: expressArriveGlide 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+      will-change: transform;
+    }
+    @keyframes expressArriveGlide {
+      0% { transform: translateX(46px); }
+      100% { transform: translateX(-28px); }
+    }
+    .train-wheel-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wheelTurn 1.3s linear infinite;
+    }
+    @keyframes wheelTurn {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .steam-puff-1, .steam-puff-2, .steam-puff-3 {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .steam-puff-1 { animation: steamFloat 2.4s ease-out infinite; }
+    .steam-puff-2 { animation: steamFloat 2.4s ease-out 0.8s infinite; }
+    .steam-puff-3 { animation: steamFloat 2.4s ease-out 1.6s infinite; }
+    @keyframes steamFloat {
+      0% { opacity: 0.72; transform: translate(0, 0) scale(0.55); }
+      100% { opacity: 0; transform: translate(-26px, -34px) scale(1.45); }
+    }
+
+    /* ===================================================================== */
+    /* 6. SCENE 2 — THE MIDNIGHT EXPRESS CARRIAGE                          */
+    /* ===================================================================== */
+    .carriage-window-box {
+      position: relative;
+      width: 100%;
+      height: 248px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid #C99A4E;
+      background: linear-gradient(180deg, #06091B 0%, #191338 58%, #2B2054 100%);
+      box-shadow:
+        inset 0 0 34px rgba(0, 0, 0, 0.82),
+        0 0 0 2px #4A3219,
+        0 14px 32px -10px rgba(4, 7, 20, 0.85);
+      margin-bottom: 14px;
+    }
+    .carriage-sky-svg {
+      position: absolute;
+      inset: 0;
+      width: 200%;
+      height: 100%;
+      animation: trainSceneryScroll 14s linear infinite;
+    }
+    .carriage-fg-svg {
+      position: absolute;
+      inset: 0;
+      width: 200%;
+      height: 100%;
+      animation: trainSceneryScroll 7.2s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes trainSceneryScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .carriage-curtain {
+      position: absolute;
+      top: 0; bottom: 0; width: 50%;
+      background:
+        repeating-linear-gradient(90deg, rgba(24, 8, 18, 0.38) 0 10px, transparent 10px 22px),
+        linear-gradient(90deg, #4B1D36, #782E55);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.45);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+    }
+    .curtain-left { left: 0; border-right: 1.8px solid rgba(232, 201, 139, 0.65); }
+    .curtain-right { right: 0; border-left: 1.8px solid rgba(232, 201, 139, 0.65); }
+    .carriage-window-box.curtains-open .curtain-left { transform: translateX(-85%); }
+    .carriage-window-box.curtains-open .curtain-right { transform: translateX(85%); }
+
+    .carriage-mullion {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 7px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #F3D999, #9A7434 50%, #F3D999);
+      border-left: 1px solid #4A3219;
+      border-right: 1px solid #4A3219;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .carriage-sill {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 12px;
+      background: linear-gradient(180deg, #6E4726, #3E2613);
+      border-top: 1.5px solid #E8C98B;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .hanging-lamp-sway {
+      transform-origin: center top;
+      animation: lampGentleSway 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes lampGentleSway {
+      from { transform: rotate(-3.5deg); }
+      to { transform: rotate(3.5deg); }
+    }
+
+    .carriage-table-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(64, 28, 48, 0.62) 0%, rgba(24, 20, 48, 0.85) 100%);
+      border: 1.4px solid rgba(232, 201, 139, 0.44);
+    }
+
+    .carriage-spots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .spot-btn {
+      padding: 13px 10px;
+      border-radius: 16px;
+      border: 1.3px solid rgba(232, 201, 139, 0.45);
+      background: rgba(245, 233, 216, 0.08);
+      color: var(--parchment);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .spot-btn:hover { border-color: var(--gold); background: rgba(232, 201, 139, 0.14); transform: translateY(-2px); }
+    .spot-btn small { font-size: 10.5px; font-weight: 600; color: var(--lavender); }
+
+    /* ===================================================================== */
+    /* 7. SCENE 3 — PALACE OF STARS ORRERY & ROOF OPENING                  */
+    /* ===================================================================== */
+    .orrery-dial-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 14px 0; }
+    .orrery-ring-card {
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(11, 16, 38, 0.72);
+      border: 1.4px solid rgba(232, 201, 139, 0.45);
+      text-align: center;
+      min-width: 152px;
+    }
+    .symbol-choice-btn {
+      padding: 6px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 201, 139, 0.35);
+      background: rgba(245, 233, 216, 0.08);
+      color: var(--parchment);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .symbol-choice-btn.selected {
+      background: rgba(232, 201, 139, 0.32);
+      border-color: var(--gold);
+      box-shadow: 0 0 10px rgba(232, 201, 139, 0.55);
+    }
+    .palace-dome-roof {
+      margin: 12px auto 14px;
+      max-width: 340px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px dashed var(--gold);
+      background: rgba(232, 201, 139, 0.1);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      transition: all 0.55s ease;
+    }
+    .palace-dome-roof.opened {
+      background: rgba(185, 162, 234, 0.24);
+      color: #FFFDF9;
+    }
+
+    /* ===================================================================== */
+    /* 8. FULL-SCREEN CONSTELLATION SKY (DRAGGABLE + 6 CONSTELLATIONS)     */
+    /* ===================================================================== */
+    .sky-viewport {
+      position: relative;
+      width: 100%;
+      height: min(62dvh, 460px);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.8px solid var(--gold);
+      background:
+        radial-gradient(circle at 28% 24%, rgba(185, 162, 234, 0.24), transparent 48%),
+        radial-gradient(circle at 76% 68%, rgba(217, 165, 188, 0.18), transparent 50%),
+        #070B1E;
+      touch-action: none;
+      cursor: grab;
+      margin-bottom: 12px;
+    }
+    .sky-viewport:active { cursor: grabbing; }
+    .sky-world { position: absolute; inset: 0; transform-origin: center center; transition: transform 0.2s ease-out; }
+    .constellation-svg { width: 100%; height: 100%; display: block; touch-action: none; }
+    .const-line { stroke: rgba(245, 233, 216, 0.28); stroke-width: 1.6; stroke-dasharray: 4 4; fill: none; pointer-events: none; }
+    .const-line.active-trace { stroke: rgba(232, 201, 139, 0.85); stroke-width: 2.2; stroke-dasharray: none; }
+    .const-group.completed .const-line { stroke: var(--gold); stroke-width: 2.6; stroke-dasharray: none; filter: drop-shadow(0 0 6px rgba(232, 201, 139, 0.85)); }
+    .const-group.bts.completed .const-line { stroke: #C8A2FF; filter: drop-shadow(0 0 8px rgba(200, 162, 255, 0.95)); }
+    .const-star-node { cursor: pointer; pointer-events: all; }
+    .const-star-node .next-halo {
+      fill: none;
+      stroke: rgba(232, 201, 139, 0.72);
+      stroke-width: 1.4;
+      stroke-dasharray: 3 3;
+      pointer-events: none;
+      animation: nextStarPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes nextStarPulse {
+      0%, 100% { r: 9; opacity: 0.45; }
+      50% { r: 14; opacity: 0.95; }
+    }
+    .const-star-node circle.star-core { pointer-events: none; }
+    .const-star-node.traced circle.star-core { fill: var(--gold); }
+    .const-group.bts .const-star-node.traced circle.star-core { fill: #D8B8FF; }
+    .const-label { font-family: 'Caveat', cursive; font-size: 18px; fill: var(--gold); opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+    .const-group.completed .const-label { opacity: 1; }
+
+    /* ===================================================================== */
+    /* 9. SCENE 4 — GARDEN OF LITTLE SOULS (6 BABY DISCOVERIES)            */
+    /* ===================================================================== */
+    .garden-field {
+      position: relative;
+      min-height: 290px;
+      border-radius: 22px;
+      padding: 18px 14px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(232, 201, 139, 0.16), transparent 55%),
+        linear-gradient(180deg, #121B3D 0%, #1B2447 62%, #182938 100%);
+      border: 1.6px solid rgba(185, 162, 234, 0.45);
+      margin-bottom: 14px;
+    }
+    .babies-spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 10px; margin-top: 10px; }
+    .baby-spot-btn {
+      padding: 12px 10px;
+      border-radius: 16px;
+      border: 1.2px solid rgba(232, 201, 139, 0.36);
+      background: rgba(245, 233, 216, 0.06);
+      color: var(--parchment);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      transition: transform 0.2s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .baby-spot-btn.found {
+      border-color: var(--gold);
+      background: rgba(232, 201, 139, 0.2);
+      box-shadow: 0 0 14px rgba(232, 201, 139, 0.35);
+    }
+
+    /* ===================================================================== */
+    /* 10. SCENE 5 — MOONLIGHT PHOTO BOOTH (5 STYLES, STICKERS, DOWNLOAD)  */
+    /* ===================================================================== */
+    .booth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 720px) { .booth-grid { grid-template-columns: 1fr; } }
+    .booth-frame-stage { position: relative; width: 100%; max-width: 320px; margin: 0 auto; border-radius: 18px; overflow: hidden; border: 2px solid var(--gold); background: #090D20; }
+    .booth-canvas { display: block; width: 100%; height: auto; }
+    .booth-stickers-layer { position: absolute; inset: 0; pointer-events: none; }
+    .draggable-sticker {
+      position: absolute;
+      pointer-events: auto;
+      font-size: 26px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+    }
+    .draggable-sticker:active { cursor: grabbing; }
+    .style-chip { padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(232, 201, 139, 0.42); background: rgba(245, 233, 216, 0.08); color: var(--parchment); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .style-chip.active { background: var(--gold); color: var(--ink-dark); }
+
+    /* ===================================================================== */
+    /* 11. SCENE 6 — ISLAND OF WISHES (LANTERNS & SHOOTING STARS)          */
+    /* ===================================================================== */
+    .wish-sky-arena {
+      position: relative;
+      height: 210px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(232, 201, 139, 0.45);
+      background: linear-gradient(180deg, #090E24 0%, #1F1B44 75%, #2A2552 100%);
+      margin-bottom: 12px;
+    }
+    .meteor-streak {
+      position: absolute;
+      width: 68px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 248, 226, 0.95), rgba(185, 162, 234, 0.65), transparent);
+      transform: rotate(24deg);
+      pointer-events: none;
+      opacity: 0;
+      animation: slowMeteorGlide 6.8s linear forwards;
+    }
+    .meteor-streak.comet {
+      width: 92px;
+      height: 3.5px;
+      background: linear-gradient(90deg, #FFF5FF, #C8A2FF, rgba(200, 162, 255, 0));
+      filter: drop-shadow(0 0 8px rgba(200, 162, 255, 0.85));
+    }
+    @keyframes slowMeteorGlide {
+      0% { opacity: 0; transform: translate(0, 0) rotate(24deg) scale(0.8); }
+      14% { opacity: 0.95; }
+      82% { opacity: 0.88; }
+      100% { opacity: 0; transform: translate(230px, 105px) rotate(24deg) scale(0.95); }
+    }
+    .rising-lantern {
+      position: absolute;
+      bottom: 10px;
+      font-size: 24px;
+      animation: lanternAscend 4.2s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes lanternAscend {
+      0% { opacity: 0; transform: translateY(0) scale(0.8); }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-145px) scale(0.55); }
+    }
+    .wish-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 6px; }
+    .wish-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: rgba(245, 233, 216, 0.08); border: 1px solid rgba(232, 201, 139, 0.28); font-size: 12.5px; }
+
+    /* ===================================================================== */
+    /* 12. SCENE 7 — MOONLIT BALCONY, VERBATIM LETTER, 5-TAP SIG & HOODIE  */
+    /* ===================================================================== */
+    .balcony-letter-card {
+      margin-top: 16px;
+      padding: 24px 20px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 12% 10%, rgba(232, 201, 139, 0.14), transparent 50%), rgba(13, 19, 44, 0.92);
+      border: 1.6px solid var(--gold);
+    }
+    .balcony-letter-card p { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; line-height: 1.66; margin: 0 0 13px; color: var(--parchment); }
+    .sig-five-tap-btn {
+      background: none; border: none; padding: 4px 8px;
+      font-family: 'Caveat', cursive; font-size: 32px; font-weight: 700;
+      color: var(--gold); cursor: pointer; user-select: none;
+      transition: transform 0.2s ease, text-shadow 0.3s ease;
+    }
+    .sig-five-tap-btn.glowing { text-shadow: 0 0 18px rgba(232, 201, 139, 0.95); transform: scale(1.05); }
+    .secret-sig-reveal {
+      display: none; margin-top: 10px; padding: 14px 16px; border-radius: 14px;
+      background: rgba(185, 162, 234, 0.16); border: 1px dashed var(--lavender);
+      font-family: 'Caveat', cursive; font-size: 22px; color: #F5E9D8;
+    }
+    .secret-sig-reveal.show { display: block; animation: ticketRise 0.5s ease; }
+
+    .gift-box-card {
+      margin-top: 18px; padding: 18px; border-radius: 20px;
+      background: linear-gradient(155deg, rgba(41, 35, 77, 0.85), rgba(18, 25, 54, 0.92));
+      border: 1.5px solid var(--gold); text-align: center;
+    }
+
+    /* ===================================================================== */
+    /* 13. CELESTIAL TRAVEL JOURNAL OVERLAY (4 PAGES)                       */
+    /* ===================================================================== */
+    .journal-backdrop {
+      position: fixed; inset: 0; z-index: 88; display: none;
+      align-items: center; justify-content: center; padding: 14px;
+      background: rgba(5, 8, 20, 0.82); backdrop-filter: blur(8px);
+    }
+    .journal-backdrop.open { display: flex; }
+    .journal-book {
+      width: 100%; max-width: 520px; max-height: 86dvh; overflow-y: auto;
+      border-radius: 22px; padding: 20px 18px;
+      background: linear-gradient(165deg, #FBF3E4 0%, #EFE1C6 100%);
+      color: var(--ink-dark); border: 2.5px solid #B58C43;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.85);
+    }
+    .journal-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 14px; }
+    .journal-tab {
+      padding: 7px 6px; border-radius: 10px; border: 1px solid #B58C43;
+      background: rgba(255, 253, 249, 0.65); color: var(--ink-dark);
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .journal-tab.active { background: #29234D; color: #F5E9D8; }
+    .journal-page { display: none; animation: pageTurn 0.35s ease; }
+    .journal-page.active { display: block; }
+    @keyframes pageTurn { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: translateX(0); } }
+    .saved-photo-thumb {
+      width: 100%; max-width: 180px; border-radius: 10px; border: 1.5px solid #B58C43;
+      display: block; margin-top: 6px;
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 92; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+      background: rgba(5, 8, 20, 0.82); backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 400px; border-radius: 24px; padding: 24px 20px; text-align: center;
+      background: linear-gradient(165deg, #161E40 0%, #29234D 100%);
+      border: 1.8px solid var(--gold); color: var(--parchment); box-shadow: var(--shadow-celestial);
+    }
+    .kingdom-toast {
+      position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%) translateY(18px);
+      z-index: 95; opacity: 0; pointer-events: none; max-width: min(90vw, 390px);
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--parchment); color: var(--ink-dark); border: 1.5px solid var(--gold);
+      font-size: 12.5px; font-weight: 700; text-align: center;
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+    .kingdom-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Continuous Vinyl Audio (./msc_13.mp3 with ./music.mp3 fallback) -->
+  <audio id="vinylAudio" src="./msc_13.mp3" loop preload="none"></audio>
+
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <div class="mist-layer" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP HUD & CELESTIAL TRAVEL JOURNAL TRIGGER                             -->
+  <!-- ===================================================================== -->
+  <header class="top-hud">
+    <div class="hud-group">
+      <a href="../index.html" class="hud-btn" data-return-link="1">← Chapters</a>
+      <button id="sceneBackBtn" type="button" class="hud-btn hidden">← Previous</button>
+      <span class="hud-btn hide-xs" style="cursor:default;color:var(--gold);">Dec 15 • 6 Days Left</span>
+    </div>
+    <div class="hud-group">
+      <button id="eggCounterBtn" type="button" class="hud-btn">✦ <span id="eggCountTxt">0/11</span></button>
+      <button id="nightBtn" type="button" class="hud-btn hud-icon-btn" aria-label="Toggle night mode">🌙</button>
+      <button id="openJournalBtn" type="button" class="hud-btn journal-book-btn" aria-label="Open Celestial Travel Journal">📖 <span class="hide-xs">Journal</span></button>
+    </div>
+  </header>
+
+  <!-- Continuous Spinning Vinyl Player -->
+  <button id="vinylPill" type="button" class="vinyl-pill" aria-label="Play or pause A Sky Full of Stars">
+    <svg viewBox="0 0 28 28" class="vinyl-disc-svg" aria-hidden="true">
+      <circle cx="14" cy="14" r="13" fill="#29234D" stroke="#E8C98B" stroke-width="1.5" />
+      <circle cx="14" cy="14" r="8.5" fill="none" stroke="#F5E9D8" stroke-width="0.7" stroke-dasharray="3 2" opacity="0.7" />
+      <circle cx="14" cy="14" r="4" fill="#E8C98B" />
+      <circle cx="14" cy="14" r="1.4" fill="#0B1026" />
+    </svg>
+    <span id="vinylToggleBtn">▶</span>
+    <span>A Sky Full of Stars</span>
+    <span id="vinylMuteBtn" role="button" tabindex="0" aria-label="Mute or unmute vinyl" style="padding-left:2px;">🔊</span>
+  </button>
+
+  <!-- Cinematic Scene Curtain -->
+  <div id="cinematicCurtain" class="cinematic-curtain" aria-live="polite">
+    <p id="curtainNarration" class="curtain-narration"></p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN SEQUENTIAL STORYBOOK STAGE                                       -->
+  <!-- ===================================================================== -->
+  <main class="kingdom-main">
+
+    <!-- SCENE 1: THE MYSTERIOUS INVITATION & RAILWAY TICKET -->
+    <section id="scene-INVITATION" class="scene-screen active visible">
+      <div class="palace-chamber invitation-center">
+        <span class="chapter-ribbon">Chapter XIII • 15 December 2026 • Six Days Until Eighteen</span>
+        <h1 class="font-serif" style="margin:0;font-size:clamp(1.85rem,6vw,2.75rem);color:var(--gold);">The Lost Celestial Kingdom</h1>
+        <p class="font-hand" style="margin:0;font-size:1.55rem;color:var(--lavender);">A Sky Full of Wishes</p>
+
+        <!-- Illustrated Midnight Express Arriving at the Moonlit Platform -->
+        <div class="front-train-stage" role="img" aria-label="Illustrated Midnight Express celestial train with glowing golden headlight and coaches arriving on a moonlit platform">
+          <svg class="front-train-svg" viewBox="0 0 560 176" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="trainHullGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2D2759" />
+                <stop offset="55%" stop-color="#171E42" />
+                <stop offset="100%" stop-color="#0D1229" />
+              </linearGradient>
+              <linearGradient id="headlightBeam" x1="0" y1="0.5" x2="1" y2="0.5">
+                <stop offset="0%" stop-color="#FFE7A3" stop-opacity="0.52" />
+                <stop offset="100%" stop-color="#FFE7A3" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Moon & Distant Celestial Peaks -->
+            <circle cx="478" cy="36" r="18" fill="#F5E9D8" opacity="0.88" />
+            <circle cx="485" cy="32" r="16" fill="#141130" />
+            <path d="M0 116 L92 74 L178 114 L276 68 L382 112 L488 76 L560 104 L560 144 L0 144 Z" fill="#181533" opacity="0.85" />
+
+            <!-- Station Lantern Post -->
+            <line x1="68" y1="68" x2="68" y2="144" stroke="#E8C98B" stroke-width="2" />
+            <circle cx="68" cy="66" r="12" fill="rgba(232,201,139,0.28)" />
+            <rect x="63" y="60" width="10" height="12" rx="2" fill="#FFE7A3" stroke="#E8C98B" stroke-width="1.2" />
+
+            <!-- Moving Midnight Express Train (Locomotive + Two Coaches) -->
+            <g class="midnight-train-group">
+              <!-- Golden Headlight Beam -->
+              <polygon points="432,106 558,86 558,132 432,116" fill="url(#headlightBeam)" />
+
+              <!-- Steam Puffs from Smokestack -->
+              <circle class="steam-puff-1" cx="394" cy="70" r="9" fill="#F5E9D8" opacity="0.55" />
+              <circle class="steam-puff-2" cx="378" cy="62" r="11" fill="#E8C98B" opacity="0.45" />
+              <circle class="steam-puff-3" cx="360" cy="54" r="12" fill="#B9A2EA" opacity="0.38" />
+
+              <!-- Coach 2 (Rear Left) -->
+              <rect x="116" y="84" width="106" height="44" rx="8" fill="url(#trainHullGrad)" stroke="#E8C98B" stroke-width="1.6" />
+              <rect x="126" y="93" width="20" height="15" rx="3" fill="#FFE39E" opacity="0.82" />
+              <rect x="154" y="93" width="20" height="15" rx="3" fill="#FFE39E" opacity="0.82" />
+              <rect x="182" y="93" width="20" height="15" rx="3" fill="#FFE39E" opacity="0.82" />
+              <line x1="222" y1="112" x2="232" y2="112" stroke="#E8C98B" stroke-width="2.5" />
+
+              <!-- Coach 1 (Middle) -->
+              <rect x="232" y="82" width="112" height="46" rx="8" fill="url(#trainHullGrad)" stroke="#E8C98B" stroke-width="1.7" />
+              <rect x="244" y="92" width="21" height="16" rx="3" fill="#FFE39E" opacity="0.86" />
+              <rect x="273" y="92" width="21" height="16" rx="3" fill="#FFE39E" opacity="0.86" />
+              <rect x="302" y="92" width="21" height="16" rx="3" fill="#FFE39E" opacity="0.86" />
+              <text x="288" y="121" text-anchor="middle" fill="#E8C98B" font-family="Courier Prime, monospace" font-size="8.5" font-weight="700">XIII • 013</text>
+              <line x1="344" y1="112" x2="354" y2="112" stroke="#E8C98B" stroke-width="2.5" />
+
+              <!-- Steam Locomotive (Front Right) -->
+              <path d="M354 128 L354 84 C354 78, 360 75, 368 75 L418 75 C426 75, 432 81, 432 90 L432 128 Z" fill="url(#trainHullGrad)" stroke="#E8C98B" stroke-width="1.8" />
+              <rect x="388" y="61" width="11" height="15" rx="2" fill="#29234D" stroke="#E8C98B" stroke-width="1.4" />
+              <rect x="364" y="66" width="14" height="10" rx="2" fill="#29234D" stroke="#E8C98B" stroke-width="1.4" />
+              <rect x="362" y="86" width="22" height="16" rx="3" fill="#FFE39E" opacity="0.9" />
+              <circle cx="433" cy="106" r="6" fill="#FFF3C4" stroke="#E8C98B" stroke-width="1.5" />
+              <polygon points="432,118 446,128 432,128" fill="#E8C98B" opacity="0.7" />
+
+              <!-- Rotating Wheels -->
+              <g class="train-wheel-spin">
+                <circle cx="144" cy="132" r="8" fill="#29234D" stroke="#E8C98B" stroke-width="1.6" />
+                <line x1="137" y1="132" x2="151" y2="132" stroke="#E8C98B" stroke-width="1.2" />
+              </g>
+              <g class="train-wheel-spin">
+                <circle cx="196" cy="132" r="8" fill="#29234D" stroke="#E8C98B" stroke-width="1.6" />
+                <line x1="189" y1="132" x2="203" y2="132" stroke="#E8C98B" stroke-width="1.2" />
+              </g>
+              <g class="train-wheel-spin">
+                <circle cx="260" cy="132" r="8" fill="#29234D" stroke="#E8C98B" stroke-width="1.6" />
+                <line x1="253" y1="132" x2="267" y2="132" stroke="#E8C98B" stroke-width="1.2" />
+              </g>
+              <g class="train-wheel-spin">
+                <circle cx="316" cy="132" r="8" fill="#29234D" stroke="#E8C98B" stroke-width="1.6" />
+                <line x1="309" y1="132" x2="323" y2="132" stroke="#E8C98B" stroke-width="1.2" />
+              </g>
+              <g class="train-wheel-spin">
+                <circle cx="374" cy="132" r="9.5" fill="#29234D" stroke="#E8C98B" stroke-width="1.8" />
+                <line x1="365" y1="132" x2="383" y2="132" stroke="#E8C98B" stroke-width="1.3" />
+              </g>
+              <g class="train-wheel-spin">
+                <circle cx="412" cy="132" r="9.5" fill="#29234D" stroke="#E8C98B" stroke-width="1.8" />
+                <line x1="403" y1="132" x2="421" y2="132" stroke="#E8C98B" stroke-width="1.3" />
+              </g>
+            </g>
+
+            <!-- Celestial Railway Platform & Tracks -->
+            <rect x="0" y="141" width="560" height="35" fill="#131836" />
+            <line x1="0" y1="142" x2="560" y2="142" stroke="#E8C98B" stroke-width="2" />
+            <line x1="0" y1="147" x2="560" y2="147" stroke="#B9A2EA" stroke-width="1.2" stroke-dasharray="10 8" />
+          </svg>
+        </div>
+
+        <!-- Midnight-Blue Engraved Envelope with Crescent-Moon Wax Seal -->
+        <div class="celestial-envelope">
+          <svg class="env-top-flap" id="envelopeFlap" viewBox="0 0 360 112" preserveAspectRatio="none">
+            <polygon points="0,0 360,0 180,108" fill="#1A2658" stroke="#E8C98B" stroke-width="2" />
+          </svg>
+          <div class="font-mono" style="font-size:11px;color:var(--gold);z-index:2;">CHAPTER XIII • SIX DAYS UNTIL EIGHTEEN</div>
+          <button id="openEnvelopeBtn" type="button" class="wax-seal-btn" aria-label="Break the crescent-moon wax seal">☾</button>
+          <div class="font-hand" style="font-size:20px;color:var(--parchment);z-index:2;">“For Jagriti, delivered by the universe.”</div>
+        </div>
+
+        <!-- Celestial Railway Ticket -->
+        <div id="railwayTicketCard" class="railway-ticket">
+          <div class="font-mono" style="font-size:10.5px;letter-spacing:0.14em;color:#7D5C26;">THE CELESTIAL SOCIETY • THE MIDNIGHT EXPRESS</div>
+          <h2 class="font-serif" style="margin:4px 0;font-size:22px;">Private Celestial Admission</h2>
+          <div class="ticket-meta">Passenger: Miss Jagriti • 15 December 2026 • Chapter XIII • Admission No. 013</div>
+          <div class="ticket-keys">☾ ✧ ☉</div>
+          <div class="ticket-meta">Six Days Until Eighteen</div>
+          <p class="font-hand" style="margin:8px 0 12px;font-size:22px;color:#4A2E66;">“Tonight, a little corner of the universe belongs to you.”</p>
+          <div id="ticketWatermark" class="ticket-watermark">✧ Gold-Foil Seal Verified: Platform IX-South • Starlight Coach No. 013 • Six Days Until Eighteen ✧</div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px;">
+            <button id="inspectTicketBtn" type="button" class="ghost-btn" style="color:#16122B;border-color:#8A6828;background:rgba(255,253,249,0.72);">🔍 Inspect Ticket</button>
+            <button id="boardExpressBtn" type="button" class="storybook-btn">Board The Midnight Express 🚂</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: THE MIDNIGHT EXPRESS CARRIAGE -->
+    <section id="scene-MIDNIGHT_EXPRESS" class="scene-screen">
+      <div class="palace-chamber">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="chapter-ribbon">Scene II • Aboard The Midnight Express</span>
+          <button id="toggleTrainChugBtn" type="button" class="ghost-btn" style="padding:5px 11px;font-size:11px;">🚂 Train Sound: ON</button>
+        </div>
+        <h2 class="font-serif" style="margin:8px 0 4px;font-size:24px;color:var(--gold);">Your Private Starlight Coach</h2>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--lavender);">
+          Your train is gliding across the celestial viaduct toward <strong>The Palace of Stars</strong>. Pull back the velvet curtains, inspect your ticket on the table, and uncover little secrets tucked around your cabin before pulling the arrival bell.
+        </p>
+
+        <!-- Panoramic Illustrated Train Window with Magical Sky, Floating Islands, Shooting Stars & Velvet Curtains -->
+        <div id="carriageCurtain" class="carriage-window-box">
+          <!-- Far Sky Layer: Crescent Moon, Nebula Glow, Twinkling Stars, Shooting Stars, Floating Islands & Distant Peaks -->
+          <svg class="carriage-sky-svg" viewBox="0 0 1120 248" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="winNebulaA" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#B9A2EA" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#B9A2EA" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="winNebulaB" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#D9A5BC" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#D9A5BC" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="shootStreakGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+                <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.95" />
+                <stop offset="45%" stop-color="#E8C98B" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#B9A2EA" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Lavender & Rose Nebula Clouds -->
+            <ellipse cx="190" cy="74" rx="145" ry="44" fill="url(#winNebulaA)" />
+            <ellipse cx="430" cy="58" rx="135" ry="38" fill="url(#winNebulaB)" />
+            <ellipse cx="750" cy="74" rx="145" ry="44" fill="url(#winNebulaA)" />
+            <ellipse cx="990" cy="58" rx="135" ry="38" fill="url(#winNebulaB)" />
+
+            <!-- Crescent Moon + Halo -->
+            <circle cx="215" cy="48" r="32" fill="rgba(245,233,216,0.12)" />
+            <circle cx="215" cy="48" r="19" fill="#F5E9D8" opacity="0.92" />
+            <circle cx="223" cy="43" r="17" fill="#090D22" />
+            <circle cx="775" cy="48" r="32" fill="rgba(245,233,216,0.12)" />
+            <circle cx="775" cy="48" r="19" fill="#F5E9D8" opacity="0.92" />
+            <circle cx="783" cy="43" r="17" fill="#090D22" />
+
+            <!-- Dense Twinkling Starfield & 4-Point Sparkle Stars -->
+            <g fill="#FFF5E0">
+              <circle cx="54" cy="30" r="1.7" /><circle cx="118" cy="56" r="1.4" /><circle cx="164" cy="24" r="2.1" />
+              <circle cx="278" cy="32" r="1.8" /><circle cx="336" cy="64" r="1.5" /><circle cx="394" cy="26" r="2.2" />
+              <circle cx="468" cy="48" r="1.6" /><circle cx="524" cy="30" r="1.9" /><circle cx="614" cy="30" r="1.7" />
+              <circle cx="678" cy="56" r="1.4" /><circle cx="724" cy="24" r="2.1" /><circle cx="838" cy="32" r="1.8" />
+              <circle cx="896" cy="64" r="1.5" /><circle cx="954" cy="26" r="2.2" /><circle cx="1028" cy="48" r="1.6" />
+              <circle cx="1084" cy="30" r="1.9" />
+            </g>
+            <!-- Four-Point Golden Starbursts -->
+            <g fill="#E8C98B">
+              <polygon points="142,38 144,44 150,46 144,48 142,54 140,48 134,46 140,44" />
+              <polygon points="486,26 488,31 493,33 488,35 486,40 484,35 479,33 484,31" />
+              <polygon points="702,38 704,44 710,46 704,48 702,54 700,48 694,46 700,44" />
+              <polygon points="1046,26 1048,31 1053,33 1048,35 1046,40 1044,35 1039,33 1044,31" />
+            </g>
+
+            <!-- Shooting Stars Across the Night Sky -->
+            <g transform="rotate(-18 355 44)">
+              <rect x="315" y="43" width="64" height="2.4" rx="1.2" fill="url(#shootStreakGrad)" />
+              <circle cx="315" cy="44.2" r="2.4" fill="#FFFDF7" />
+            </g>
+            <g transform="rotate(-18 915 44)">
+              <rect x="875" y="43" width="64" height="2.4" rx="1.2" fill="url(#shootStreakGrad)" />
+              <circle cx="875" cy="44.2" r="2.4" fill="#FFFDF7" />
+            </g>
+
+            <!-- Floating Celestial Island with Tiny Waterfall & Glowing Lanterns -->
+            <g>
+              <path d="M350 102 Q388 92 426 102 L404 128 Q388 136 372 128 Z" fill="#28204D" stroke="#E8C98B" stroke-width="1.2" />
+              <path d="M354 102 Q388 94 422 102" fill="none" stroke="#B9A2EA" stroke-width="2.4" />
+              <line x1="396" y1="103" x2="396" y2="152" stroke="#D8E6FF" stroke-width="2" stroke-dasharray="4 3" opacity="0.65" />
+              <circle cx="374" cy="95" r="2.5" fill="#FFE7A3" />
+              <circle cx="408" cy="94" r="2.5" fill="#FFE7A3" />
+            </g>
+            <g transform="translate(560, 0)">
+              <path d="M350 102 Q388 92 426 102 L404 128 Q388 136 372 128 Z" fill="#28204D" stroke="#E8C98B" stroke-width="1.2" />
+              <path d="M354 102 Q388 94 422 102" fill="none" stroke="#B9A2EA" stroke-width="2.4" />
+              <line x1="396" y1="103" x2="396" y2="152" stroke="#D8E6FF" stroke-width="2" stroke-dasharray="4 3" opacity="0.65" />
+              <circle cx="374" cy="95" r="2.5" fill="#FFE7A3" />
+              <circle cx="408" cy="94" r="2.5" fill="#FFE7A3" />
+            </g>
+
+            <!-- Layered Passing Starlit Mountain Silhouettes -->
+            <path d="M0 184 L95 118 L195 176 L310 108 L430 174 L560 124 L655 118 L755 176 L870 108 L990 174 L1120 124 L1120 248 L0 248 Z" fill="#161334" />
+            <path d="M0 202 L130 152 L250 198 L385 144 L510 196 L560 186 L690 152 L810 198 L945 144 L1070 196 L1120 186 L1120 248 L0 248 Z" fill="#231D48" />
+          </svg>
+
+          <!-- Faster Foreground Layer: Celestial Viaduct Arches, Glowing Trackside Lanterns & Fireflies -->
+          <svg class="carriage-fg-svg" viewBox="0 0 1120 248" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Viaduct Rail & Arches -->
+            <rect x="0" y="214" width="1120" height="34" fill="#10142D" />
+            <line x1="0" y1="214" x2="1120" y2="214" stroke="#E8C98B" stroke-width="2" />
+            <g fill="none" stroke="#E8C98B" stroke-width="1.5" opacity="0.55">
+              <path d="M40 248 L40 226 A36 18 0 0 1 112 226 L112 248" />
+              <path d="M180 248 L180 226 A36 18 0 0 1 252 226 L252 248" />
+              <path d="M320 248 L320 226 A36 18 0 0 1 392 226 L392 248" />
+              <path d="M460 248 L460 226 A36 18 0 0 1 532 226 L532 248" />
+              <path d="M600 248 L600 226 A36 18 0 0 1 672 226 L672 248" />
+              <path d="M740 248 L740 226 A36 18 0 0 1 812 226 L812 248" />
+              <path d="M880 248 L880 226 A36 18 0 0 1 952 226 L952 248" />
+              <path d="M1020 248 L1020 226 A36 18 0 0 1 1092 226 L1092 248" />
+            </g>
+            <!-- Passing Golden Trackside Lantern Posts & Fireflies -->
+            <g>
+              <line x1="145" y1="184" x2="145" y2="214" stroke="#E8C98B" stroke-width="1.8" />
+              <circle cx="145" cy="182" r="10" fill="rgba(255,231,163,0.34)" />
+              <circle cx="145" cy="182" r="3.6" fill="#FFF3C4" />
+
+              <line x1="425" y1="184" x2="425" y2="214" stroke="#E8C98B" stroke-width="1.8" />
+              <circle cx="425" cy="182" r="10" fill="rgba(255,231,163,0.34)" />
+              <circle cx="425" cy="182" r="3.6" fill="#FFF3C4" />
+
+              <line x1="705" y1="184" x2="705" y2="214" stroke="#E8C98B" stroke-width="1.8" />
+              <circle cx="705" cy="182" r="10" fill="rgba(255,231,163,0.34)" />
+              <circle cx="705" cy="182" r="3.6" fill="#FFF3C4" />
+
+              <line x1="985" y1="184" x2="985" y2="214" stroke="#E8C98B" stroke-width="1.8" />
+              <circle cx="985" cy="182" r="10" fill="rgba(255,231,163,0.34)" />
+              <circle cx="985" cy="182" r="3.6" fill="#FFF3C4" />
+            </g>
+            <!-- Golden Fireflies -->
+            <g fill="#FFE7A3" opacity="0.85">
+              <circle cx="95" cy="168" r="2.2" /><circle cx="285" cy="158" r="2.5" /><circle cx="495" cy="172" r="2" />
+              <circle cx="655" cy="168" r="2.2" /><circle cx="845" cy="158" r="2.5" /><circle cx="1055" cy="172" r="2" />
+            </g>
+          </svg>
+
+          <!-- Interior Wooden Mullion, Brass Sill & Swaying Carriage Lamps -->
+          <div class="carriage-mullion"></div>
+          <div class="carriage-sill"></div>
+          <div class="carriage-curtain curtain-left"></div>
+          <div class="carriage-curtain curtain-right"></div>
+          <div style="position:relative;z-index:5;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;font-family:'Courier Prime',monospace;font-size:11px;color:var(--gold);background:linear-gradient(180deg,rgba(11,16,38,0.84),transparent);">
+            <span>🚂 NEXT STOP: THE PALACE OF STARS</span>
+            <span>COACH 013 • 11:54 PM</span>
+          </div>
+        </div>
+
+        <!-- Cozy Velvet Booth & Table with Brass Reading Lamp, Steaming Cup & Golden Magnifying Glass -->
+        <div class="carriage-table-bar">
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;line-height:1.45;">
+            <svg class="hanging-lamp-sway" width="34" height="38" viewBox="0 0 34 38" aria-hidden="true">
+              <line x1="17" y1="0" x2="17" y2="10" stroke="#E8C98B" stroke-width="1.6" />
+              <path d="M8 22 C8 13, 26 13, 26 22 Z" fill="#C99A4E" stroke="#FFF3C4" stroke-width="1.2" />
+              <circle cx="17" cy="24" r="5" fill="#FFE7A3" />
+            </svg>
+            <div>
+              <strong style="color:var(--gold);display:block;">🕯️ Velvet Booth &amp; Brass Reading Table</strong>
+              <span>Your Admission Pass No. 013 rests beside a warm lantern &amp; hot cocoa.</span>
+            </div>
+          </div>
+          <button id="carriageMagnifyBtn" type="button" class="ghost-btn">🔍 Inspect Pass with Magnifier</button>
+        </div>
+
+        <!-- 4 Clear, Meaningful Cabin Interactions -->
+        <div class="carriage-spots">
+          <button id="toggleCurtainBtn" type="button" class="spot-btn">
+            <span style="font-size:22px;">🪟</span>
+            <span>Open Velvet Curtains</span>
+            <small>Watch the starlit sky pass by</small>
+          </button>
+          <button id="openLuggageBtn" type="button" class="spot-btn">
+            <span style="font-size:22px;">🧳</span>
+            <span>Overhead Trunk</span>
+            <small>Unlatch hidden travel note</small>
+          </button>
+          <button id="openPostalBtn" type="button" class="spot-btn">
+            <span style="font-size:22px;">💌</span>
+            <span>Mail Compartment</span>
+            <small>Check celestial delivery</small>
+          </button>
+          <button id="findSpiderBtn" type="button" class="spot-btn">
+            <span style="font-size:22px;">🕷️</span>
+            <span>Check Luggage Rack</span>
+            <small>Someone stowed away…</small>
+          </button>
+        </div>
+
+        <button id="arriveKingdomBtn" type="button" class="storybook-btn" style="width:100%;">Ring Arrival Bell &amp; Step Into The Palace of Stars 🔔</button>
+      </div>
+    </section>
+
+    <!-- SCENE 3: THE PALACE OF STARS (ORRERY, ROOF OPENING & HIDDEN DIARY) -->
+    <section id="scene-PALACE_OF_STARS" class="scene-screen">
+      <div class="palace-chamber">
+        <span class="chapter-ribbon">Scene III • The Palace of Stars</span>
+        <h2 class="font-serif" style="margin:8px 0 6px;font-size:24px;color:var(--gold);">Grand Astronomical Orrery</h2>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--lavender);">Align Outer (Crescent Moon ☾), Middle (Star ✧) and Inner (Sun ☉) rings to open the palace dome into the night sky.</p>
+
+        <div id="palaceDomeRoof" class="palace-dome-roof">🏛️ Palace Dome Roof: Sealed — Align ☾ • ✧ • ☉ to open</div>
+
+        <div class="orrery-dial-row">
+          <div class="orrery-ring-card">
+            <div class="font-mono" style="font-size:11px;color:var(--gold);margin-bottom:6px;">OUTER RING</div>
+            <div class="orrery-choices" data-ring="0">
+              <button type="button" class="symbol-choice-btn" data-sym="☾">☾</button>
+              <button type="button" class="symbol-choice-btn" data-sym="✧">✧</button>
+              <button type="button" class="symbol-choice-btn" data-sym="☉">☉</button>
+            </div>
+          </div>
+          <div class="orrery-ring-card">
+            <div class="font-mono" style="font-size:11px;color:var(--gold);margin-bottom:6px;">MIDDLE RING</div>
+            <div class="orrery-choices" data-ring="1">
+              <button type="button" class="symbol-choice-btn" data-sym="☾">☾</button>
+              <button type="button" class="symbol-choice-btn" data-sym="✧">✧</button>
+              <button type="button" class="symbol-choice-btn" data-sym="☉">☉</button>
+            </div>
+          </div>
+          <div class="orrery-ring-card">
+            <div class="font-mono" style="font-size:11px;color:var(--gold);margin-bottom:6px;">INNER RING</div>
+            <div class="orrery-choices" data-ring="2">
+              <button type="button" class="symbol-choice-btn" data-sym="☾">☾</button>
+              <button type="button" class="symbol-choice-btn" data-sym="✧">✧</button>
+              <button type="button" class="symbol-choice-btn" data-sym="☉">☉</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="orreryFeedbackTxt" class="font-hand" style="text-align:center;font-size:21px;color:var(--rose);margin:6px 0 10px;"></p>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px;">
+          <button id="alignOrreryBtn" type="button" class="storybook-btn">Align Orrery &amp; Open Roof ✨</button>
+          <button id="orreryHintBtn" type="button" class="ghost-btn">💡 Hint</button>
+          <button id="skipOrreryBtn" type="button" class="ghost-btn">Skip Alignment</button>
+          <button id="openAstronomerDiaryBtn" type="button" class="ghost-btn">📖 Astronomer's Journal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3B: FULL-SCREEN LIVING CONSTELLATION SKY (6 CONSTELLATIONS) -->
+    <section id="scene-CELESTIAL_SKY" class="scene-screen">
+      <div class="palace-chamber">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="chapter-ribbon">Living Night Sky • Constellations: <span id="constCountTxt">0</span>/6</span>
+          <div style="display:flex;gap:6px;">
+            <button id="skyHintBtn" type="button" class="ghost-btn">✦ Trace Next Star</button>
+            <button id="skyResetPanBtn" type="button" class="ghost-btn">⌖ Center Sky</button>
+          </div>
+        </div>
+
+        <div id="skyViewport" class="sky-viewport" aria-label="Interactive full-screen constellation sky">
+          <div id="skyWorld" class="sky-world">
+            <svg id="constellationSvg" class="constellation-svg" viewBox="0 0 680 380"></svg>
+          </div>
+        </div>
+
+        <button id="toGardenBtn" type="button" class="storybook-btn" style="width:100%;">Follow Glowing Path to The Garden of Little Souls 🐾</button>
+      </div>
+    </section>
+
+    <!-- SCENE 4: THE GARDEN OF LITTLE SOULS (6 BABY DISCOVERIES) -->
+    <section id="scene-GARDEN_OF_LITTLE_SOULS" class="scene-screen">
+      <div class="palace-chamber">
+        <span class="chapter-ribbon">Scene IV • The Garden of Little Souls • <span id="babyCountTxt">0</span>/6</span>
+        <h2 class="font-serif" style="margin:8px 0 6px;font-size:24px;color:var(--gold);">Moonlit Sanctuary of Her Six Babies</h2>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--lavender);">Discover all six little stars to illuminate the paw constellation in the sky.</p>
+
+        <div class="garden-field">
+          <div class="babies-spots-grid">
+            <button type="button" class="baby-spot-btn" data-baby="tuktuk"><span style="font-size:24px;">🐾</span><span>Tuktuk</span></button>
+            <button type="button" class="baby-spot-btn" data-baby="khichdi"><span style="font-size:24px;">🐾</span><span>Khichdi</span></button>
+            <button type="button" class="baby-spot-btn" data-baby="motu"><span style="font-size:24px;">🐾</span><span>Motu</span></button>
+            <button type="button" class="baby-spot-btn" data-baby="tinny"><span style="font-size:24px;">🐾</span><span>Tinny</span></button>
+            <button type="button" class="baby-spot-btn" data-baby="appu"><span style="font-size:24px;">🐱</span><span>Appu</span></button>
+            <button type="button" class="baby-spot-btn" data-baby="chikku"><span style="font-size:24px;">🐱</span><span>Chikku</span></button>
+          </div>
+          <div id="allBabiesBanner" class="hidden" style="margin-top:14px;padding:12px;border-radius:14px;background:rgba(232,201,139,0.18);border:1px solid var(--gold);text-align:center;">
+            <p class="font-hand" style="margin:0;font-size:22px;color:var(--gold);">Six little souls, six little stars, and a heart big enough for them all. 🐾💜</p>
+            <p class="font-hand" style="margin:4px 0 0;font-size:20px;color:var(--parchment);">Six little stars for your six little babies, and six more days until your special day.</p>
+          </div>
+        </div>
+
+        <button id="toPhotoBoothBtn" type="button" class="storybook-btn" style="width:100%;">Step Through Velvet Curtains to The Moonlight Photo Booth 📸</button>
+      </div>
+    </section>
+
+    <!-- SCENE 5: THE MOONLIGHT PHOTO BOOTH -->
+    <section id="scene-PHOTO_BOOTH" class="scene-screen">
+      <div class="palace-chamber">
+        <span class="chapter-ribbon">Scene V • The Moonlight Photo Booth (100% Local &amp; Private)</span>
+        <h2 class="font-serif" style="margin:8px 0 12px;font-size:24px;color:var(--gold);">Velvet &amp; Gold Portrait Booth</h2>
+
+        <div class="booth-grid">
+          <div style="text-align:center;">
+            <div class="booth-frame-stage">
+              <canvas id="boothCanvas" class="booth-canvas" width="360" height="440"></canvas>
+              <video id="boothVideo" class="hidden" playsinline autoplay muted style="display:none;"></video>
+              <div id="boothStickersLayer" class="booth-stickers-layer"></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:10px;">
+              <button id="boothSnapBtn" type="button" class="storybook-btn">3s Snap 📸</button>
+              <button id="boothRetakeBtn" type="button" class="ghost-btn">↺ Retake</button>
+              <button id="boothDownloadBtn" type="button" class="ghost-btn">⬇ Download PNG</button>
+              <button id="boothSaveJournalBtn" type="button" class="ghost-btn">📓 Save to Journal</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="margin-bottom:10px;">
+              <div class="font-mono" style="font-size:11px;color:var(--gold);margin-bottom:6px;">SOURCE (EXPLICIT OPT-IN)</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button id="enableCamBtn" type="button" class="style-chip">📷 Use Camera</button>
+                <label class="style-chip" style="cursor:pointer;">📁 Upload Photo<input id="uploadBoothFile" type="file" accept="image/*" class="hidden" /></label>
+                <button id="cameraFreeBtn" type="button" class="style-chip active">🌙 Camera-Free Portrait</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <div class="font-mono" style="font-size:11px;color:var(--gold);margin-bottom:6px;">5 PHOTO STYLES</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="style-chip active" data-bstyle="polaroid">Midnight Polaroid</button>
+                <button type="button" class="style-chip" data-bstyle="purple">Purple Universe</button>
+                <button type="button" class="style-chip" data-bstyle="princess">Moonlight Princess</button>
+                <button type="button" class="style-chip" data-bstyle="paws">Little Paws</button>
+                <button type="button" class="style-chip" data-bstyle="scrapbook">Celestial Scrapbook</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <div class="font-mono" style="font-size:11px;color:var(--gold);margin-bottom:6px;">DRAGGABLE STICKERS</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="style-chip" data-sticker="💜">💜</button>
+                <button type="button" class="style-chip" data-sticker="🐱">🐱</button>
+                <button type="button" class="style-chip" data-sticker="👑">👑</button>
+                <button type="button" class="style-chip" data-sticker="🦋">🦋</button>
+                <button type="button" class="style-chip" data-sticker="✦">✦</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="boothCaptionInp" class="font-mono" style="display:block;font-size:11px;color:var(--gold);margin-bottom:4px;">HANDWRITTEN CAPTION</label>
+              <input id="boothCaptionInp" type="text" maxlength="42" placeholder="Six days until eighteen ✨" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--gold);background:rgba(11,16,38,0.8);color:var(--parchment);" />
+            </div>
+          </div>
+        </div>
+
+        <button id="toIslandBtn" type="button" class="storybook-btn" style="width:100%;margin-top:16px;">Cross Starlight Bridge to The Island of Wishes 🏮</button>
+      </div>
+    </section>
+
+    <!-- SCENE 6: THE ISLAND OF WISHES (LANTERNS & SHOOTING STARS) -->
+    <section id="scene-ISLAND_OF_WISHES" class="scene-screen">
+      <div class="palace-chamber">
+        <span class="chapter-ribbon">Scene VI • The Island of Wishes</span>
+        <h2 class="font-serif" style="margin:8px 0 10px;font-size:24px;color:var(--gold);">Floating Lanterns &amp; Slow Meteor Shower</h2>
+
+        <div id="lanternSkyZone" class="wish-sky-arena">
+          <div id="meteorShowerLayer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;" aria-hidden="true"></div>
+          <div style="position:relative;z-index:2;padding:10px 12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <button id="catchShootingStarBtn" type="button" class="ghost-btn">🌠 Catch Shooting Star</button>
+            <button id="catchCometBtn" type="button" class="ghost-btn" style="border-color:var(--lavender);color:var(--lavender);">☄️ Rare Lavender Comet</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="wishInput" type="text" maxlength="120" placeholder="Write a personal wish to fold into a lantern..." style="flex:1;min-width:180px;padding:10px 12px;border-radius:12px;border:1px solid var(--gold);background:rgba(11,16,38,0.8);color:var(--parchment);" />
+          <button id="releaseWishBtn" type="button" class="storybook-btn">Fold &amp; Release Lantern 🏮</button>
+        </div>
+
+        <ul id="releasedWishesList" class="wish-list"></ul>
+
+        <button id="toBalconyBtn" type="button" class="storybook-btn" style="width:100%;margin-top:14px;">Follow Lantern to The Moonlit Balcony 🌙</button>
+      </div>
+    </section>
+
+    <!-- SCENE 7: THE MOONLIT BALCONY, VERBATIM LETTER, 5-TAP SIG & HOODIE -->
+    <section id="scene-MOONLIT_BALCONY" class="scene-screen">
+      <div class="palace-chamber">
+        <span class="chapter-ribbon">Scene VII • The Moonlit Balcony Overlooking the Kingdom</span>
+        <h2 class="font-serif" style="margin:8px 0 6px;font-size:25px;color:var(--gold);">May eighteen bring you closer to everything you've ever wished for.</h2>
+        <p class="font-hand" style="margin:0 0 14px;font-size:21px;color:var(--lavender);">Below you rest the railway, palace, garden, lanterns, six constellations, and discovered animal stars.</p>
+
+        <button id="unfoldSkyLetterBtn" type="button" class="storybook-btn">✉ Unfold Descending Parchment Letter</button>
+
+        <!-- Official Day 13 Collectible: Hoodie (🧥) -->
+        <div class="gift-box-card">
+          <span class="chapter-ribbon">Official Chapter XIII Collectible • 05/10</span>
+          <div id="hoodieGiftArt" style="font-size:38px;margin:8px 0 4px;">🎁</div>
+          <p id="hoodieGiftDesc" class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">A celestial gift box rests beside the balcony rail…</p>
+          <button id="openHoodieBoxBtn" type="button" class="storybook-btn">Open Gift Box &amp; Collect Hoodie 🧥</button>
+        </div>
+
+        <!-- Complete Verbatim Hinglish Letter -->
+        <div id="finalLetterWrap" class="balcony-letter-card hidden">
+          <span class="chapter-ribbon">Chapter XIII • Six Days Until Eighteen</span>
+          <h3 class="font-serif" style="margin:6px 0 10px;color:var(--gold);">Chapter XIII — A Sky Full of Wishes</h3>
+          <p class="font-hand" style="margin:0 0 12px;font-size:20px;color:var(--parchment);">15th December, 2026 — Six days until eighteen.</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">Happiest 13th chapter, my pretty little princessss! 😘💖✨️</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">Babyyy, what if, just for tonight, I could borrow the entire sky for you? What if every little star up there could hold something beautiful that I wish for you?</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">I would probably run out of stars before I ran out of wishes for you, hehe. 😝</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">You know, whenever I think about your upcoming birthday, I don't just think about you turning eighteen. I think about all those beautiful things that are still waiting to happen in your life. All those places you haven't visited yet, the songs you haven't discovered, the memories you haven't made, and all those little moments that will someday become your favourite ones. 🦋</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">I wish you a life where you can be as silly, talkative, curious and expressive as you want without ever feeling like you need to make yourself smaller for someone else.</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">I hope you never lose that excitement over the little things, those random giggles, your adorable scoldings, and the happiness you find around your little babies — Tuktuk, Khichdi, Motu, Tinny, Appu and Chikku. 🐾🥹💖</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">And obviously, how could I possibly make an entire universe for Miss Jagriti without putting a little BTS somewhere in its sky? Hehe, purple universe for my purple-loving girl. 💜😝</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">Babuuu, tumhare liye meri wishes sirf tumhari birthday tak limited nhi hain. Hum chahte hain kii tum apni life mein woh sab kuch achieve kro jo tum krna chahti ho, apne saare dreams poore kro, naye naye experiences lo aur khoob saari khushiyan collect kro.</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">Aur haan, kabhi kabhi apne liye bhi utni hi kindness rakhna jitni tum dusron ke liye rakhti ho, samjhii meri princess? 🥹🧿</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">You don't have to have everything figured out just because you're turning eighteen. Take your time, make mistakes, discover new things, change your mind, and become whoever you genuinely wish to be.</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">I would love to see you grow, celebrate your achievements, listen to your endless stories and support you through the ordinary days in between.</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">Tonight, when you look at all those constellations and release your little lanterns into the sky, make a wish for yourself too, babyy. Something that belongs entirely to you. Something your heart genuinely wants. ✨️</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">I hope that someday, when you look back at this little universe, you'll remember how excited I was to celebrate you and this beautiful new chapter of your life.</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">Six more days, meri jaan.</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">Six more little chapters of surprises, wishes and celebrations before your special day. 💌</p>
+          <p class="font-hand" style="margin:0 0 10px;font-size:21px;color:var(--parchment);">I love youuu so muchhh, Miss Jagriti! 😘💖🦋</p>
+          <p class="font-hand" style="margin:0 0 12px;font-size:21px;color:var(--parchment);">May the universe be gentle with your heart, and may your dreams always find a sky of their own.</p>
+
+          <button id="secretSigBtn" type="button" class="sig-five-tap-btn" aria-label="Signature — Devanshu ♡">— Devanshu ♡</button>
+          <div id="secretSigNote" class="secret-sig-reveal">
+            “Even after writing eighteen letters, I think I'll still have a thousand little things left to tell you. 💌”
+          </div>
+          <div style="margin-top:14px;">
+            <button id="safeReplayBtn" type="button" class="ghost-btn">↺ Replay Journey (Keep Memories)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- CELESTIAL TRAVEL JOURNAL OVERLAY (4 PAGES)                            -->
+  <!-- ===================================================================== -->
+  <div id="journalBackdrop" class="journal-backdrop" role="dialog" aria-modal="true" aria-label="Celestial Travel Journal">
+    <div class="journal-book">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 class="font-serif" style="margin:0;font-size:20px;">📖 Celestial Travel Journal</h3>
+        <button id="closeJournalBtn" type="button" class="ghost-btn" style="color:#3B2B1A;border-color:#8A6828;background:rgba(255,250,240,0.65);">✕ Close</button>
+      </div>
+      <div class="journal-tabs">
+        <button type="button" class="journal-tab active" data-jpage="1">1 • Map</button>
+        <button type="button" class="journal-tab" data-jpage="2">2 • Atlas</button>
+        <button type="button" class="journal-tab" data-jpage="3">3 • Babies</button>
+        <button type="button" class="journal-tab" data-jpage="4">4 • Memories</button>
+      </div>
+      <div id="journalPage1" class="journal-page active"></div>
+      <div id="journalPage2" class="journal-page"></div>
+      <div id="journalPage3" class="journal-page"></div>
+      <div id="journalPage4" class="journal-page"></div>
+    </div>
+  </div>
+
+  <!-- STORY / DISCOVERY MODAL -->
+  <div id="storyModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="storyModalIcon" style="font-size:34px;margin-bottom:6px;">✨</div>
+      <h3 id="storyModalTitle" class="font-serif" style="margin:0 0 8px;color:var(--gold);font-size:22px;"></h3>
+      <p id="storyModalBody" class="font-hand" style="margin:0 0 16px;font-size:21px;line-height:1.45;color:var(--parchment);white-space:pre-line;"></p>
+      <button type="button" class="storybook-btn" data-close-modal="1">Keep Exploring ✦</button>
+    </div>
+  </div>
+
+  <div id="kingdomToast" class="kingdom-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      if (window.__day13KingdomInit) return;
+      window.__day13KingdomInit = true;
+
+      const DAY_NUM = 13;
+      const STATE_KEY = 'bday18_day13_kingdom_v1';
+      const THEME_KEY = 'bday18_day13_night_v1';
+      const SCENE_FLOW = [
+        'INVITATION',
+        'MIDNIGHT_EXPRESS',
+        'PALACE_OF_STARS',
+        'CELESTIAL_SKY',
+        'GARDEN_OF_LITTLE_SOULS',
+        'PHOTO_BOOTH',
+        'ISLAND_OF_WISHES',
+        'MOONLIT_BALCONY'
+      ];
+      const CHAPTER_STATES = [
+        'ENVELOPE',
+        'INVITATION',
+        'TRAIN_BOARDING',
+        'MIDNIGHT_EXPRESS',
+        'KINGDOM_ARRIVAL',
+        'PALACE_OF_STARS',
+        'CELESTIAL_SKY',
+        'GARDEN_OF_LITTLE_SOULS',
+        'PHOTO_BOOTH',
+        'ISLAND_OF_WISHES',
+        'MOONLIT_BALCONY',
+        'LETTER_REVEAL',
+        'CHAPTER_COMPLETE'
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const on = (el, ev, fn) => {
+        const node = typeof el === 'string' ? $(el) : el;
+        if (node) node.addEventListener(ev, fn);
+      };
+      const setText = (id, txt) => {
+        const el = $(id);
+        if (el) el.textContent = txt;
+      };
+      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      function readJson(k, fb) {
+        try {
+          const raw = localStorage.getItem(k);
+          return raw ? JSON.parse(raw) : fb;
+        } catch (_) { return fb; }
+      }
+      function writeJson(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (_) { return false; }
+      }
+
+      const EASTER_EGGS = [
+        { id: 'railway-ticket', label: 'Midnight Express Ticket' },
+        { id: 'luggage-secret', label: 'Luggage Compartment Note' },
+        { id: 'postal-mailbox', label: 'Celestial Postal Compartment' },
+        { id: 'spider-jagriti', label: 'Spider-Jagriti Cameo' },
+        { id: 'astronomer-diary', label: "Astronomer's Journal (Diary)" },
+        { id: 'constellation-sky', label: 'Living Constellation Sky (6/6)' },
+        { id: 'little-universe', label: 'Her Little Universe (6 Babies)' },
+        { id: 'lavender-comet', label: 'Rare Lavender Comet' },
+        { id: 'secret-signature', label: 'Secret Signature (5 Taps)' },
+        { id: 'celestial-heartbeat', label: 'Celestial Heartbeat Crystal' },
+        { id: 'day13-hoodie', label: 'Day 13 Hoodie Collectible' }
+      ];
+
+      const defaultState = {
+        chapterState: 'ENVELOPE',
+        scene: 'INVITATION',
+        completedScenes: ['INVITATION'],
+        envelopeOpened: false,
+        ticketCollected: false,
+        orreryRings: ['', '', ''],
+        orrerySolved: false,
+        roofOpened: false,
+        diarySaved: false,
+        constellations: [],
+        constProgress: {},
+        babies: [],
+        wishes: [],
+        savedPhotos: [],
+        sigFound: false,
+        heartbeatFound: false,
+        hoodieCollected: false,
+        letterUnfolded: false,
+        chapterComplete: false,
+        eggs: []
+      };
+
+      const rawSaved = readJson(STATE_KEY, {});
+      const state = Object.assign({}, defaultState, rawSaved && typeof rawSaved === 'object' ? rawSaved : {});
+      if (!SCENE_FLOW.includes(state.scene)) state.scene = 'INVITATION';
+      state.completedScenes = Array.isArray(state.completedScenes) ? state.completedScenes.filter((s) => SCENE_FLOW.includes(s)) : ['INVITATION'];
+      state.orreryRings = Array.isArray(state.orreryRings) && state.orreryRings.length === 3 ? state.orreryRings.map((x) => String(x || '')) : ['', '', ''];
+      state.constellations = Array.isArray(state.constellations) ? Array.from(new Set(state.constellations)) : [];
+      state.constProgress = state.constProgress && typeof state.constProgress === 'object' ? state.constProgress : {};
+      state.babies = Array.isArray(state.babies) ? Array.from(new Set(state.babies)) : [];
+      state.wishes = Array.isArray(state.wishes) ? state.wishes : [];
+      state.savedPhotos = Array.isArray(state.savedPhotos) ? state.savedPhotos : [];
+      state.eggs = Array.isArray(state.eggs) ? Array.from(new Set(state.eggs.filter((x) => EASTER_EGGS.some((e) => e.id === x)))) : [];
+
+      function saveState() {
+        writeJson(STATE_KEY, state);
+      }
+
+      function setChapterState(nextState) {
+        if (CHAPTER_STATES.includes(nextState)) {
+          state.chapterState = nextState;
+          saveState();
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg, ms) {
+        const el = $('kingdomToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), ms || 3000);
+      }
+
+      function openStoryModal(icon, title, body) {
+        setText('storyModalIcon', icon || '✨');
+        setText('storyModalTitle', title || '');
+        setText('storyModalBody', body || '');
+        const m = $('storyModal');
+        if (m) m.classList.add('open');
+      }
+
+      function closeModals() {
+        document.querySelectorAll('.modal-backdrop.open, .journal-backdrop.open').forEach((m) => m.classList.remove('open'));
+      }
+
+      document.querySelectorAll('[data-close-modal="1"]').forEach((b) => on(b, 'click', closeModals));
+      document.querySelectorAll('.modal-backdrop').forEach((m) => on(m, 'click', (e) => { if (e.target === m) closeModals(); }));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModals(); });
+
+      // Guard relative "../index.html" links inside standalone sandboxed/blob previews
+      document.querySelectorAll('[data-return-link="1"]').forEach((a) => {
+        on(a, 'click', (e) => {
+          try {
+            const p = window.location.protocol;
+            if (p === 'about:' || p === 'blob:' || p === 'data:' || window.location.href === 'about:srcdoc') {
+              e.preventDefault();
+              showToast('On GitHub Pages, this returns to 18 Chapters Until 18 ✨', 2600);
+            }
+          } catch (_) { e.preventDefault(); }
+        });
+      });
+
+      const SFX = (() => {
+        let actx = null;
+        let trainIv = null;
+        let trainStep = 0;
+        let trainMuted = false;
+
+        function ensure() {
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            if (!actx) actx = new AC();
+            if (actx.state === 'suspended') actx.resume();
+            return actx;
+          } catch (_) { return null; }
+        }
+        function tone(freq, dur, vol, type, delay) {
+          const c = ensure();
+          if (!c) return;
+          try {
+            const t = c.currentTime + (delay || 0);
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = type || 'sine';
+            o.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(vol || 0.04, t + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(g); g.connect(c.destination);
+            o.start(t); o.stop(t + dur + 0.04);
+          } catch (_) {}
+        }
+        function chugPulse(accent) {
+          const c = ensure();
+          if (!c) return;
+          try {
+            const t = c.currentTime;
+            // Soft filtered steam "chug" burst
+            const dur = accent ? 0.14 : 0.1;
+            const len = Math.max(64, Math.floor(c.sampleRate * dur));
+            const buf = c.createBuffer(1, len, c.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.55));
+            }
+            const src = c.createBufferSource();
+            src.buffer = buf;
+            const flt = c.createBiquadFilter();
+            flt.type = 'bandpass';
+            flt.frequency.value = accent ? 520 : 680;
+            flt.Q.value = 1.6;
+            const g = c.createGain();
+            g.gain.setValueAtTime(accent ? 0.048 : 0.032, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            src.connect(flt); flt.connect(g); g.connect(c.destination);
+            src.start(t);
+
+            // Gentle low rail-joint thump on accented beat
+            if (accent) {
+              const o = c.createOscillator();
+              const og = c.createGain();
+              o.type = 'sine';
+              o.frequency.setValueAtTime(92, t);
+              o.frequency.exponentialRampToValueAtTime(48, t + 0.11);
+              og.gain.setValueAtTime(0.055, t);
+              og.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+              o.connect(og); og.connect(c.destination);
+              o.start(t); o.stop(t + 0.13);
+            }
+          } catch (_) {}
+        }
+        function startTrainSound() {
+          if (trainIv || trainMuted || reducedMotion || document.hidden) return;
+          trainStep = 0;
+          // Rhythmic 4-beat "chug-chug-chug-chug" cadence
+          trainIv = setInterval(() => {
+            if (trainMuted || document.hidden) return;
+            const beat = trainStep % 4;
+            chugPulse(beat === 0 || beat === 2);
+            trainStep++;
+          }, 260);
+        }
+        function stopTrainSound() {
+          if (trainIv) {
+            clearInterval(trainIv);
+            trainIv = null;
+          }
+        }
+        function toggleTrainMute() {
+          trainMuted = !trainMuted;
+          if (trainMuted) stopTrainSound();
+          else if (state.scene === 'MIDNIGHT_EXPRESS') startTrainSound();
+          return !trainMuted;
+        }
+        return {
+          chime: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.55, 0.04, 'triangle', i * 0.07)),
+          bell: () => { tone(880, 0.65, 0.05, 'sine', 0); tone(1318.5, 0.75, 0.04, 'sine', 0.14); },
+          whistle: () => {
+            tone(587.33, 0.55, 0.045, 'triangle', 0);
+            tone(739.99, 0.55, 0.04, 'triangle', 0);
+            tone(587.33, 0.75, 0.045, 'triangle', 0.42);
+            tone(880.00, 0.75, 0.038, 'triangle', 0.42);
+          },
+          page: () => tone(620, 0.07, 0.025, 'triangle', 0),
+          lubDub: () => { tone(76, 0.15, 0.18, 'sine', 0); tone(90, 0.17, 0.14, 'sine', 0.18); },
+          startTrainSound,
+          stopTrainSound,
+          toggleTrainMute
+        };
+      })();
+
+      function syncEggBadge() {
+        setText('eggCountTxt', `${state.eggs.length}/${EASTER_EGGS.length}`);
+      }
+
+      function recordEgg(id) {
+        if (!EASTER_EGGS.some((e) => e.id === id) || state.eggs.includes(id)) return false;
+        state.eggs.push(id);
+        saveState();
+        syncEggBadge();
+        try {
+          if (window.MemoryBox && typeof window.MemoryBox.saveEgg === 'function') {
+            window.MemoryBox.saveEgg(DAY_NUM, id);
+          }
+        } catch (_) {}
+        return true;
+      }
+
+      function stopCameraStream() {
+        try {
+          const vid = $('boothVideo');
+          if (vid && vid.srcObject) {
+            vid.srcObject.getTracks().forEach((tr) => tr.stop());
+            vid.srcObject = null;
+          }
+        } catch (_) {}
+      }
+
+      // =====================================================================
+      // 3. SEQUENTIAL ADVENTURE NAVIGATION & CINEMATIC TRANSITIONS
+      // =====================================================================
+      let transitionBusy = false;
+      function transitionToScene(targetScene, narrationText, durationMs, midState) {
+        if (!SCENE_FLOW.includes(targetScene)) targetScene = 'INVITATION';
+        if (targetScene !== 'PHOTO_BOOTH') stopCameraStream();
+        if (targetScene === 'MIDNIGHT_EXPRESS') SFX.startTrainSound();
+        else SFX.stopTrainSound();
+
+        const applyScene = () => {
+          state.scene = targetScene;
+          if (!state.completedScenes.includes(targetScene)) state.completedScenes.push(targetScene);
+          setChapterState(
+            targetScene === 'INVITATION' ? (state.ticketCollected ? 'INVITATION' : 'ENVELOPE') :
+            (targetScene === 'MOONLIT_BALCONY' && state.letterUnfolded ? (state.chapterComplete ? 'CHAPTER_COMPLETE' : 'LETTER_REVEAL') : targetScene)
+          );
+          document.querySelectorAll('.scene-screen').forEach((s) => s.classList.remove('active', 'visible'));
+          const el = $('scene-' + targetScene);
+          if (el) {
+            el.classList.add('active');
+            requestAnimationFrame(() => el.classList.add('visible'));
+          }
+          const idx = SCENE_FLOW.indexOf(targetScene);
+          const backBtn = $('sceneBackBtn');
+          if (backBtn) backBtn.classList.toggle('hidden', idx <= 0);
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
+        };
+
+        if (!narrationText || reducedMotion || transitionBusy) {
+          applyScene();
+          return;
+        }
+        transitionBusy = true;
+        if (midState) setChapterState(midState);
+        const curtain = $('cinematicCurtain');
+        setText('curtainNarration', narrationText);
+        if (curtain) curtain.classList.add('active');
+        setTimeout(() => {
+          applyScene();
+          setTimeout(() => {
+            if (curtain) curtain.classList.remove('active');
+            transitionBusy = false;
+          }, 380);
+        }, durationMs || 1400);
+      }
+
+      on('sceneBackBtn', 'click', () => {
+        const idx = SCENE_FLOW.indexOf(state.scene);
+        if (idx > 0) {
+          SFX.page();
+          transitionToScene(SCENE_FLOW[idx - 1]);
+        }
+      });
+
+      // =====================================================================
+      // 4. NIGHT MODE & CONTINUOUS VINYL MUSIC PLAYER (./msc_13.mp3)
+      // =====================================================================
+      if (readJson(THEME_KEY, false)) {
+        document.body.classList.add('night-mode');
+        setText('nightBtn', '☀️');
+      }
+      on('nightBtn', 'click', () => {
+        const isNight = document.body.classList.toggle('night-mode');
+        setText('nightBtn', isNight ? '☀️' : '🌙');
+        writeJson(THEME_KEY, isNight);
+      });
+
+      const vinylAudio = $('vinylAudio');
+      let vinylPlaying = false;
+      let vinylFallbackUsed = false;
+
+      function syncVinylUI() {
+        const pill = $('vinylPill');
+        if (pill) pill.classList.toggle('playing', vinylPlaying);
+        setText('vinylToggleBtn', vinylPlaying ? '⏸' : '▶');
+      }
+
+      if (vinylAudio) {
+        vinylAudio.addEventListener('error', () => {
+          if (!vinylFallbackUsed) {
+            vinylFallbackUsed = true;
+            vinylAudio.src = './music.mp3';
+            if (vinylPlaying) vinylAudio.play().catch(() => {});
+          }
+        });
+      }
+
+      on('vinylToggleBtn', 'click', () => {
+        if (!vinylAudio) return;
+        if (vinylPlaying) {
+          vinylPlaying = false;
+          syncVinylUI();
+          try { vinylAudio.pause(); } catch (_) {}
+        } else {
+          vinylPlaying = true;
+          syncVinylUI();
+          try {
+            vinylAudio.volume = 0.72;
+            vinylAudio.play().catch(() => {});
+          } catch (_) {}
+        }
+      });
+
+      on('vinylMuteBtn', 'click', (e) => {
+        e.stopPropagation();
+        if (!vinylAudio) return;
+        vinylAudio.muted = !vinylAudio.muted;
+        setText('vinylMuteBtn', vinylAudio.muted ? '🔇' : '🔊');
+      });
+
+      // =====================================================================
+      // 5. SCENE 1 — ENVELOPE OPENING & MIDNIGHT EXPRESS TICKET
+      // =====================================================================
+      function syncInvitationUI() {
+        const flap = $('envelopeFlap');
+        const seal = $('openEnvelopeBtn');
+        const ticket = $('railwayTicketCard');
+        if (state.envelopeOpened && flap) flap.classList.add('opened');
+        if (state.envelopeOpened && seal) seal.classList.add('broken');
+        if (state.envelopeOpened && ticket) ticket.classList.add('revealed');
+      }
+      syncInvitationUI();
+
+      on('openEnvelopeBtn', 'click', () => {
+        SFX.page();
+        state.envelopeOpened = true;
+        setChapterState(state.ticketCollected ? 'INVITATION' : 'ENVELOPE');
+        syncInvitationUI();
+        if (!state.ticketCollected) {
+          state.ticketCollected = true;
+          setChapterState('INVITATION');
+          recordEgg('railway-ticket');
+          try {
+            if (window.MemoryBox && typeof window.MemoryBox.savePass === 'function') {
+              window.MemoryBox.savePass(DAY_NUM, 'Midnight Express Ticket • Admission No. 013');
+            }
+          } catch (_) {}
+        }
+      });
+
+      on('inspectTicketBtn', 'click', () => {
+        SFX.chime();
+        const t = $('railwayTicketCard');
+        if (t) t.classList.toggle('inspected');
+      });
+
+      on('boardExpressBtn', 'click', () => {
+        SFX.whistle();
+        transitionToScene(
+          'MIDNIGHT_EXPRESS',
+          'Drifting through lavender clouds… golden station lanterns illuminate as The Midnight Express arrives.',
+          1600,
+          'TRAIN_BOARDING'
+        );
+      });
+
+      on('toggleTrainChugBtn', 'click', () => {
+        const active = SFX.toggleTrainMute();
+        setText('toggleTrainChugBtn', active ? '🚂 Train Sound: ON' : '🚂 Train Sound: OFF');
+      });
+
+      // =====================================================================
+      // 6. SCENE 2 — THE MIDNIGHT EXPRESS CARRIAGE
+      // =====================================================================
+      on('toggleCurtainBtn', 'click', () => {
+        SFX.page();
+        const c = $('carriageCurtain');
+        if (!c) return;
+        const opened = c.classList.toggle('curtains-open');
+        const btn = $('toggleCurtainBtn');
+        if (btn) {
+          const span = btn.querySelector('span:nth-child(2)');
+          if (span) span.textContent = opened ? 'Close Velvet Curtains' : 'Open Velvet Curtains';
+        }
+        if (opened) showToast('Moonlit peaks and lavender clouds glide past your window ✨', 2600);
+      });
+
+      on('carriageMagnifyBtn', 'click', () => {
+        SFX.chime();
+        openStoryModal(
+          '🔍',
+          'Magnifying Glass Inspection',
+          '“Under the golden lens, faint starlight ink shimmers across Ticket No. 013:\n\n☾ Outer Ring: Crescent Moon\n✧ Middle Ring: Star\n☉ Inner Ring: Sun\n\nKeep these three symbols ready for the Palace Orrery!” ✨'
+        );
+      });
+
+      on('openLuggageBtn', 'click', () => {
+        SFX.chime();
+        recordEgg('luggage-secret');
+        openStoryModal('🧳', 'Secret Luggage Note', '“Packed inside every trunk: warm hoodies, late-night laughs, and six whole days until eighteen.” ✨');
+      });
+
+      on('openPostalBtn', 'click', () => {
+        SFX.chime();
+        recordEgg('postal-mailbox');
+        openStoryModal('💌', 'Celestial Postal Compartment', 'Special celestial delivery for Miss Jagriti: unlimited wishes and a little extra happiness. 💌');
+      });
+
+      on('findSpiderBtn', 'click', () => {
+        SFX.chime();
+        recordEgg('spider-jagriti');
+        openStoryModal('🕷️', 'Stowaway Spider-Jagriti!', '“Even in a magical midnight train, I’m hanging upside down supervising the snacks! 😝🕸️”');
+      });
+
+      on('arriveKingdomBtn', 'click', () => {
+        SFX.bell();
+        transitionToScene(
+          'PALACE_OF_STARS',
+          'The train slows beside the starlit platform… the grand doors of The Palace of Stars swing open.',
+          1500,
+          'KINGDOM_ARRIVAL'
+        );
+      });
+
+      // =====================================================================
+      // 7. SCENE 3 — PALACE OF STARS ORRERY, ROOF OPENING & HIDDEN DIARY
+      // =====================================================================
+      function syncOrreryUI() {
+        document.querySelectorAll('.orrery-choices[data-ring]').forEach((group) => {
+          const idx = Number(group.dataset.ring);
+          const chosen = state.orreryRings[idx] || '';
+          group.querySelectorAll('.symbol-choice-btn').forEach((b) => {
+            b.classList.toggle('selected', b.dataset.sym === chosen);
+          });
+        });
+        const dome = $('palaceDomeRoof');
+        if (dome && (state.orrerySolved || state.roofOpened)) {
+          dome.classList.add('opened');
+          dome.textContent = '✨ Palace Dome Roof Open — Starlight Pours Through ☾ • ✧ • ☉';
+        }
+      }
+      syncOrreryUI();
+
+      document.querySelectorAll('.orrery-choices[data-ring] .symbol-choice-btn').forEach((btn) => {
+        on(btn, 'click', () => {
+          const group = btn.closest('.orrery-choices[data-ring]');
+          if (!group) return;
+          const idx = Number(group.dataset.ring);
+          SFX.page();
+          state.orreryRings[idx] = btn.dataset.sym;
+          saveState();
+          setText('orreryFeedbackTxt', '');
+          syncOrreryUI();
+        });
+      });
+
+      function openPalaceRoofToSky() {
+        SFX.chime();
+        state.orrerySolved = true;
+        state.roofOpened = true;
+        saveState();
+        syncOrreryUI();
+        setTimeout(() => {
+          transitionToScene('CELESTIAL_SKY', 'The grand dome parts above you… tilting upward into an endless night sky.', 1500);
+        }, 520);
+      }
+
+      on('alignOrreryBtn', 'click', () => {
+        const [r0, r1, r2] = state.orreryRings;
+        if (r0 === '☾' && r1 === '✧' && r2 === '☉') {
+          openPalaceRoofToSky();
+        } else {
+          SFX.page();
+          setText('orreryFeedbackTxt', 'Check your admission pass (☾ ✧ ☉): Outer = Crescent Moon ☾, Middle = Star ✧, Inner = Sun ☉.');
+        }
+      });
+
+      on('orreryHintBtn', 'click', () => {
+        SFX.page();
+        setText('orreryFeedbackTxt', 'Hint: Reopen your Admission Pass in the Journal — align Outer: ☾, Middle: ✧, Inner: ☉.');
+      });
+
+      on('skipOrreryBtn', 'click', openPalaceRoofToSky);
+
+      on('openAstronomerDiaryBtn', 'click', () => {
+        SFX.chime();
+        state.diarySaved = true;
+        saveState();
+        recordEgg('astronomer-diary');
+        try {
+          if (window.MemoryBox && typeof window.MemoryBox.saveDiary === 'function') {
+            window.MemoryBox.saveDiary(DAY_NUM, 'Note to self: Never stop noticing the little things that make her happy.');
+          }
+        } catch (_) {}
+        openStoryModal('📖', "Astronomer's Journal", '“Note to self: Never stop noticing the little things that make her happy.”\n\nSaved to your Memory Box diary! ✨');
+      });
+
+      // =====================================================================
+      // 8. FULL-SCREEN CONSTELLATION SKY (6 RECOGNIZABLE CONSTELLATIONS)
+      // =====================================================================
+      const skyCanvas = $('skyCanvas');
+      const skyCtx = skyCanvas ? skyCanvas.getContext('2d') : null;
+      let SW = window.innerWidth, SH = window.innerHeight;
+      const bgStars = Array.from({ length: 140 }, () => ({
+        x: Math.random() * 1600,
+        y: Math.random() * 1000,
+        r: 0.7 + Math.random() * 1.8,
+        ph: Math.random() * Math.PI * 2
+      }));
+
+      function resizeSky() {
+        SW = window.innerWidth;
+        SH = window.innerHeight;
+        if (skyCanvas) { skyCanvas.width = SW; skyCanvas.height = SH; }
+      }
+      resizeSky();
+      window.addEventListener('resize', resizeSky);
+
+      function renderSkyLoop() {
+        if (skyCtx && !document.hidden) {
+          skyCtx.clearRect(0, 0, SW, SH);
+          bgStars.forEach((s) => {
+            s.ph += 0.025;
+            skyCtx.globalAlpha = 0.35 + (Math.sin(s.ph) + 1) * 0.32;
+            skyCtx.fillStyle = '#FFF5E0';
+            skyCtx.beginPath();
+            skyCtx.arc(s.x % SW, s.y % SH, s.r, 0, Math.PI * 2);
+            skyCtx.fill();
+          });
+          skyCtx.globalAlpha = 1;
+        }
+        requestAnimationFrame(renderSkyLoop);
+      }
+      requestAnimationFrame(renderSkyLoop);
+
+      // Sky Drag-to-Pan & Reset Controls
+      const skyViewport = $('skyViewport');
+      const skyWorld = $('skyWorld');
+      let skyPanX = 0, skyPanY = 0, skyDragging = false, skyStartX = 0, skyStartY = 0;
+
+      if (skyViewport && skyWorld) {
+        skyViewport.addEventListener('pointerdown', (e) => {
+          if (activeDrawingConstId) return;
+          if (e.target && e.target.closest && e.target.closest('[data-const-id]')) return;
+          skyDragging = true;
+          skyStartX = e.clientX - skyPanX;
+          skyStartY = e.clientY - skyPanY;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!skyDragging || activeDrawingConstId) return;
+          skyPanX = Math.max(-70, Math.min(70, e.clientX - skyStartX));
+          skyPanY = Math.max(-45, Math.min(45, e.clientY - skyStartY));
+          skyWorld.style.transform = `translate(${skyPanX}px, ${skyPanY}px)`;
+        });
+        window.addEventListener('pointerup', () => { skyDragging = false; });
+        window.addEventListener('pointercancel', () => { skyDragging = false; });
+      }
+
+      on('skyResetPanBtn', 'click', () => {
+        skyPanX = 0;
+        skyPanY = 0;
+        if (skyWorld) skyWorld.style.transform = 'translate(0px, 0px)';
+      });
+
+      // 6 Distinct, Recognizable Silhouettes (BTS Logo, Classic Heart, Kitten with Ears & Whiskers, 4-Wing Butterfly, 3-Spire Crown, 4-Toe Paw)
+      const CONSTELLATIONS = [
+        {
+          id: 'bts', name: 'BTS Logo', color: '#C8A2FF',
+          msg: 'Even this universe borahaes you. 💜',
+          // Iconic BTS two-trapezoid doors facing inward
+          stars: [
+            [114, 72], [142, 88], [142, 138], [114, 156], // Left door (0..3)
+            [184, 72], [156, 88], [156, 138], [184, 156]  // Right door (4..7)
+          ],
+          lines: [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4]]
+        },
+        {
+          id: 'heart', name: 'Starlit Heart', color: '#F2A7C6',
+          msg: 'A sky full of wishes held inside one heart. 💖',
+          stars: [
+            [340, 102], [322, 82], [298, 96], [306, 126],
+            [340, 156], [374, 126], [382, 96], [358, 82]
+          ],
+          lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0]]
+        },
+        {
+          id: 'kitten', name: 'Appu & Chikku Kitten', color: '#E8C98B',
+          msg: 'Two little ears & whiskers watching over the night sky. 🐱',
+          stars: [
+            [506, 114], [514, 80], [532, 100], [552, 100],
+            [570, 80], [578, 114], [568, 142], [542, 150],
+            [516, 142], [492, 124], [592, 124]
+          ],
+          lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 0], [0, 9], [5, 10]]
+        },
+        {
+          id: 'butterfly', name: 'Celestial Butterfly', color: '#B9A2EA',
+          msg: 'Four delicate wings woven from lavender stardust. 🦋',
+          stars: [
+            [150, 232], [150, 286],             // Body top & bottom (0, 1)
+            [102, 214], [96, 252],              // Upper-left wing (2, 3)
+            [110, 298], [134, 304],             // Lower-left wing (4, 5)
+            [198, 214], [204, 252],             // Upper-right wing (6, 7)
+            [190, 298], [166, 304]              // Lower-right wing (8, 9)
+          ],
+          lines: [[0, 1], [0, 2], [2, 3], [3, 1], [1, 4], [4, 5], [5, 1], [0, 6], [6, 7], [7, 1], [1, 8], [8, 9], [9, 1]]
+        },
+        {
+          id: 'crown', name: "Princess Jagriti's Crown", color: '#E8C98B',
+          msg: 'Six more days until your eighteenth crown shines brightest. 👑',
+          stars: [
+            [298, 288], [292, 240], [318, 262], [340, 226],
+            [362, 262], [388, 240], [382, 288]
+          ],
+          lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0]]
+        },
+        {
+          id: 'paw', name: 'Six Little Souls Paw', color: '#F5E9D8',
+          msg: 'Six little souls, six little stars, and a heart big enough for them all. 🐾💜',
+          stars: [
+            [542, 264], [524, 284], [542, 294], [560, 284], // Main heart-like pad (0..3)
+            [510, 246], [530, 228], [554, 228], [574, 246]  // 4 soft toe beans (4..7)
+          ],
+          lines: [[0, 1], [1, 2], [2, 3], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0]]
+        }
+      ];
+
+      let activeDrawingConstId = null;
+
+      function completeConstellation(cId) {
+        const cObj = CONSTELLATIONS.find((c) => c.id === cId);
+        if (!cObj) return;
+        SFX.chime();
+        state.constProgress[cId] = cObj.stars.map((_, i) => i);
+        if (!state.constellations.includes(cId)) state.constellations.push(cId);
+        saveState();
+        if (state.constellations.length >= 6) recordEgg('constellation-sky');
+        renderConstellations();
+        showToast(`${cObj.name}: ${cObj.msg}`, 3400);
+      }
+
+      function advanceConstellationStar(cId, starIdx) {
+        const cObj = CONSTELLATIONS.find((c) => c.id === cId);
+        if (!cObj) return;
+        if (state.constellations.includes(cId)) {
+          showToast(`${cObj.name}: ${cObj.msg}`, 2800);
+          return;
+        }
+        const traced = Array.isArray(state.constProgress[cId]) ? state.constProgress[cId].slice() : [];
+        if (traced.includes(starIdx)) return;
+
+        // Easy free-order connection: any untraced star in this constellation connects immediately!
+        traced.push(starIdx);
+        state.constProgress[cId] = traced;
+        saveState();
+        SFX.page();
+
+        if (traced.length >= cObj.stars.length) {
+          completeConstellation(cId);
+        } else {
+          renderConstellations();
+          showToast(`${cObj.name}: ${traced.length}/${cObj.stars.length} stars lit ✨`, 1500);
+        }
+      }
+
+      function renderConstellations() {
+        const svg = $('constellationSvg');
+        if (!svg) return;
+        setText('constCountTxt', String(state.constellations.length));
+        svg.innerHTML = CONSTELLATIONS.map((c) => {
+          const done = state.constellations.includes(c.id);
+          const tracedArr = done
+            ? c.stars.map((_, idx) => idx)
+            : (Array.isArray(state.constProgress[c.id]) ? state.constProgress[c.id] : []);
+          const nextSuggestedIdx = done ? -1 : c.stars.findIndex((_, idx) => !tracedArr.includes(idx));
+
+          // Always show faint dotted star-map blueprint lines so she can easily see the shape!
+          const linesSvg = c.lines.map(([a, b]) => {
+            const p1 = c.stars[a], p2 = c.stars[b];
+            const litEdge = done || (tracedArr.includes(a) && tracedArr.includes(b));
+            return `<line class="const-line ${litEdge && !done ? 'active-trace' : ''}" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" />`;
+          }).join('');
+
+          const starsSvg = c.stars.map(([sx, sy], si) => {
+            const isTraced = done || tracedArr.includes(si);
+            const isNext = !done && si === nextSuggestedIdx;
+            return (
+              `<g class="const-star-node ${isTraced ? 'traced' : ''}" data-const-id="${c.id}" data-star-idx="${si}">` +
+                `<circle cx="${sx}" cy="${sy}" r="24" fill="rgba(255,255,255,0.001)" />` +
+                (isNext ? `<circle class="next-halo" cx="${sx}" cy="${sy}" r="11" />` : '') +
+                `<circle class="star-core" cx="${sx}" cy="${sy}" r="${done ? 5.2 : (isTraced ? 4.6 : 4)}" fill="${done ? c.color : '#FFF5E0'}" />` +
+              `</g>`
+            );
+          }).join('');
+          const labelPt = c.stars[0];
+          return (
+            `<g class="const-group ${c.id} ${done ? 'completed' : ''}">` +
+              linesSvg + starsSvg +
+              `<text class="const-label" x="${labelPt[0]}" y="${labelPt[1] - 16}">${c.name}</text>` +
+            `</g>`
+          );
+        }).join('');
+
+        // Support tapping, mouse hover-drag, and mobile touch-drag across stars
+        svg.querySelectorAll('[data-const-id]').forEach((node) => {
+          node.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            skyDragging = false;
+            try {
+              if (e.target && e.target.hasPointerCapture && e.target.hasPointerCapture(e.pointerId)) {
+                e.target.releasePointerCapture(e.pointerId);
+              }
+            } catch (_) {}
+            activeDrawingConstId = node.dataset.constId;
+            advanceConstellationStar(node.dataset.constId, Number(node.dataset.starIdx));
+          });
+          node.addEventListener('pointerenter', () => {
+            if (activeDrawingConstId && activeDrawingConstId === node.dataset.constId) {
+              advanceConstellationStar(node.dataset.constId, Number(node.dataset.starIdx));
+            }
+          });
+        });
+      }
+      renderConstellations();
+
+      function checkConstellationPointHit(clientX, clientY) {
+        if (!activeDrawingConstId) return;
+        const svg = $('constellationSvg');
+        const cObj = CONSTELLATIONS.find((c) => c.id === activeDrawingConstId);
+        if (!svg || !cObj) return;
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const vx = ((clientX - rect.left) / rect.width) * 680;
+        const vy = ((clientY - rect.top) / rect.height) * 380;
+        cObj.stars.forEach(([sx, sy], idx) => {
+          if (Math.hypot(vx - sx, vy - sy) <= 28) {
+            advanceConstellationStar(cObj.id, idx);
+          }
+        });
+      }
+
+      if (skyViewport) {
+        skyViewport.addEventListener('pointermove', (e) => {
+          if (!activeDrawingConstId) return;
+          checkConstellationPointHit(e.clientX, e.clientY);
+        });
+        skyViewport.addEventListener('touchmove', (e) => {
+          if (!activeDrawingConstId || !e.touches || !e.touches[0]) return;
+          checkConstellationPointHit(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        window.addEventListener('pointerup', () => { activeDrawingConstId = null; });
+        window.addEventListener('pointercancel', () => { activeDrawingConstId = null; });
+        window.addEventListener('touchend', () => { activeDrawingConstId = null; });
+      }
+      renderConstellations();
+
+      if (skyViewport) {
+        skyViewport.addEventListener('pointermove', (e) => {
+          if (!activeDrawingConstId) return;
+          const el = document.elementFromPoint(e.clientX, e.clientY);
+          const starNode = el && el.closest ? el.closest('[data-const-id]') : null;
+          if (starNode && starNode.dataset.constId === activeDrawingConstId) {
+            advanceConstellationStar(starNode.dataset.constId, Number(starNode.dataset.starIdx));
+          }
+        });
+        window.addEventListener('pointerup', () => { activeDrawingConstId = null; });
+        window.addEventListener('pointercancel', () => { activeDrawingConstId = null; });
+      }
+
+      on('skyHintBtn', 'click', () => {
+        const next = CONSTELLATIONS.find((c) => !state.constellations.includes(c.id));
+        if (next) {
+          const tracedArr = Array.isArray(state.constProgress[next.id]) ? state.constProgress[next.id] : [];
+          const nextIdx = next.stars.findIndex((_, idx) => !tracedArr.includes(idx));
+          if (nextIdx >= 0) advanceConstellationStar(next.id, nextIdx);
+        } else {
+          showToast('All 6 constellations are glowing in the sky! ✨💜', 2800);
+        }
+      });
+
+      on('toGardenBtn', 'click', () => {
+        transitionToScene('GARDEN_OF_LITTLE_SOULS', 'Following a glowing garden path into The Garden of Little Souls…', 1400);
+      });
+
+      // =====================================================================
+      // 9. SCENE 4 — GARDEN OF LITTLE SOULS (6 BABY DISCOVERIES)
+      // =====================================================================
+      function syncGardenBabies() {
+        setText('babyCountTxt', String(state.babies.length));
+        document.querySelectorAll('[data-baby]').forEach((spot) => {
+          const b = spot.dataset.baby;
+          if (state.babies.includes(b)) spot.classList.add('found');
+        });
+        if (state.babies.length >= 6) {
+          const m = $('allBabiesBanner');
+          if (m) m.classList.remove('hidden');
+        }
+      }
+      syncGardenBabies();
+
+      document.querySelectorAll('[data-baby]').forEach((spot) => {
+        on(spot, 'click', () => {
+          const b = spot.dataset.baby;
+          const label = b.charAt(0).toUpperCase() + b.slice(1);
+          const isKitten = b === 'appu' || b === 'chikku';
+          SFX.chime();
+          spot.classList.add('found');
+          if (!state.babies.includes(b)) {
+            state.babies.push(b);
+            saveState();
+          }
+          syncGardenBabies();
+          if (state.babies.length >= 6) {
+            recordEgg('little-universe');
+            if (!state.constellations.includes('paw')) {
+              state.constellations.push('paw');
+              saveState();
+              renderConstellations();
+            }
+            openStoryModal(
+              '🐾',
+              'Her Little Universe Complete!',
+              'Six little souls, six little stars, and a heart big enough for them all. 🐾💜\n\nSix little stars for your six little babies, and six more days until your special day.'
+            );
+          } else {
+            showToast(`${label}’s star rose into the night sky! ${isKitten ? '🐱✨' : '🐾✨'} (${state.babies.length}/6)`, 2800);
+          }
+        });
+      });
+
+      on('toPhotoBoothBtn', 'click', () => {
+        transitionToScene('PHOTO_BOOTH', 'Stepping past moonlit flowers into The Moonlight Photo Booth…', 1300);
+      });
+
+      // =====================================================================
+      // 10. SCENE 5 — MOONLIGHT PHOTO BOOTH (LOCAL PRIVACY, 5 STYLES, STICKERS)
+      // =====================================================================
+      const BOOTH_STYLES = {
+        polaroid: { name: 'Midnight Polaroid', bg1: '#141A38', bg2: '#29234D', accent: '#F5E9D8' },
+        purple:   { name: 'Purple Universe', bg1: '#231642', bg2: '#5B3E8C', accent: '#D9B8FF' },
+        princess: { name: 'Moonlight Princess', bg1: '#1B2244', bg2: '#4A3566', accent: '#F5D28E' },
+        paws:     { name: 'Little Paws', bg1: '#19223B', bg2: '#2F2B54', accent: '#E8C98B' },
+        scrapbook:{ name: 'Celestial Scrapbook', bg1: '#261D3A', bg2: '#3B2F54', accent: '#F2C6D9' }
+      };
+      let currentBoothStyle = 'polaroid';
+      let boothImage = null;
+
+      function buildCompositeBoothCanvas(countdownTxt) {
+        const out = document.createElement('canvas');
+        out.width = 360;
+        out.height = 440;
+        const ctx = out.getContext('2d');
+        const st = BOOTH_STYLES[currentBoothStyle] || BOOTH_STYLES.polaroid;
+
+        const grad = ctx.createLinearGradient(0, 0, out.width, out.height);
+        grad.addColorStop(0, st.bg1);
+        grad.addColorStop(1, st.bg2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, out.width, out.height);
+
+        ctx.fillStyle = st.accent;
+        ctx.beginPath();
+        ctx.arc(out.width - 78, 72, 26, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (boothImage) {
+          ctx.drawImage(boothImage, 32, 32, out.width - 64, out.height - 118);
+        } else {
+          ctx.fillStyle = 'rgba(245, 233, 216, 0.14)';
+          ctx.beginPath();
+          ctx.arc(out.width / 2, 155, 58, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = st.accent;
+          ctx.font = 'bold 18px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Jagriti • 15 Dec 2026', out.width / 2, 152);
+          ctx.font = '13px monospace';
+          ctx.fillText(st.name, out.width / 2, 176);
+        }
+
+        const holder = $('boothStickersLayer');
+        if (holder) {
+          const hRect = holder.getBoundingClientRect();
+          const scaleX = hRect.width ? out.width / hRect.width : 1;
+          const scaleY = hRect.height ? out.height / hRect.height : 1;
+          holder.querySelectorAll('.draggable-sticker').forEach((chip) => {
+            const x = chip.offsetLeft * scaleX + 13;
+            const y = chip.offsetTop * scaleY + 22;
+            ctx.save();
+            ctx.font = '26px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(chip.textContent || '✦', x, y);
+            ctx.restore();
+          });
+        }
+
+        const capInp = $('boothCaptionInp');
+        const cap = (capInp ? capInp.value : '') || 'Six days until eighteen ✨';
+        ctx.fillStyle = '#F5E9D8';
+        ctx.font = 'bold 15px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(cap.slice(0, 40), out.width / 2, out.height - 26);
+
+        if (countdownTxt) {
+          ctx.fillStyle = 'rgba(11, 16, 38, 0.72)';
+          ctx.fillRect(0, 0, out.width, out.height);
+          ctx.fillStyle = '#E8C98B';
+          ctx.font = 'bold 56px Georgia, serif';
+          ctx.fillText(countdownTxt, out.width / 2, out.height / 2 + 18);
+        }
+        return out;
+      }
+
+      function renderBoothCanvas(countdownTxt) {
+        const c = $('boothCanvas'); if (!c) return;
+        const ctx = c.getContext('2d');
+        const comp = buildCompositeBoothCanvas(countdownTxt);
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.drawImage(comp, 0, 0);
+      }
+      renderBoothCanvas(null);
+
+      document.querySelectorAll('[data-bstyle]').forEach((btn) => {
+        on(btn, 'click', () => {
+          SFX.page();
+          currentBoothStyle = btn.dataset.bstyle;
+          document.querySelectorAll('[data-bstyle]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderBoothCanvas(null);
+        });
+      });
+
+      document.querySelectorAll('[data-sticker]').forEach((btn) => {
+        on(btn, 'click', () => {
+          SFX.page();
+          const holder = $('boothStickersLayer');
+          if (!holder) return;
+          const chip = document.createElement('span');
+          chip.className = 'draggable-sticker';
+          chip.textContent = btn.dataset.sticker;
+          chip.style.left = `${22 + Math.random() * 56}%`;
+          chip.style.top = `${20 + Math.random() * 52}%`;
+          let sx = 0, sy = 0, ox = 0, oy = 0, dragging = false;
+          chip.addEventListener('pointerdown', (ev) => {
+            dragging = true; sx = ev.clientX; sy = ev.clientY;
+            ox = chip.offsetLeft; oy = chip.offsetTop;
+            try { chip.setPointerCapture(ev.pointerId); } catch (_) {}
+          });
+          chip.addEventListener('pointermove', (ev) => {
+            if (!dragging) return;
+            chip.style.left = `${ox + (ev.clientX - sx)}px`;
+            chip.style.top = `${oy + (ev.clientY - sy)}px`;
+          });
+          chip.addEventListener('pointerup', () => { dragging = false; });
+          holder.appendChild(chip);
+        });
+      });
+
+      on('enableCamBtn', 'click', () => {
+        const vid = $('boothVideo');
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !vid) {
+          showToast('Camera unavailable — use Upload Photo or Camera-Free Portrait.', 3200);
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
+          .then((stream) => {
+            vid.srcObject = stream;
+            vid.classList.remove('hidden');
+            vid.play().catch(() => {});
+          })
+          .catch(() => {
+            showToast('Camera permission not granted — Upload Photo & Camera-Free mode work smoothly.', 3400);
+          });
+      });
+
+      on('uploadBoothFile', 'change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => { boothImage = img; stopCameraStream(); renderBoothCanvas(null); };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(f);
+      });
+
+      on('cameraFreeBtn', 'click', () => {
+        stopCameraStream();
+        const vid = $('boothVideo');
+        if (vid) vid.classList.add('hidden');
+        boothImage = null;
+        renderBoothCanvas(null);
+        showToast('Camera-free celestial portrait ready ✨', 2400);
+      });
+
+      on('boothSnapBtn', 'click', () => {
+        SFX.page();
+        let n = 3;
+        renderBoothCanvas(String(n));
+        const iv = setInterval(() => {
+          n--;
+          if (n > 0) {
+            renderBoothCanvas(String(n));
+          } else {
+            clearInterval(iv);
+            const vid = $('boothVideo');
+            if (vid && vid.srcObject && vid.videoWidth) {
+              const snap = document.createElement('canvas');
+              snap.width = vid.videoWidth; snap.height = vid.videoHeight;
+              snap.getContext('2d').drawImage(vid, 0, 0);
+              boothImage = snap;
+              stopCameraStream();
+              vid.classList.add('hidden');
+            }
+            renderBoothCanvas(null);
+            SFX.chime();
+          }
+        }, 650);
+      });
+
+      on('boothDownloadBtn', 'click', () => {
+        const comp = buildCompositeBoothCanvas(null);
+        try {
+          const a = document.createElement('a');
+          a.href = comp.toDataURL('image/png');
+          a.download = 'chapter13-moonlight-photo-booth.png';
+          document.body.appendChild(a); a.click(); a.remove();
+        } catch (_) {}
+      });
+
+      on('boothSaveJournalBtn', 'click', () => {
+        const cap = ($('boothCaptionInp') ? $('boothCaptionInp').value : '') || 'Moonlight Photo Booth Memory';
+        const comp = buildCompositeBoothCanvas(null);
+        let dataUrl = '';
+        try { dataUrl = comp.toDataURL('image/jpeg', 0.82); } catch (_) {}
+        state.savedPhotos.unshift({ caption: cap, date: '15 Dec 2026', imageData: dataUrl });
+        state.savedPhotos = state.savedPhotos.slice(0, 6);
+        saveState();
+        showToast('Saved locally to your Travel Journal! 📓✨', 2400);
+      });
+
+      on('boothRetakeBtn', 'click', () => {
+        stopCameraStream();
+        boothImage = null;
+        const inp = $('uploadBoothFile');
+        if (inp) inp.value = '';
+        const holder = $('boothStickersLayer');
+        if (holder) holder.innerHTML = '';
+        renderBoothCanvas(null);
+        showToast('Portrait cleared — choose Camera, Upload, or Camera-Free Portrait 📸', 2500);
+      });
+
+      on('toIslandBtn', 'click', () => {
+        transitionToScene('ISLAND_OF_WISHES', 'Crossing the glowing starlight bridge to The Island of Wishes…', 1300);
+      });
+
+      // =====================================================================
+      // 11. SCENE 6 — ISLAND OF WISHES (LANTERNS & SHOOTING STARS / COMET)
+      // =====================================================================
+      function renderWishesList() {
+        const ul = $('releasedWishesList'); if (!ul) return;
+        ul.innerHTML = state.wishes.map((w, i) =>
+          `<li class="wish-item"><span>✦ ${String(w).replace(/</g, '&lt;')}</span><button type="button" data-del-wish="${i}" style="border:none;background:transparent;color:#E8C98B;cursor:pointer;font-weight:700;">✕</button></li>`
+        ).join('');
+        ul.querySelectorAll('[data-del-wish]').forEach((b) => on(b, 'click', () => {
+          state.wishes.splice(Number(b.dataset.delWish), 1);
+          saveState();
+          renderWishesList();
+        }));
+      }
+      renderWishesList();
+
+      on('releaseWishBtn', 'click', () => {
+        const inp = $('wishInput');
+        const txt = (inp ? inp.value : '').trim();
+        if (!txt) {
+          showToast('Write a personal wish on the parchment first ✨', 2400);
+          return;
+        }
+        SFX.chime();
+        state.wishes.unshift(txt);
+        saveState();
+        if (inp) inp.value = '';
+        renderWishesList();
+        const sky = $('lanternSkyZone');
+        if (sky) {
+          const l = document.createElement('div');
+          l.className = 'rising-lantern';
+          l.textContent = '🏮';
+          l.style.left = `${14 + Math.random() * 72}%`;
+          l.style.bottom = '12px';
+          sky.appendChild(l);
+          setTimeout(() => l.remove(), 4600);
+        }
+        showToast('Your lantern rose into the night sky and became a golden star ✨', 3000);
+      });
+
+      on('catchShootingStarBtn', 'click', () => {
+        SFX.chime();
+        showToast('Shooting star caught: “May every gentle dream find its way to you.” ✨', 3200);
+      });
+
+      on('catchCometBtn', 'click', () => {
+        SFX.chime();
+        recordEgg('lavender-comet');
+        spawnSlowMeteor(true);
+        openStoryModal('☄️', 'Rare Lavender Comet Discovered!', 'Somewhere between all these stars, I hope you find everything you\'ve been wishing for. ✨');
+      });
+
+      function spawnSlowMeteor(isComet) {
+        const layer = $('meteorShowerLayer');
+        if (!layer || reducedMotion || document.hidden) return;
+        const streak = document.createElement('div');
+        streak.className = 'meteor-streak' + (isComet ? ' comet' : '');
+        streak.style.left = `${4 + Math.random() * 54}%`;
+        streak.style.top = `${16 + Math.random() * 44}%`;
+        layer.appendChild(streak);
+        setTimeout(() => { try { streak.remove(); } catch (_) {} }, 7000);
+      }
+
+      setInterval(() => {
+        if (state.scene === 'ISLAND_OF_WISHES' && !document.hidden) {
+          spawnSlowMeteor(false);
+        }
+      }, 2400);
+      setTimeout(() => spawnSlowMeteor(false), 700);
+
+      on('toBalconyBtn', 'click', () => {
+        transitionToScene('MOONLIT_BALCONY', 'Following a warm lantern along the terrace to The Moonlit Balcony…', 1500);
+      });
+
+      // =====================================================================
+      // 12. SCENE 7 — MOONLIT BALCONY, VERBATIM LETTER, 5-TAP SIG & HOODIE
+      // =====================================================================
+      function syncHoodieUI() {
+        const art = $('hoodieGiftArt');
+        const desc = $('hoodieGiftDesc');
+        const btn = $('openHoodieBoxBtn');
+        if (state.hoodieCollected) {
+          if (art) art.textContent = '🧥';
+          if (desc) desc.textContent = 'A little pocket of warmth for the days when the world feels cold.';
+          if (btn) btn.textContent = '🧥 Hoodie Saved to Memory Box ✓';
+        }
+      }
+      syncHoodieUI();
+
+      if (state.letterUnfolded && $('finalLetterWrap')) $('finalLetterWrap').classList.remove('hidden');
+
+      on('unfoldSkyLetterBtn', 'click', () => {
+        SFX.page();
+        state.letterUnfolded = true;
+        setChapterState(state.chapterComplete ? 'CHAPTER_COMPLETE' : 'LETTER_REVEAL');
+        const wrap = $('finalLetterWrap');
+        if (wrap) wrap.classList.remove('hidden');
+      });
+
+      on('safeReplayBtn', 'click', () => {
+        SFX.chime();
+        transitionToScene('INVITATION', 'Reopening The Mysterious Invitation while keeping all your saved memories…', 1100, 'ENVELOPE');
+      });
+
+      let sigTaps = 0;
+      on('secretSigBtn', 'click', () => {
+        sigTaps++;
+        const note = $('secretSigNote');
+        const sigBtn = $('secretSigBtn');
+        if (sigTaps >= 5 || state.sigFound) {
+          state.sigFound = true;
+          saveState();
+          recordEgg('secret-signature');
+          SFX.chime();
+          if (sigBtn) sigBtn.classList.add('glowing');
+          if (note) note.classList.add('show');
+        } else {
+          SFX.page();
+        }
+      });
+      if (state.sigFound) {
+        if ($('secretSigNote')) $('secretSigNote').classList.add('show');
+        if ($('secretSigBtn')) $('secretSigBtn').classList.add('glowing');
+      }
+
+      on('openHoodieBoxBtn', 'click', () => {
+        SFX.chime();
+        state.hoodieCollected = true;
+        state.chapterComplete = true;
+        setChapterState('CHAPTER_COMPLETE');
+        recordEgg('day13-hoodie');
+        syncHoodieUI();
+        let saved = false;
+        try {
+          if (window.MemoryBox && typeof window.MemoryBox.saveCollectible === 'function') {
+            saved = Boolean(window.MemoryBox.saveCollectible(DAY_NUM, '🧥', 'Hoodie'));
+          }
+        } catch (_) {}
+        openStoryModal(
+          '🧥',
+          'Day 13 Collectible — Hoodie',
+          saved
+            ? 'A little pocket of warmth for the days when the world feels cold.\n\nSaved to your Memory Box! ✨'
+            : 'A little pocket of warmth for the days when the world feels cold.'
+        );
+      });
+
+      // =====================================================================
+      // 13. CELESTIAL TRAVEL JOURNAL (4 ANIMATED PAGES)
+      // =====================================================================
+      const journalBackdrop = $('journalBackdrop');
+      function renderJournalPages() {
+        const p1 = $('journalPage1');
+        if (p1) {
+          p1.innerHTML =
+            `<h4 class="font-serif" style="margin:0 0 8px;">The Kingdom Map</h4>` +
+            SCENE_FLOW.map((sc) => {
+              const visited = state.completedScenes.includes(sc) || state.scene === sc;
+              const isCur = state.scene === sc;
+              return `<div style="padding:7px 9px;margin-bottom:6px;border-radius:10px;border:1px solid rgba(181,140,67,0.45);background:${isCur ? 'rgba(232,201,139,0.28)' : 'transparent'};display:flex;justify-content:space-between;align-items:center;font-size:12px;">` +
+                `<span>${visited ? '✦' : '•'} ${sc.replace(/_/g, ' ')}</span>` +
+                (visited ? `<button type="button" data-jump-scene="${sc}" style="border:1px solid #8A6828;background:transparent;border-radius:999px;padding:2px 8px;font-size:10.5px;cursor:pointer;">Visit</button>` : `<span style="opacity:0.55;">Unexplored</span>`) +
+              `</div>`;
+            }).join('');
+          p1.querySelectorAll('[data-jump-scene]').forEach((b) => on(b, 'click', () => {
+            closeModals();
+            transitionToScene(b.dataset.jumpScene);
+          }));
+        }
+
+        const p2 = $('journalPage2');
+        if (p2) {
+          p2.innerHTML =
+            `<h4 class="font-serif" style="margin:0 0 8px;">Celestial Atlas (${state.constellations.length}/6)</h4>` +
+            CONSTELLATIONS.map((c) => {
+              const ok = state.constellations.includes(c.id);
+              return `<div style="padding:7px 9px;margin-bottom:6px;border-radius:10px;border:1px dashed rgba(181,140,67,0.5);font-size:12px;">` +
+                `<strong>${ok ? '★' : '☆'} ${c.name}</strong>` +
+                `<div style="opacity:0.8;font-size:11px;">${ok ? c.msg : 'Awaiting connection in the night sky…'}</div>` +
+              `</div>`;
+            }).join('');
+        }
+
+        const p3 = $('journalPage3');
+        if (p3) {
+          const babies = ['Tuktuk', 'Khichdi', 'Motu', 'Tinny', 'Appu', 'Chikku'];
+          p3.innerHTML =
+            `<h4 class="font-serif" style="margin:0 0 8px;">Her Little Universe (${state.babies.length}/6)</h4>` +
+            babies.map((b) => {
+              const ok = state.babies.includes(b.toLowerCase());
+              return `<div style="padding:6px 9px;margin-bottom:5px;border-radius:10px;border:1px solid rgba(181,140,67,0.4);font-size:12px;">` +
+                `${ok ? '🐾' : '•'} <strong>${b}</strong> — ${ok ? 'Starlit & Recorded ✨' : 'Waiting in the moonlit garden'}` +
+              `</div>`;
+            }).join('');
+        }
+
+        if ($('journalPage4')) {
+          $('journalPage4').innerHTML =
+            `<h4 class="font-serif" style="margin:0 0 8px;">Travel Memories (${state.eggs.length}/${EASTER_EGGS.length})</h4>` +
+            `<div style="font-size:12px;line-height:1.6;">` +
+              `<div>• Railway Ticket: <strong>${state.ticketCollected ? 'Collected ✓' : 'Pending'}</strong></div>` +
+              `<div>• Official Collectible: <strong>${state.hoodieCollected ? '🧥 Hoodie Saved ✓' : 'Hidden near closing letter'}</strong></div>` +
+              `<div>• Saved Photo Memories: <strong>${state.savedPhotos.length}</strong></div>` +
+              `<div>• Released Lantern Wishes: <strong>${state.wishes.length}</strong></div>` +
+            `</div>` +
+            state.savedPhotos.map((p, idx) =>
+              `<div class="wish-item" style="flex-direction:column;align-items:flex-start;margin-top:6px;background:rgba(181,140,67,0.12);">` +
+                `<div style="width:100%;display:flex;justify-content:space-between;align-items:center;">` +
+                  `<span>📸 ${String(p.caption || 'Memory').replace(/</g, '&lt;')} (${p.date || '15 Dec 2026'})</span>` +
+                  `<button type="button" data-del-photo="${idx}" style="border:none;background:transparent;color:#843D3D;font-weight:700;cursor:pointer;" aria-label="Delete saved photo">×</button>` +
+                `</div>` +
+                (p.imageData ? `<img class="saved-photo-thumb" src="${p.imageData}" alt="${String(p.caption || 'Saved Photo').replace(/"/g, '&quot;')}" />` : '') +
+              `</div>`
+            ).join('') +
+            `<section data-memory-box style="margin-top:10px;"></section>`;
+
+          $('journalPage4').querySelectorAll('[data-del-photo]').forEach((b) => {
+            on(b, 'click', () => {
+              state.savedPhotos.splice(Number(b.dataset.delPhoto), 1);
+              saveState();
+              renderJournalPages();
+            });
+          });
+        }
+      }
+
+      on('openJournalBtn', 'click', () => {
+        SFX.page();
+        renderJournalPages();
+        if (journalBackdrop) journalBackdrop.classList.add('open');
+      });
+      on('closeJournalBtn', 'click', closeModals);
+      if (journalBackdrop) on(journalBackdrop, 'click', (e) => { if (e.target === journalBackdrop) closeModals(); });
+
+      document.querySelectorAll('.journal-tab').forEach((tab) => {
+        on(tab, 'click', () => {
+          SFX.page();
+          const pNum = tab.dataset.jpage;
+          document.querySelectorAll('.journal-tab').forEach((t) => t.classList.toggle('active', t === tab));
+          document.querySelectorAll('.journal-page').forEach((pg) => pg.classList.toggle('active', pg.id === 'journalPage' + pNum));
+        });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopCameraStream();
+          SFX.stopTrainSound();
+        } else if (state.scene === 'MIDNIGHT_EXPRESS') {
+          SFX.startTrainSound();
+        }
+      });
+
+      syncEggBadge();
+      transitionToScene(state.scene || 'INVITATION');
+    })();
+  </script>
+</body>
+</html>
