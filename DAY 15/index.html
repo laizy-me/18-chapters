@@ -128,8 +128,48 @@
 
     @media (max-width: 520px) {
       .hide-xs { display: none; }
-      .hud-btn { padding: 0 8px; font-size: 10px; min-height: 32px; }
-      .hud-icon { width: 32px; }
+      .hud-btn { padding: 0 11px; font-size: 11.5px; min-height: 38px; }
+      .hud-icon { width: 38px; }
+      .story-main { padding: 82px 16px 96px; }
+      .storybook-card { padding: 22px 18px; margin-bottom: 24px; border-radius: 28px; }
+      .scene-banner-top { gap: 12px; margin-bottom: 16px; }
+      .illustrated-stage { min-height: 245px; border-radius: 22px; }
+      .scene-art { min-height: 245px; object-fit: cover; }
+      .bubble-strip { padding: 16px 18px; margin-top: 18px; font-size: 22px; line-height: 1.45; }
+      .action-bar { gap: 14px; margin-top: 20px; }
+      .btn-storybook, .btn-parchment { min-height: 44px; padding: 0 18px; font-size: 12.5px; }
+      .spot-pin { min-height: 44px; padding: 7px 12px; font-size: 12px; }
+      .cabin-seat-strip { gap: 12px; padding: 14px 6px 10px; margin-top: 14px; }
+      .passenger-doodle-btn { min-width: 90px; min-height: 84px; padding: 8px 10px; }
+      .island-grid-row { gap: 12px; margin-top: 16px; }
+      .pond-scene-box { padding: 20px 16px; }
+    }
+
+    /* Soft Cloudy Drift Layer Across Scenes */
+    .cloudy-ambience-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+      opacity: 0.48;
+    }
+    .cloud-puff-drift {
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 253, 248, 0.78) 0%, rgba(230, 215, 250, 0.34) 55%, transparent 75%);
+      filter: blur(10px);
+      animation: ambientCloudFloat 22s ease-in-out infinite alternate;
+    }
+    body.night-mode .cloud-puff-drift {
+      background: radial-gradient(circle, rgba(196, 178, 242, 0.24) 0%, rgba(124, 98, 194, 0.12) 55%, transparent 75%);
+    }
+    .cloud-puff-drift.p1 { width: 260px; height: 96px; top: 10%; left: -40px; }
+    .cloud-puff-drift.p2 { width: 310px; height: 112px; top: 28%; right: -50px; animation-duration: 27s; animation-direction: alternate-reverse; }
+    .cloud-puff-drift.p3 { width: 280px; height: 104px; bottom: 14%; left: 10%; animation-duration: 25s; }
+    @keyframes ambientCloudFloat {
+      from { transform: translateX(-24px) translateY(0px); }
+      to { transform: translateX(28px) translateY(-8px); }
     }
 
     .journal-drawer {
@@ -357,6 +397,172 @@
       box-shadow: 0 0 26px var(--glow-color);
     }
 
+    .rose-garden-stage {
+      position: relative;
+      overflow: hidden;
+      padding: 12px 0 6px;
+    }
+
+    .rose-bloom-icon {
+      font-size: 44px;
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .rose-dome-trigger.bloomed .rose-bloom-icon {
+      transform: scale(1.22) rotate(-6deg);
+    }
+
+    .floating-rose-petal {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      font-size: 18px;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      animation: rosePetalFloat 2.1s ease-out forwards;
+    }
+
+    @keyframes rosePetalFloat {
+      0% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--px-start, 0px)), -50%) scale(0.8) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--px-end, 0px)), calc(-50% - var(--py-drift, 86px))) scale(1.15) rotate(var(--prot, 65deg));
+      }
+    }
+
+    /* Full-Screen Butterfly Bloom & Butterfly Garden View */
+    .screen-butterfly-bloom {
+      position: fixed;
+      inset: 0;
+      z-index: 86;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .screen-butterfly-item {
+      position: fixed;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 4px 10px rgba(42, 22, 66, 0.24));
+      animation: butterflyScreenFlutter var(--b-dur, 4.6s) ease-in-out var(--b-delay, 0s) forwards;
+    }
+
+    @keyframes butterflyScreenFlutter {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.55) rotate(-14deg);
+      }
+      18% {
+        opacity: 0.98;
+        transform: translate3d(calc(var(--bx-1, 24px) * 0.45), calc(var(--by-1, -38px) * 0.45), 0) scale(1.06) rotate(8deg);
+      }
+      52% {
+        opacity: 0.95;
+        transform: translate3d(var(--bx-1, 36px), var(--by-1, -64px), 0) scale(1) rotate(-10deg);
+      }
+      82% {
+        opacity: 0.85;
+        transform: translate3d(var(--bx-2, -24px), var(--by-2, -108px), 0) scale(0.95) rotate(10deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--bx-2, -24px) * 1.25), calc(var(--by-2, -108px) - 36px), 0) scale(0.75) rotate(-6deg);
+      }
+    }
+
+    .butterfly-garden-meadow {
+      position: relative;
+      overflow: hidden;
+      min-height: 250px;
+      padding: 20px 16px;
+      border-radius: 20px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #D9EEFF 0%, #EFE3FF 48%, #E4F6E6 100%);
+      text-align: center;
+      color: #2E1D44;
+    }
+
+    body.night-mode .butterfly-garden-meadow {
+      background: linear-gradient(180deg, #16244A 0%, #2C2159 52%, #1D353C 100%);
+      color: #F9EFFF;
+    }
+
+    .meadow-butterfly-sprite {
+      position: absolute;
+      pointer-events: none;
+      animation: meadowButterflyBob var(--m-dur, 3.8s) ease-in-out var(--m-delay, 0s) infinite alternate;
+    }
+
+    @keyframes meadowButterflyBob {
+      0% { transform: translate(0px, 0px) rotate(-8deg) scale(0.96); }
+      50% { transform: translate(var(--m-dx, 14px), var(--m-dy, -12px)) rotate(7deg) scale(1.05); }
+      100% { transform: translate(calc(var(--m-dx, 14px) * -0.6), calc(var(--m-dy, -12px) * 0.6)) rotate(-6deg) scale(0.98); }
+    }
+
+    .meadow-flower-row {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      font-size: 24px;
+      letter-spacing: 6px;
+    }
+
+    .island-scene-meadow {
+      position: relative;
+      overflow: hidden;
+      min-height: 245px;
+      padding: 20px 16px;
+      border-radius: 20px;
+      border: 2px solid var(--gold);
+      text-align: center;
+      color: #2E1D44;
+    }
+
+    body.night-mode .island-scene-meadow {
+      color: #F9EFFF;
+    }
+
+    .island-scene-meadow.theme-village {
+      background: linear-gradient(180deg, #FCE7D2 0%, #F5E6FA 55%, #DFF2DC 100%);
+    }
+    body.night-mode .island-scene-meadow.theme-village {
+      background: linear-gradient(180deg, #1E1A3E 0%, #33224C 55%, #1E332B 100%);
+    }
+
+    .island-scene-meadow.theme-beach {
+      background: linear-gradient(180deg, #C9EAFF 0%, #E7F7FF 56%, #FCE7B8 100%);
+    }
+    body.night-mode .island-scene-meadow.theme-beach {
+      background: linear-gradient(180deg, #0D1E3D 0%, #19365E 56%, #3E3322 100%);
+    }
+
+    .island-scene-meadow.theme-picnic {
+      background: linear-gradient(180deg, #DDF2FF 0%, #E7F8DF 56%, #FFF1D6 100%);
+    }
+    body.night-mode .island-scene-meadow.theme-picnic {
+      background: linear-gradient(180deg, #162642 0%, #1E3B32 56%, #382B24 100%);
+    }
+
+    .island-scene-meadow.theme-stars {
+      background: linear-gradient(180deg, #271C54 0%, #48327A 55%, #F8D4E4 100%);
+      color: #FFF7FC;
+    }
+    body.night-mode .island-scene-meadow.theme-stars {
+      background: linear-gradient(180deg, #090C24 0%, #1E1642 55%, #372048 100%);
+      color: #F9EFFF;
+    }
+
+    .island-scenic-row {
+      margin-top: 14px;
+      font-size: 25px;
+      letter-spacing: 6px;
+    }
+
     /* Full-Screen 5-Tap Sky Secret Overlay */
     .sky-secret-overlay {
       position: fixed;
@@ -515,6 +721,11 @@
 <body>
   <audio id="bgMusic" src="./msc_15.mp3" loop preload="none"></audio>
   <div id="screenHeartbeatGlow" aria-hidden="true"></div>
+  <div class="cloudy-ambience-layer" aria-hidden="true">
+    <div class="cloud-puff-drift p1"></div>
+    <div class="cloud-puff-drift p2"></div>
+    <div class="cloud-puff-drift p3"></div>
+  </div>
 
   <!-- TOP NAVIGATION BAR -->
   <header class="top-hud">
@@ -881,6 +1092,44 @@
     </section>
 
     <!-- ================================================================= -->
+    <!-- SCENE 6B: BUTTERFLY GARDEN (FLOWERS, AESTHETIC BUTTERFLIES & NOTE) -->
+    <!-- ================================================================= -->
+    <section id="view-BUTTERFLY_GARDEN" class="scene-view">
+      <div class="storybook-card">
+        <div class="scene-banner-top">
+          <span class="chapter-tag">Paw Island • Butterfly Garden</span>
+          <button type="button" class="btn-parchment" data-jump="ISLAND">← Back to Paw Island</button>
+    </div>
+  </div>
+</div>
+</section>
+
+    <!-- ================================================================= -->
+    <!-- SCENE 6C: PAW VILLAGE, TREASURE BEACH, PICNIC MEADOW & STARRY HILL  -->
+    <!-- ================================================================= -->
+    <section id="view-ISLAND_SPOT" class="scene-view">
+      <div class="storybook-card">
+        <div class="scene-banner-top">
+          <span id="spotViewBadge" class="chapter-tag">Paw Island • Destination</span>
+          <button type="button" class="btn-parchment" data-jump="ISLAND">← Back to Paw Island</button>
+        </div>
+
+        <div id="islandSpotMeadow" class="island-scene-meadow theme-village">
+          <div style="max-width:540px;margin:0 auto;">
+            <div id="spotViewEmojis" style="font-size:30px;margin-bottom:6px;">🏡 🐾 🌸 ✨</div>
+            <h2 id="spotViewTitle" class="font-serif" style="margin:0 0 8px;font-size:clamp(1.4rem,4.5vw,1.9rem);">Paw Village</h2>
+            <p id="spotViewNote" class="font-hand" style="font-size:24px;line-height:1.42;margin:0 0 10px;"></p>
+            <div id="spotViewScenery" class="island-scenic-row" aria-hidden="true">🏡 🌷 🐾 🌼 🏡</div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-storybook" data-jump="ISLAND">← Back to Paw Island</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
     <!-- SCENE 7: SECRET HEART POND, BOTH COMPLETE LETTERS & 5-TAP FINALE    -->
     <!-- ================================================================= -->
     <section id="view-POND" class="scene-view">
@@ -924,10 +1173,12 @@
           <button type="button" class="btn-parchment" data-jump="POND">← Heart Pond</button>
         </div>
 
-        <button id="roseDomeBtn" type="button" class="rose-dome-trigger" aria-label="Tap the Eternal Rose inside the glass dome">
-          <span style="font-size:44px;">🌹</span>
-          <span style="font-size:11px;">Tap to Bloom</span>
-        </button>
+        <div id="roseGardenStage" class="rose-garden-stage">
+          <button id="roseDomeBtn" type="button" class="rose-dome-trigger" aria-label="Tap the Eternal Rose inside the glass dome">
+            <span id="roseGlyphIcon" class="rose-bloom-icon">🥀</span>
+            <span id="roseDomeStatus" style="font-size:11px;">Tap to Bloom</span>
+          </button>
+        </div>
 
         <p class="font-hand" style="font-size:23px;margin:8px 0;">
           “For every little dream that deserves to keep blooming. ✨”
@@ -942,29 +1193,25 @@
   <div id="popupModal" class="storybook-modal-backdrop" role="dialog" aria-modal="true">
     <div class="storybook-modal-box">
       <div id="popupIcon" style="font-size:32px;margin-bottom:6px;">✨</div>
-      <h3 id="popupTitle" class="font-serif" style="margin:0 0 8px;font-size:20px;"></h3>
-      <div id="popupBody" class="font-hand" style="font-size:21px;line-height:1.4;margin-bottom:14px;"></div>
+      <h3 id="popupTitle" class="font-serif" style="margin:0 0 8px;font-size:21px;"></h3>
+      <div id="popupBody" style="font-family:'Caveat',cursive;font-size:22px;line-height:1.4;margin-bottom:12px;"></div>
       <div id="popupExtraAction" class="hidden" style="margin-bottom:12px;"></div>
-      <button id="closePopupBtn" type="button" class="btn-storybook">Close</button>
+      <button id="closePopupBtn" type="button" class="btn-parchment">Close</button>
     </div>
   </div>
 
-  <!-- FULL-SCREEN 5-TAP SECRET SKY OVERLAY -->
-  <div id="skySecretOverlay" class="sky-secret-overlay" role="dialog" aria-modal="true" aria-label="Secret Transmission Sky">
+  <!-- FULL-SCREEN 5-TAP SECRET FINALE OVERLAY -->
+  <div id="skySecretOverlay" class="sky-secret-overlay" role="dialog" aria-modal="true">
     <div class="sky-secret-card">
-      <div style="text-align:center;font-size:28px;margin-bottom:6px;">☁️ ✈️ 🦋 ✨ 💌</div>
-      <h3 class="font-serif" style="margin:0 0 10px;text-align:center;">SECRET TRANSMISSION 💌</h3>
-      <div class="font-hand" style="font-size:22px;line-height:1.42;">
-        <p style="margin:0 0 8px;">To Captain Jagriti,</p>
-        <p style="margin:0 0 8px;">If you've found this, you've discovered one of the tiniest secrets I hid in your sky.</p>
-        <p style="margin:0 0 8px;">There are sixteen little passengers, one very special Captain, and a co-pilot who wanted to make this little journey unforgettable.</p>
-        <p style="margin:0 0 8px;">And somewhere among all these clouds, butterflies and stars, there's a simple little wish:</p>
-        <p style="margin:0 0 8px;">May the little girl who once dreamed of flying always find reasons to look up at the sky. 🥹✈️💖</p>
-        <p style="margin:0;">— Devanshu ♡</p>
-      </div>
-      <div class="action-bar" style="margin-top:14px;">
-        <button id="keepSecretBtn" type="button" class="btn-storybook">Keep This Little Secret 🦋</button>
+      <div class="scene-banner-top">
+        <span class="chapter-tag">Secret Transmission • Above the Clouds</span>
         <button id="closeSkySecretBtn" type="button" class="btn-parchment">Close</button>
+      </div>
+      <p class="font-hand" style="font-size:23px;line-height:1.42;">
+        “Even when you become Captain Jagriti of your own sky, I’ll still be cheering for every dream you chase—whether it stays a childhood memory or becomes your next adventure. ✈️💖🦋”
+      </p>
+      <div class="action-bar">
+        <button id="keepSecretBtn" type="button" class="btn-storybook">Keep This Secret 🦋</button>
       </div>
     </div>
   </div>
@@ -972,12 +1219,50 @@
   <script>
     (() => {
       'use strict';
+      if (window.__day15Init) return;
+      window.__day15Init = true;
+
       const DAY_NUM = 15;
-      const STORAGE_KEY = 'bday18_day15_complete_v1';
+      const STORAGE_KEY = 'bday18_day15_storybook_v1';
       const THEME_KEY = 'bday18_day15_night_v1';
       const $ = (id) => document.getElementById(id);
 
-      const SCENES = ['AIRPORT', 'HALLWAY', 'COCKPIT', 'CABIN', 'FLIGHT', 'ISLAND', 'POND', 'GARDEN'];
+      const SCENES = ['AIRPORT', 'HALLWAY', 'COCKPIT', 'CABIN', 'FLIGHT', 'ISLAND', 'BUTTERFLY_GARDEN', 'ISLAND_SPOT', 'POND', 'GARDEN'];
+
+      const ISLAND_SPOT_DATA = {
+        village: {
+          badge: 'Paw Island • Paw Village',
+          theme: 'theme-village',
+          emojis: '🏡 🐾 🌸 ✨',
+          title: 'Paw Village',
+          note: '“Welcome to Paw Village! Tiny pastel cottages line a cozy cobblestone lane where all sixteen little passengers have claimed their favorite sunny porch. 🏡🐾💖”',
+          scenery: '🏡 🌷 🐾 🌼 🏡'
+        },
+        beach: {
+          badge: 'Paw Island • Treasure Beach',
+          theme: 'theme-beach',
+          emojis: '🏖️ 🐚 🌊 ✨',
+          title: 'Treasure Beach',
+          note: '“Soft golden sand and gentle waves sparkle along Treasure Beach—where every seashell holds a little reminder of how far you’ve come. 🏖️🐚✨”',
+          scenery: '🌊 🐚 ☀️ 🦀 🏖️'
+        },
+        picnic: {
+          badge: 'Paw Island • Picnic Meadow',
+          theme: 'theme-picnic',
+          emojis: '🧺 🍓 🌸 🐾',
+          title: 'Picnic Meadow',
+          note: '“A checkered blanket spreads across the soft meadow grass with sweet treats, flower crowns, and sixteen wagging tails cheering for Captain Jagriti. 🧺🍓💖”',
+          scenery: '🌸 🧺 🍓 🧁 🌼'
+        },
+        stars: {
+          badge: 'Paw Island • Starry Hill',
+          theme: 'theme-stars',
+          emojis: '⭐ 🌙 ✨ 💜',
+          title: 'Starry Hill',
+          note: '“Up on Starry Hill, the evening sky opens wide with warm constellations—here’s one more bright star for the girl who once dreamed of reaching the sky. ⭐🌙✨”',
+          scenery: '🌙 ⭐ ✨ 🪻 ⭐'
+        }
+      };
 
       const EASTER_EGGS = [
         { id: 'front-heart', label: 'Front Heart Secret Note' },
@@ -1136,6 +1421,15 @@
         $('popupModal').classList.add('open');
       }
 
+      function triggerGentleVibration(pattern) {
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          }
+        } catch (_) {}
+      }
+
       function downloadCanvasPng(canvas, filename) {
         try {
           const url = canvas.toDataURL('image/png');
@@ -1248,6 +1542,9 @@
         state.scene = next;
         persist();
         SCENES.forEach((s) => $('view-' + s)?.classList.toggle('active', s === next));
+        if (next === 'BUTTERFLY_GARDEN') {
+          populateMeadowButterflies();
+        }
         syncCounters();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -1283,6 +1580,7 @@
         const btn = $('frontHeartBtn');
         btn.classList.toggle('popped');
         markEgg('front-heart');
+        triggerGentleVibration([45, 70, 55]);
         showPopup('💖', 'Little Secret Note', 'Before you even board Flight JG-018, remember how proudly your little sky roots for you every single day. ✨');
       });
 
@@ -1316,6 +1614,7 @@
           else if (sp === 'suitcase') {
             markEgg('peeking-puppy');
             try { window.MemoryBox?.saveEgg?.(DAY_NUM, 'peeking-puppy-suitcase'); } catch (_) {}
+            triggerGentleVibration([40, 60, 40]);
             showPopup('🧳', 'Peek-a-Boo Puppy', 'A tiny puppy peeks out beside the suitcase before trotting toward Gate 018! 🐾');
           } else if (sp === 'gate') showPopup('🚪', 'Gate 018', 'Captain Jagriti’s flight to Paw Island is ready.');
           else if (sp === 'devanshu') {
@@ -1337,6 +1636,7 @@
         const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         [0, 880, 1760].forEach((delay) => {
           setTimeout(() => {
+            triggerGentleVibration([65, 95, 55]);
             if (!reduced && glow) {
               glow.classList.add('active');
               setTimeout(() => glow.classList.remove('active'), 260);
@@ -1400,19 +1700,144 @@
       });
       $('exploreIslandBtn')?.addEventListener('click', () => goScene('ISLAND'));
 
-      // Paw Island Destinations
-      document.querySelectorAll('[data-dest]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const d = b.dataset.dest;
-          if (d === 'butterfly') { markEgg('island-collectible'); addCollectible('butterfly-sticker', '🦋', 'Butterfly Sticker', '“Some beautiful things are worth slowing down for. Just like this little moment. 🦋💖”'); }
-          else if (d === 'beach') { markEgg('island-collectible'); addCollectible('golden-seashell', '🐚', 'Golden Seashell', '“Not every treasure is gold. Some are tiny memories we carry with us. ✨”'); }
-          else if (d === 'stars') { markEgg('island-collectible'); addCollectible('starry-constellation', '⭐', 'Starry Constellation', '“Here\'s one more little star for the girl who once dreamed of reaching the sky. ✨”'); }
-          else if (d === 'pond') goScene('POND');
-          else if (d === 'garden') goScene('GARDEN');
-          else if (d === 'village') showPopup('🏡', 'Paw Village', '“Welcome to Paw Village! The babies have officially declared this their new holiday home. 😭🐾”');
-          else if (d === 'picnic') showPopup('🧺', 'Picnic Meadow', '“Picnic successfully organized by Captain Jagriti! 🐾💖”');
+      const BUTTERFLY_PALETTE = [
+        { wing: '#89CFF0', inner: '#D8F1FF', accent: '#4A6FA5' }, // Cute Sky Blue
+        { wing: '#C8A8F8', inner: '#EFE4FF', accent: '#6B46A8' }, // Lavender Purple
+        { wing: '#F7A8C8', inner: '#FFE1EE', accent: '#B84A78' }, // Soft Rose Pink
+        { wing: '#9CE5D2', inner: '#DCFAF2', accent: '#2E7D6B' }, // Minty Pastel
+        { wing: '#F9D68A', inner: '#FFF1C9', accent: '#A87424' }  // Warm Honey Gold
+      ];
+
+      function createButterflySvgMarkup(palette, sizePx) {
+        return (
+          `<svg width="${sizePx}" height="${sizePx}" viewBox="0 0 48 48" aria-hidden="true">` +
+            `<path d="M24 22 C16 8, 3 10, 5 22 C6 28, 15 28, 24 24 Z" fill="${palette.wing}" stroke="#35224A" stroke-width="1.8" />` +
+            `<path d="M24 22 C32 8, 45 10, 43 22 C42 28, 33 28, 24 24 Z" fill="${palette.wing}" stroke="#35224A" stroke-width="1.8" />` +
+            `<path d="M24 24 C15 26, 7 34, 13 40 C18 44, 22 35, 24 26 Z" fill="${palette.inner}" stroke="#35224A" stroke-width="1.7" />` +
+            `<path d="M24 24 C33 26, 41 34, 35 40 C30 44, 26 35, 24 26 Z" fill="${palette.inner}" stroke="#35224A" stroke-width="1.7" />` +
+            `<circle cx="14" cy="19" r="3" fill="${palette.accent}" opacity="0.65" />` +
+            `<circle cx="34" cy="19" r="3" fill="${palette.accent}" opacity="0.65" />` +
+            `<rect x="22.4" y="13" width="3.2" height="22" rx="1.6" fill="#35224A" />` +
+            `<path d="M23 13 Q18 7 15 9 M25 13 Q30 7 33 9" fill="none" stroke="#35224A" stroke-width="1.5" stroke-linecap="round" />` +
+          `</svg>`
+        );
+      }
+
+      function triggerScreenButterflyBloom(count = 34) {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const layer = document.createElement('div');
+        layer.className = 'screen-butterfly-bloom';
+        layer.setAttribute('aria-hidden', 'true');
+
+        const vw = window.innerWidth || 390;
+        const vh = window.innerHeight || 720;
+
+        for (let i = 0; i < count; i++) {
+          const pal = BUTTERFLY_PALETTE[i % BUTTERFLY_PALETTE.length];
+          const sz = 24 + (i % 4) * 7;
+          const leftPx = Math.round(Math.random() * Math.max(40, vw - sz - 12));
+          const topPx = Math.round(56 + Math.random() * Math.max(80, vh - sz - 80));
+          const dx1 = Math.round((Math.random() - 0.5) * 110);
+          const dy1 = Math.round(-28 - Math.random() * 64);
+          const dx2 = Math.round((Math.random() - 0.5) * 140);
+          const dy2 = Math.round(-68 - Math.random() * 88);
+          const dur = (3.4 + Math.random() * 2.2).toFixed(2) + 's';
+          const delay = (Math.random() * 0.65).toFixed(2) + 's';
+
+          const item = document.createElement('div');
+          item.className = 'screen-butterfly-item';
+          item.style.left = `${leftPx}px`;
+          item.style.top = `${topPx}px`;
+          item.style.setProperty('--bx-1', `${dx1}px`);
+          item.style.setProperty('--by-1', `${dy1}px`);
+          item.style.setProperty('--bx-2', `${dx2}px`);
+          item.style.setProperty('--by-2', `${dy2}px`);
+          item.style.setProperty('--b-dur', dur);
+          item.style.setProperty('--b-delay', delay);
+          item.innerHTML = createButterflySvgMarkup(pal, sz);
+          layer.appendChild(item);
+        }
+
+        document.body.appendChild(layer);
+        window.setTimeout(() => layer.remove(), 6500);
+      }
+
+      function populateMeadowButterflies() {
+        const meadow = $('butterflyGardenMeadow');
+        if (!meadow) return;
+        meadow.querySelectorAll('.meadow-butterfly-sprite').forEach((n) => n.remove());
+
+        const spots = [
+          [8, 14], [24, 24], [42, 12], [62, 18], [82, 14],
+          [14, 48], [32, 62], [52, 46], [72, 58], [88, 42],
+          [20, 78], [46, 76], [68, 80], [84, 72]
+        ];
+
+        spots.forEach(([lx, ty], idx) => {
+          const pal = BUTTERFLY_PALETTE[idx % BUTTERFLY_PALETTE.length];
+          const el = document.createElement('div');
+          el.className = 'meadow-butterfly-sprite';
+          el.style.left = `${lx}%`;
+          el.style.top = `${ty}%`;
+          el.style.setProperty('--m-dx', `${idx % 2 === 0 ? 16 : -16}px`);
+          el.style.setProperty('--m-dy', `${idx % 3 === 0 ? -12 : 10}px`);
+          el.style.setProperty('--m-dur', `${3.2 + (idx % 4) * 0.6}s`);
+          el.style.setProperty('--m-delay', `${(idx * 0.22).toFixed(2)}s`);
+          el.innerHTML = createButterflySvgMarkup(pal, 28 + (idx % 3) * 5);
+          meadow.appendChild(el);
+        });
+      }
+
+      document.querySelectorAll('[data-dest]').forEach((pin) => {
+        pin.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const d = pin.dataset.dest;
+          if (d === 'butterfly') {
+            markEgg('island-collectible');
+            triggerScreenButterflyBloom(38);
+            populateMeadowButterflies();
+            goScene('BUTTERFLY_GARDEN');
+          } else if (d === 'beach') {
+            markEgg('island-collectible');
+            addCollectible('golden-seashell', '🐚', 'Golden Seashell', '“A quiet little treasure from the shore for Captain Jagriti.” ✨');
+            openIslandSpotView('beach');
+          } else if (d === 'stars') {
+            markEgg('island-collectible');
+            addCollectible('starry-constellation', '⭐', 'Starry Constellation', '“Here\'s one more little star for the girl who once dreamed of reaching the sky. ✨”');
+            openIslandSpotView('stars');
+          } else if (d === 'pond') {
+            goScene('POND');
+          } else if (d === 'garden') {
+            goScene('GARDEN');
+          } else if (d === 'village') {
+            openIslandSpotView('village');
+          } else if (d === 'picnic') {
+            openIslandSpotView('picnic');
+          }
         });
       });
+
+      $('rebloomButterfliesBtn')?.addEventListener('click', () => {
+        populateMeadowButterflies();
+        triggerScreenButterflyBloom(36);
+      });
+
+      function openIslandSpotView(spotKey) {
+        const info = ISLAND_SPOT_DATA[spotKey];
+        if (!info) return;
+        const meadow = $('islandSpotMeadow');
+        if (meadow) {
+          meadow.className = `island-scene-meadow ${info.theme}`;
+        }
+        if ($('spotViewBadge')) $('spotViewBadge').textContent = info.badge;
+        if ($('spotViewEmojis')) $('spotViewEmojis').textContent = info.emojis;
+        if ($('spotViewTitle')) $('spotViewTitle').textContent = info.title;
+        if ($('spotViewNote')) $('spotViewNote').textContent = info.note;
+        if ($('spotViewScenery')) $('spotViewScenery').textContent = info.scenery;
+        triggerGentleVibration([35, 50, 35]);
+        goScene('ISLAND_SPOT');
+      }
 
       // Letters & 5-Tap Signature Secret
       function renderLetter(kind) {
@@ -1440,6 +1865,7 @@
           sigTaps = 0;
           markEgg('five-tap-sky');
           savedLetterScrollY = window.scrollY || window.pageYOffset || 0;
+          triggerGentleVibration([55, 80, 55, 110, 75]);
           $('skySecretOverlay')?.classList.add('open');
         }
       });
@@ -1458,9 +1884,46 @@
       });
 
       // Eternal Rose Garden
-      $('roseDomeBtn')?.addEventListener('click', () => $('roseDomeBtn')?.classList.add('bloomed'));
+      function spawnRosePetals() {
+        const stage = $('roseGardenStage');
+        const dome = $('roseDomeBtn');
+        const glyph = $('roseGlyphIcon');
+        const status = $('roseDomeStatus');
+        if (dome) dome.classList.add('bloomed');
+        if (glyph) glyph.textContent = '🌹';
+        if (status) status.textContent = 'Bloomed ✨';
+        if (!stage) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const drifts = [
+          { sx: -12, ex: -84, dy: 82, rot: -55 },
+          { sx: 10, ex: 78, dy: 90, rot: 62 },
+          { sx: -6, ex: -48, dy: 108, rot: -38 },
+          { sx: 8, ex: 52, dy: 104, rot: 44 },
+          { sx: 0, ex: -96, dy: 52, rot: -70 },
+          { sx: 0, ex: 94, dy: 58, rot: 68 }
+        ];
+
+        drifts.forEach((d, idx) => {
+          const petal = document.createElement('span');
+          petal.className = 'floating-rose-petal';
+          petal.textContent = idx % 2 === 0 ? '🌸' : '🌹';
+          petal.style.setProperty('--px-start', `${d.sx}px`);
+          petal.style.setProperty('--px-end', `${d.ex}px`);
+          petal.style.setProperty('--py-drift', `${d.dy}px`);
+          petal.style.setProperty('--prot', `${d.rot}deg`);
+          petal.style.animationDelay = `${idx * 90}ms`;
+          stage.appendChild(petal);
+          petal.addEventListener('animationend', () => petal.remove(), { once: true });
+        });
+      }
+
+      $('roseDomeBtn')?.addEventListener('click', () => {
+        spawnRosePetals();
+        triggerGentleVibration([40, 50, 40]);
+      });
       $('saveRoseBtn')?.addEventListener('click', () => {
-        $('roseDomeBtn')?.classList.add('bloomed');
+        spawnRosePetals();
         markEgg('eternal-rose');
         addCollectible('eternal-rose', '🌹', 'Eternal Rose', '“For every little dream that deserves to keep blooming. ✨”');
       });
