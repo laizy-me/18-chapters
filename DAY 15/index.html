@@ -169,6 +169,15 @@
       .action-bar { flex-wrap: nowrap; gap: 12px; }
       .btn-storybook, .btn-parchment { width: auto; }
     }
+
+    .cloudy-ambience-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
     .cloud-puff-drift {
       position: absolute;
       border-radius: 999px;
@@ -2017,7 +2026,7 @@
 
       function applyNight(isNight) {
         document.body.classList.toggle('night-mode', isNight);
-        $('themeToggleBtn').textContent = isNight ? '☀️' : '🌙';
+        if ($('themeToggleBtn')) $('themeToggleBtn').textContent = isNight ? '☀️' : '🌙';
       }
       if (localStorage.getItem(THEME_KEY) === 'true') state.night = true;
       $('themeToggleBtn')?.addEventListener('click', () => {
@@ -2027,6 +2036,8 @@
         applyNight(state.night);
       });
 
+      // Ensure the initial scene always renders cleanly even if localStorage was stale
+      if (!SCENES.includes(state.scene)) state.scene = 'AIRPORT';
       applyNight(state.night);
       syncCounters();
       goScene(state.scene, false);
