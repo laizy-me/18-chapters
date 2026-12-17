@@ -128,12 +128,12 @@
 
     @media (max-width: 520px) {
       .hide-xs { display: none; }
-      .hud-btn { padding: 0 10px; font-size: 11.5px; min-height: 40px; }
-      .hud-icon { width: 40px; min-height: 40px; }
-      .top-hud { padding: max(6px, env(safe-area-inset-top)) 8px 6px; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .hud-btn { padding: 0 9px; font-size: 11px; min-height: 36px; line-height: 1; }
+      .hud-icon { width: 36px; min-height: 36px; }
+      .top-hud { padding: max(10px, env(safe-area-inset-top)) 8px 8px; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; align-items: center; }
       .top-hud::-webkit-scrollbar { display: none; }
-      .hud-group { flex-wrap: nowrap; flex-shrink: 0; }
-      .story-main { padding: 64px 10px 76px; }
+      .hud-group { flex-wrap: nowrap; flex-shrink: 0; gap: 4px; }
+      .story-main { padding: 68px 10px 76px; }
       .storybook-card { padding: 14px 12px; margin-bottom: 16px; border-radius: 20px; border-width: 2px; }
       .storybook-card h1 { font-size: 22px; line-height: 1.25; }
       .scene-banner-top { gap: 8px; margin-bottom: 12px; }
@@ -143,6 +143,38 @@
       .action-bar { gap: 10px; margin-top: 14px; flex-direction: column; align-items: stretch; }
       .btn-storybook, .btn-parchment { min-height: 44px; padding: 0 16px; font-size: 13px; width: 100%; }
       .spot-pin { min-width: 40px; min-height: 36px; padding: 4px 9px; font-size: 11px; }
+      /* Paw Island: stack map art above a clean, non-overlapping 2-column button grid on phones */
+      #view-ISLAND .illustrated-stage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 10px;
+        min-height: 0;
+        background: var(--sky);
+      }
+      #view-ISLAND .illustrated-stage .scene-art {
+        grid-column: 1 / -1;
+        min-height: 0;
+        height: auto;
+        border-radius: 12px;
+      }
+      #view-ISLAND .spot-pin {
+        position: static !important;
+        transform: none !important;
+        width: 100%;
+        min-height: 46px;
+        font-size: 12px;
+        padding: 8px 6px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.25;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #view-ISLAND .spot-pin[data-dest="pond"] {
+        grid-column: 1 / -1;
+      }
       .cabin-seat-strip { gap: 10px; padding: 10px 4px 8px; margin-top: 10px; scroll-snap-type: x mandatory; }
       .passenger-doodle-btn { min-width: 88px; min-height: 82px; padding: 8px 10px; font-size: 12px; scroll-snap-align: start; }
       .island-grid-row { gap: 10px; margin-top: 12px; }
