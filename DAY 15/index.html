@@ -128,31 +128,46 @@
 
     @media (max-width: 520px) {
       .hide-xs { display: none; }
-      .hud-btn { padding: 0 11px; font-size: 11.5px; min-height: 38px; }
-      .hud-icon { width: 38px; }
-      .story-main { padding: 82px 16px 96px; }
-      .storybook-card { padding: 22px 18px; margin-bottom: 24px; border-radius: 28px; }
-      .scene-banner-top { gap: 12px; margin-bottom: 16px; }
-      .illustrated-stage { min-height: 245px; border-radius: 22px; }
-      .scene-art { min-height: 245px; object-fit: cover; }
-      .bubble-strip { padding: 16px 18px; margin-top: 18px; font-size: 22px; line-height: 1.45; }
-      .action-bar { gap: 14px; margin-top: 20px; }
-      .btn-storybook, .btn-parchment { min-height: 44px; padding: 0 18px; font-size: 12.5px; }
-      .spot-pin { min-height: 44px; padding: 7px 12px; font-size: 12px; }
-      .cabin-seat-strip { gap: 12px; padding: 14px 6px 10px; margin-top: 14px; }
-      .passenger-doodle-btn { min-width: 90px; min-height: 84px; padding: 8px 10px; }
-      .island-grid-row { gap: 12px; margin-top: 16px; }
-      .pond-scene-box { padding: 20px 16px; }
+      .hud-btn { padding: 0 10px; font-size: 11.5px; min-height: 40px; }
+      .hud-icon { width: 40px; min-height: 40px; }
+      .top-hud { padding: max(6px, env(safe-area-inset-top)) 8px 6px; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .top-hud::-webkit-scrollbar { display: none; }
+      .hud-group { flex-wrap: nowrap; flex-shrink: 0; }
+      .story-main { padding: 64px 10px 76px; }
+      .storybook-card { padding: 14px 12px; margin-bottom: 16px; border-radius: 20px; border-width: 2px; }
+      .storybook-card h1 { font-size: 22px; line-height: 1.25; }
+      .scene-banner-top { gap: 8px; margin-bottom: 12px; }
+      .illustrated-stage { min-height: 220px; border-radius: 16px; }
+      .scene-art { min-height: 220px; width: 100%; height: auto; object-fit: contain; }
+      .bubble-strip { padding: 12px 14px; margin-top: 12px; font-size: 16px; font-family: 'Quicksand', sans-serif; font-weight: 600; line-height: 1.5; }
+      .action-bar { gap: 10px; margin-top: 14px; flex-direction: column; align-items: stretch; }
+      .btn-storybook, .btn-parchment { min-height: 44px; padding: 0 16px; font-size: 13px; width: 100%; }
+      .spot-pin { min-width: 40px; min-height: 36px; padding: 4px 9px; font-size: 11px; }
+      .cabin-seat-strip { gap: 10px; padding: 10px 4px 8px; margin-top: 10px; scroll-snap-type: x mandatory; }
+      .passenger-doodle-btn { min-width: 88px; min-height: 82px; padding: 8px 10px; font-size: 12px; scroll-snap-align: start; }
+      .island-grid-row { gap: 10px; margin-top: 12px; }
+      .pond-scene-box { padding: 16px 12px; font-size: 16px; line-height: 1.55; }
+      #letterParagraphsHost { font-size: 16.5px !important; font-family: 'Quicksand', sans-serif !important; line-height: 1.68 !important; }
+      #letterParagraphsHost p { margin-bottom: 12px !important; }
+      #popupBody { font-size: 16px !important; font-family: 'Quicksand', sans-serif !important; line-height: 1.6 !important; }
+      .sky-secret-card p { font-size: 16.5px !important; font-family: 'Quicksand', sans-serif !important; line-height: 1.65 !important; }
     }
 
-    /* Soft Cloudy Drift Layer Across Scenes */
-    .cloudy-ambience-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 4;
-      overflow: hidden;
-      opacity: 0.48;
+    @media (min-width: 521px) and (max-width: 900px) {
+      .story-main { padding: 72px 16px 84px; max-width: 780px; }
+      .storybook-card { padding: 20px 18px; border-radius: 22px; }
+      .illustrated-stage { border-radius: 18px; }
+      .scene-art { width: 100%; height: auto; }
+      .action-bar { flex-wrap: wrap; gap: 10px; }
+    }
+
+    @media (min-width: 901px) {
+      .story-main { padding: 76px 24px 88px; max-width: 980px; }
+      .storybook-card { padding: 22px 24px; border-radius: 26px; }
+      .illustrated-stage { border-radius: 20px; }
+      .scene-art { width: 100%; height: auto; }
+      .action-bar { flex-wrap: nowrap; gap: 12px; }
+      .btn-storybook, .btn-parchment { width: auto; }
     }
     .cloud-puff-drift {
       position: absolute;
@@ -1099,28 +1114,71 @@
         <div class="scene-banner-top">
           <span class="chapter-tag">Paw Island • Butterfly Garden</span>
           <button type="button" class="btn-parchment" data-jump="ISLAND">← Back to Paw Island</button>
-    </div>
-  </div>
-</div>
-</section>
+        </div>
+
+        <div id="butterflyGardenMeadow" class="butterfly-garden-meadow">
+          <svg viewBox="0 0 800 320" style="display:block;width:100%;height:auto;border-radius:16px;border:1.5px solid var(--gold);" role="img" aria-label="Hand-drawn Butterfly Garden with pastel sky, flower bushes, garden arch, stepping stones, and blooming flowers">
+            <defs>
+              <linearGradient id="bfGardenSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C8E6FF" />
+                <stop offset="60%" stop-color="#F2E4FF" />
+                <stop offset="100%" stop-color="#FCE5F0" />
+              </linearGradient>
+              <linearGradient id="bfMeadowHill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C6EBC8" />
+                <stop offset="100%" stop-color="#9BD3A4" />
+              </linearGradient>
+            </defs>
+            <rect width="800" height="320" fill="url(#bfGardenSky)" />
+            <!-- Soft Distant Hills -->
+            <path d="M0 190 Q190 135 400 182 Q610 130 800 186 L800 320 L0 320 Z" fill="#D5F0D8" stroke="#482F61" stroke-width="1.8" />
+            <path d="M0 222 Q240 184 520 220 Q680 196 800 220 L800 320 L0 320 Z" fill="url(#bfMeadowHill)" stroke="#482F61" stroke-width="2" />
+            <!-- Garden Flower Arch -->
+            <path d="M320 218 C320 112, 480 112, 480 218" fill="none" stroke="#8C629E" stroke-width="6" stroke-linecap="round" />
+            <g fill="#F8B4CE" stroke="#482F61" stroke-width="1.4">
+              <circle cx="332" cy="158" r="10" /><circle cx="362" cy="126" r="11" /><circle cx="400" cy="116" r="12" />
+              <circle cx="438" cy="126" r="11" /><circle cx="468" cy="158" r="10" />
+            </g>
+            <!-- Winding Stone Garden Path -->
+            <path d="M400 212 Q382 254 416 284 Q442 304 426 320" fill="none" stroke="#FFF8EE" stroke-width="22" stroke-linecap="round" opacity="0.78" />
+            <!-- Lush Flower Bushes & Blossoms -->
+            <g stroke="#482F61" stroke-width="1.8">
+              <ellipse cx="115" cy="242" rx="74" ry="30" fill="#88C999" />
+              <ellipse cx="685" cy="244" rx="78" ry="32" fill="#88C999" />
+              <circle cx="88" cy="228" r="9" fill="#89CFF0" /><circle cx="122" cy="222" r="10" fill="#F7A8C8" /><circle cx="152" cy="232" r="9" fill="#C8A8F8" />
+              <circle cx="654" cy="230" r="9" fill="#F9D68A" /><circle cx="688" cy="222" r="10" fill="#89CFF0" /><circle cx="722" cy="232" r="9" fill="#F7A8C8" />
+              <circle cx="235" cy="274" r="9" fill="#89CFF0" /><circle cx="272" cy="266" r="10" fill="#F9D68A" /><circle cx="536" cy="272" r="10" fill="#C8A8F8" /><circle cx="576" cy="264" r="9" fill="#F7A8C8" />
+            </g>
+          </svg>
+
+          <p class="font-hand" style="font-size:24px;line-height:1.42;margin:14px auto 6px;max-width:560px;position:relative;z-index:2;">
+            “Blue, lavender, rose-pink, and golden butterflies dance between blooming flowers—just like little sparks of joy made for Captain Jagriti. 🦋💙🌸”
+          </p>
+          <div class="meadow-flower-row" aria-hidden="true">🌸 🌷 🌼 💙 💜 🌸 🌻</div>
+        </div>
+
+        <div class="action-bar">
+          <button id="rebloomButterfliesBtn" type="button" class="btn-parchment">🦋 Bloom More Butterflies</button>
+          <button type="button" class="btn-storybook" data-jump="ISLAND">← Back to Paw Island</button>
+        </div>
+      </div>
+    </section>
 
     <!-- ================================================================= -->
-    <!-- SCENE 6C: PAW VILLAGE, TREASURE BEACH, PICNIC MEADOW & STARRY HILL  -->
+    <!-- SCENE 6C: PAW ISLAND SPOT VIEW (VILLAGE, BEACH, PICNIC, STARS)    -->
     <!-- ================================================================= -->
     <section id="view-ISLAND_SPOT" class="scene-view">
       <div class="storybook-card">
         <div class="scene-banner-top">
-          <span id="spotViewBadge" class="chapter-tag">Paw Island • Destination</span>
+          <span id="spotViewBadge" class="chapter-tag">Paw Island</span>
           <button type="button" class="btn-parchment" data-jump="ISLAND">← Back to Paw Island</button>
         </div>
 
         <div id="islandSpotMeadow" class="island-scene-meadow theme-village">
-          <div style="max-width:540px;margin:0 auto;">
-            <div id="spotViewEmojis" style="font-size:30px;margin-bottom:6px;">🏡 🐾 🌸 ✨</div>
-            <h2 id="spotViewTitle" class="font-serif" style="margin:0 0 8px;font-size:clamp(1.4rem,4.5vw,1.9rem);">Paw Village</h2>
-            <p id="spotViewNote" class="font-hand" style="font-size:24px;line-height:1.42;margin:0 0 10px;"></p>
-            <div id="spotViewScenery" class="island-scenic-row" aria-hidden="true">🏡 🌷 🐾 🌼 🏡</div>
-          </div>
+          <div id="spotViewEmojis" style="font-size:32px;margin-bottom:8px;">🏡 🐾 🌸 ✨</div>
+          <h2 id="spotViewTitle" class="font-serif" style="margin:0 0 10px;font-size:26px;">Paw Village</h2>
+          <p id="spotViewNote" class="font-hand" style="font-size:24px;line-height:1.45;margin:0 auto;max-width:560px;"></p>
+          <div id="spotViewScenery" class="island-scenic-row" aria-hidden="true">🏡 🌷 🐾 🌼 🏡</div>
         </div>
 
         <div class="action-bar">
