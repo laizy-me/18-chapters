@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Chapter XV — Captain Jagriti: The Sky Was Always Yours ✈️💖🦋</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Unified GitHub Pages Shared Essentials (Relative Paths Only) -->
+  <link rel="stylesheet" href="../essentials/memory.css" />
+  <link rel="stylesheet" href="../essentials/shared.css" />
+  <script defer src="../essentials/config.js"></script>
+  <script defer src="../essentials/memory.js"></script>
+  <script defer src="../essentials/shared.js"></script>
+
+  <style>
+    /* ===================================================================== */
+    /* 1. DAY & NIGHT STORYBOOK PALETTE + HAND-DRAWN DOODLE TOKENS          */
+    /* ===================================================================== */
+    :root {
+      --cream: #FFF8EE;
+      --parchment: #F6EAD8;
+      --lavender: #E6D7FA;
+      --pink: #F8C8DC;
+      --sky: #CEE8FC;
+      --gold: #C79A48;
+      --ink: #35224A;
+      --ink-soft: #62467D;
+      --surface: rgba(255, 250, 241, 0.95);
+      --popup-bg: #FFF9EE;
+      --shadow-soft: 0 16px 38px -12px rgba(42, 22, 66, 0.24);
+      --glow-color: rgba(248, 184, 212, 0.45);
+    }
+
+    body.night-mode {
+      --cream: #141938;
+      --parchment: #1D244C;
+      --lavender: #292256;
+      --pink: #3D1F46;
+      --sky: #0E1D3D;
+      --gold: #E6C378;
+      --ink: #F9EFFF;
+      --ink-soft: #CBB8EC;
+      --surface: rgba(22, 27, 58, 0.96);
+      --popup-bg: #1B2147;
+      --shadow-soft: 0 20px 46px -12px rgba(3, 6, 20, 0.82);
+      --glow-color: rgba(230, 195, 120, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 10%, rgba(255, 232, 178, 0.48) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(248, 200, 220, 0.36) 0%, transparent 44%),
+        linear-gradient(175deg, var(--sky) 0%, var(--lavender) 55%, var(--cream) 100%);
+      background-attachment: fixed;
+      min-height: 100dvh;
+      transition: background 0.45s ease, color 0.35s ease;
+    }
+
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .font-hand { font-family: 'Caveat', cursive; }
+    .font-mono { font-family: 'Courier Prime', monospace; }
+    .hidden { display: none !important; }
+
+    /* ===================================================================== */
+    /* 2. TOP BAR & NAVIGATION DRAWER                                        */
+    /* ===================================================================== */
+    .top-hud {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+      background: var(--surface);
+      border-bottom: 2px solid var(--gold);
+      backdrop-filter: blur(8px);
+    }
+
+    .hud-group { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease;
+    }
+    .hud-btn:active { transform: scale(0.95); }
+    .hud-icon { width: 34px; padding: 0; font-size: 14px; }
+
+    @media (max-width: 520px) {
+      .hide-xs { display: none; }
+      .hud-btn { padding: 0 8px; font-size: 10px; min-height: 32px; }
+      .hud-icon { width: 32px; }
+    }
+
+    .journal-drawer {
+      position: fixed;
+      top: 52px;
+      right: 10px;
+      z-index: 72;
+      width: min(310px, calc(100vw - 20px));
+      border-radius: 20px;
+      border: 2px solid var(--gold);
+      background: var(--popup-bg);
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+      padding: 14px;
+    }
+
+    .drawer-scene-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 3. MAIN STORYBOOK STAGE & DOODLE SCENES                                */
+    /* ===================================================================== */
+    .story-main {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 62px 12px 68px;
+    }
+
+    .scene-view { display: none; }
+    .scene-view.active { display: block; animation: fadeScene 0.35s ease; }
+    @keyframes fadeScene { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .storybook-card {
+      border-radius: 24px;
+      border: 2.5px solid var(--gold);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .scene-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: 'Courier Prime', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .illustrated-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: var(--sky);
+    }
+
+    .scene-art { display: block; width: 100%; height: auto; }
+
+    /* In-Scene Interactive Hotspots */
+    .spot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      min-width: 42px;
+      min-height: 42px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: var(--popup-bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(24, 14, 40, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .spot-pin:hover { transform: translate(-50%, -54%); }
+    .spot-pin:active { transform: translate(-50%, -48%) scale(0.95); }
+    .spot-pin.hint-ring { box-shadow: 0 0 0 6px var(--glow-color), 0 8px 18px rgba(0, 0, 0, 0.3); }
+
+    /* Front-Page Popping Secret Heart */
+    .front-heart-pop-btn {
+      position: relative;
+      min-width: 46px;
+      min-height: 46px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: var(--parchment);
+      font-size: 22px;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .front-heart-pop-btn.popped { transform: scale(1.24) rotate(-8deg); }
+
+    /* Storybook Doodle Motion Keyframes */
+    .cloud-drift { animation: cloudGlide 14s ease-in-out infinite alternate; }
+    .cloud-drift-rev { animation: cloudGlideRev 11s ease-in-out infinite alternate; }
+    @keyframes cloudGlide { from { transform: translateX(-14px); } to { transform: translateX(16px); } }
+    @keyframes cloudGlideRev { from { transform: translateX(12px); } to { transform: translateX(-12px); } }
+
+    .plane-glide { transform-box: fill-box; transform-origin: center; animation: planeBob 7.5s ease-in-out infinite alternate; }
+    @keyframes planeBob { from { transform: translate(-14px, 4px); } to { transform: translate(18px, -5px); } }
+
+    .char-blink { transform-box: fill-box; transform-origin: center; animation: eyeBlink 4.2s ease-in-out infinite; }
+    @keyframes eyeBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+
+    .tail-wag { transform-box: fill-box; transform-origin: left center; animation: tailWag 1.3s ease-in-out infinite alternate; }
+    @keyframes tailWag { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+
+    .puppy-peek { transform-box: fill-box; transform-origin: center bottom; animation: peekCycle 4.6s ease-in-out infinite; }
+    @keyframes peekCycle {
+      0%, 28% { transform: translateY(14px); opacity: 0.15; }
+      44%, 72% { transform: translateY(0px); opacity: 1; }
+      88%, 100% { transform: translateY(14px); opacity: 0.15; }
+    }
+
+    .paw-step-1 { opacity: 0; animation: pawFade 3.2s ease-in-out 0.15s infinite; }
+    .paw-step-2 { opacity: 0; animation: pawFade 3.2s ease-in-out 0.85s infinite; }
+    .paw-step-3 { opacity: 0; animation: pawFade 3.2s ease-in-out 1.55s infinite; }
+    .paw-step-4 { opacity: 0; animation: pawFade 3.2s ease-in-out 2.25s infinite; }
+    @keyframes pawFade { 0%, 15% { opacity: 0; } 35%, 70% { opacity: 0.85; } 100% { opacity: 0; } }
+
+    /* ===================================================================== */
+    /* 4. CABIN CREW STRIP (16 BABIES — NO DASHBOARD CARDS, PURE DOODLES)  */
+    /* ===================================================================== */
+    .cabin-manifest-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 640px) { .cabin-manifest-bar { grid-template-columns: 1fr; } }
+
+    .cabin-seat-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 4px 6px;
+      margin-top: 10px;
+      scrollbar-width: thin;
+    }
+
+    .passenger-doodle-btn {
+      flex: 0 0 auto;
+      min-width: 82px;
+      min-height: 76px;
+      padding: 6px 8px;
+      border-radius: 16px;
+      border: 1.8px solid var(--gold);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .passenger-doodle-btn.active { background: var(--pink); transform: translateY(-2px); }
+
+    /* ===================================================================== */
+    /* 5. PAW ISLAND, SECRET HEART POND, LETTERS, ETERNAL ROSE & 5-TAP SKY  */
+    /* ===================================================================== */
+    .island-grid-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pond-scene-box {
+      padding: 14px;
+      border-radius: 18px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, var(--pink) 0%, var(--lavender) 52%, var(--sky) 100%);
+      text-align: center;
+    }
+
+    .rose-dome-trigger {
+      margin: 12px auto;
+      width: 152px;
+      height: 152px;
+      border-radius: 76px 76px 24px 24px;
+      border: 2.5px solid var(--gold);
+      background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.85), rgba(230, 215, 250, 0.55));
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .rose-dome-trigger.bloomed {
+      transform: scale(1.06);
+      box-shadow: 0 0 26px var(--glow-color);
+    }
+
+    /* Full-Screen 5-Tap Sky Secret Overlay */
+    .sky-secret-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #B9DCFA 0%, #E7D6FA 52%, #FCE0EC 100%);
+      color: #2E1D44;
+    }
+    body.night-mode .sky-secret-overlay {
+      background: linear-gradient(180deg, #090E29 0%, #241A4C 56%, #3A1F49 100%);
+      color: #F9EFFF;
+    }
+    .sky-secret-overlay.open { display: flex; }
+
+    .sky-secret-card {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 540px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      border-radius: 24px;
+      border: 2.5px solid var(--gold);
+      background: var(--popup-bg);
+      color: var(--ink);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* ===================================================================== */
+    /* 6. ACTION ROWS, POPUP MODAL & GENTLE WHOLE-SCREEN HEARTBEAT GLOW    */
+    /* ===================================================================== */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-storybook {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: linear-gradient(135deg, #F6A7C4 0%, #C7A6F5 100%);
+      color: #241338;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-parchment {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bubble-strip {
+      margin-top: 10px;
+      padding: 11px 15px;
+      border-radius: 18px;
+      border: 2px solid var(--gold);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    #screenHeartbeatGlow {
+      position: fixed;
+      inset: 0;
+      z-index: 88;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, var(--glow-color) 0%, rgba(247, 150, 188, 0.34) 100%);
+      transition: opacity 0.24s ease;
+    }
+    #screenHeartbeatGlow.active { opacity: 1; }
+
+    /* Centered Storybook Popup Modal (Dark-Mode Aware) */
+    .storybook-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(18, 10, 32, 0.65);
+      backdrop-filter: blur(4px);
+    }
+    .storybook-modal-backdrop.open { display: flex; }
+
+    .storybook-modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 84dvh;
+      overflow-y: auto;
+      border-radius: 22px;
+      border: 2.5px solid var(--gold);
+      background: var(--popup-bg);
+      color: var(--ink);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .sig-secret-trigger {
+      background: none;
+      border: none;
+      padding: 2px 6px;
+      font-family: 'Caveat', cursive;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" src="./msc_15.mp3" loop preload="none"></audio>
+  <div id="screenHeartbeatGlow" aria-hidden="true"></div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-hud">
+    <div class="hud-group">
+      <a href="../index.html" class="hud-btn">← Chapters</a>
+      <button id="goBackBtn" type="button" class="hud-btn">← Back</button>
+      <button id="hintBtn" type="button" class="hud-btn">💡 Hint</button>
+    </div>
+    <div class="hud-group">
+      <button id="musicToggleBtn" type="button" class="hud-btn">▶ Aashayein</button>
+      <button id="eggsCounterBtn" type="button" class="hud-btn" aria-label="Easter eggs discovered">✦ <span id="eggsCountTxt">0/10</span></button>
+      <button id="themeToggleBtn" type="button" class="hud-btn hud-icon" aria-label="Toggle dark mode">🌙</button>
+      <button id="journalDrawerBtn" type="button" class="hud-btn">📓 <span class="hide-xs">Journal</span></button>
+    </div>
+  </header>
+
+  <!-- COLLAPSIBLE STORYBOOK TRAVEL JOURNAL DRAWER -->
+  <aside id="journalDrawer" class="journal-drawer hidden" aria-label="Chapter XV Travel Journal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong class="font-serif" style="font-size:15px;">Chapter XV • Flight JG-018</strong>
+      <button id="closeJournalDrawerBtn" type="button" class="hud-btn hud-icon">✕</button>
+    </div>
+    <p id="journalSummaryTxt" style="margin:6px 0 4px;font-size:12px;color:var(--ink-soft);">17 December 2026 • Four Days Until Eighteen</p>
+    <p id="journalEggsTxt" style="margin:0 0 8px;font-size:11.5px;font-weight:700;color:var(--gold);">Easter Eggs: 0/10</p>
+    <div class="drawer-scene-list">
+      <button type="button" class="btn-parchment" data-jump="AIRPORT">🌅 Airport</button>
+      <button type="button" class="btn-parchment" data-jump="HALLWAY">🚶 Hallway</button>
+      <button type="button" class="btn-parchment" data-jump="COCKPIT">✈️ Cockpit</button>
+      <button type="button" class="btn-parchment" data-jump="CABIN">🐾 16 Babies</button>
+      <button type="button" class="btn-parchment" data-jump="FLIGHT">🗺️ Flight &amp; Map</button>
+      <button type="button" class="btn-parchment" data-jump="ISLAND">🏝️ Paw Island</button>
+      <button type="button" class="btn-parchment" data-jump="POND">💖 Heart Pond</button>
+      <button type="button" class="btn-parchment" data-jump="GARDEN">🌹 Eternal Rose</button>
+    </div>
+  </aside>
+
+  <main class="story-main">
+    <!-- ================================================================= -->
+    <!-- SCENE 1: SUNRISE AIRPORT & POPPING SECRET HEART                    -->
+    <!-- ================================================================= -->
+    <section id="view-AIRPORT" class="scene-view active">
+      <div class="storybook-card">
+        <div class="scene-banner-top">
+          <div>
+            <span class="chapter-tag">Chapter XV • 17 December 2026 • Four Days Until Eighteen</span>
+            <h1 class="font-serif" style="margin:6px 0 2px;font-size:clamp(1.5rem,5vw,2.2rem);">Captain Jagriti: The Sky Was Always Yours</h1>
+          </div>
+          <button id="frontHeartBtn" type="button" class="front-heart-pop-btn" aria-label="Tap the little heart for a secret note">💖</button>
+        </div>
+
+        <div class="illustrated-stage">
+          <svg id="airportArtSvg" class="scene-art" viewBox="0 0 880 410" aria-label="Hand-drawn sunrise airport scene with terminal windows, moving clouds, little airplane, clock, flipping departure board, coffee cart, and Captain Jagriti">
+            <defs>
+              <linearGradient id="skySunrise" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C7E6FC" />
+                <stop offset="56%" stop-color="#F8DFD8" />
+                <stop offset="100%" stop-color="#FFEBB5" />
+              </linearGradient>
+              <linearGradient id="sunBeam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFF5C2" stop-opacity="0.5" />
+                <stop offset="100%" stop-color="#FFF5C2" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <rect x="0" y="0" width="880" height="255" fill="url(#skySunrise)" />
+            <circle cx="725" cy="84" r="36" fill="#FFE28A" stroke="#482F61" stroke-width="2" />
+
+            <g class="cloud-drift" fill="#FFFDF8" stroke="#482F61" stroke-width="1.8">
+              <path d="M95 76 C95 62, 114 60, 123 67 C132 56, 152 58, 157 70 C170 70, 175 77, 172 84 L99 84 C94 84, 94 79, 95 76 Z" />
+            </g>
+            <g class="cloud-drift-rev" fill="#FFFDF8" stroke="#482F61" stroke-width="1.8">
+              <path d="M475 64 C475 51, 492 49, 500 56 C508 46, 525 48, 530 58 C541 58, 545 65, 542 71 L478 71 C474 71, 474 67, 475 64 Z" />
+            </g>
+
+            <g class="plane-glide" transform="translate(565, 168)">
+              <ellipse cx="0" cy="0" rx="58" ry="14" fill="#FFFDF8" stroke="#482F61" stroke-width="2" />
+              <polygon points="-12,3 -40,28 10,7" fill="#E6D7FA" stroke="#482F61" stroke-width="1.8" />
+              <polygon points="-48,-5 -66,-24 -38,-9" fill="#F8C8DC" stroke="#482F61" stroke-width="1.8" />
+            </g>
+
+            <polygon points="150,25 320,25 430,410 75,410" fill="url(#sunBeam)" />
+            <rect x="0" y="252" width="880" height="158" fill="#F7EBD8" stroke="#482F61" stroke-width="2.2" />
+
+            <!-- Vintage Airport Clock -->
+            <g transform="translate(440, 68)">
+              <circle cx="0" cy="0" r="28" fill="#FFFDF8" stroke="#482F61" stroke-width="2.4" />
+              <line x1="0" y1="0" x2="0" y2="-15" stroke="#482F61" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="0" y1="0" x2="12" y2="5" stroke="#C79A48" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <!-- Flipping Departure Board -->
+            <g transform="translate(165, 96)">
+              <rect x="0" y="0" width="224" height="92" rx="14" fill="#2D2242" stroke="#C79A48" stroke-width="3" />
+              <rect x="10" y="10" width="204" height="72" rx="8" fill="#FFFDF8" />
+              <text id="depLine1" x="112" y="33" text-anchor="middle" font-family="Courier Prime, monospace" font-size="11.5" font-weight="700" fill="#35224A">SPECIAL FLIGHT JG-018</text>
+              <text id="depLine2" x="112" y="53" text-anchor="middle" font-family="Courier Prime, monospace" font-size="10.5" font-weight="700" fill="#62467D">CAPTAIN: JAGRITI</text>
+              <text id="depLine3" x="112" y="72" text-anchor="middle" font-family="Courier Prime, monospace" font-size="10" font-weight="700" fill="#35224A">DESTINATION: A LITTLE CHILDHOOD DREAM</text>
+            </g>
+
+            <!-- Coffee Cart -->
+            <g transform="translate(48, 215)">
+              <rect x="0" y="22" width="92" height="58" rx="10" fill="#FCE5EE" stroke="#482F61" stroke-width="2" />
+              <text x="46" y="54" text-anchor="middle" font-family="Caveat, cursive" font-size="20" font-weight="700" fill="#35224A">Vanilla Café</text>
+            </g>
+
+            <!-- Captain Jagriti Doodle Character -->
+            <g transform="translate(454, 232)">
+              <path d="M-24 84 C-22 44, -10 32, 0 32 C10 32, 22 44, 24 84 Z" fill="#6D5691" stroke="#35224A" stroke-width="2.2" />
+              <circle cx="0" cy="8" r="22" fill="#F5C7AC" stroke="#35224A" stroke-width="2.2" />
+              <path d="M-22 4 C-22 -16, 22 -16, 22 4 C16 -6, 8 -8, 0 -8 C-8 -8, -16 -6, -22 4 Z" fill="#1E1614" />
+              <polygon points="-20,-12 20,-12 16,-24 -16,-24" fill="#6D5691" stroke="#35224A" stroke-width="1.8" />
+              <g class="char-blink">
+                <circle cx="-7" cy="9" r="2.8" fill="#241714" /><circle cx="7" cy="9" r="2.8" fill="#241714" />
+              </g>
+              <path d="M-5 17 Q0 22 5 17" fill="none" stroke="#8C4A5E" stroke-width="1.9" stroke-linecap="round" />
+            </g>
+          </svg>
+
+          <button type="button" class="spot-pin" data-spot="board" style="left:31.5%;top:18%;">📋 Board</button>
+          <button type="button" class="spot-pin" data-spot="cafe" style="left:10.5%;top:49%;">☕ Café</button>
+          <button type="button" class="spot-pin" data-spot="captain" style="left:51.5%;top:49%;">✈️ Captain</button>
+        </div>
+
+        <div class="bubble-strip">
+          “A little Jagriti once dreamed of the sky—today, Flight JG-018 is waiting for Captain Jagriti.”
+        </div>
+
+        <div class="action-bar">
+          <button id="flipBoardBtn" type="button" class="btn-parchment">🔄 Flip Board</button>
+          <button id="toHallwayBtn" type="button" class="btn-storybook">Walk to Boarding Hallway →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SCENE 2: BOARDING HALLWAY & PEEKING PUPPY SUITCASE                -->
+    <!-- ================================================================= -->
+    <section id="view-HALLWAY" class="scene-view">
+      <div class="storybook-card">
+        <div class="scene-banner-top">
+          <span class="chapter-tag">Scene II • Boarding Hallway &amp; Gate 018</span>
+          <button type="button" class="btn-parchment" data-jump="AIRPORT">← Airport</button>
+        </div>
+
+        <div class="illustrated-stage">
+          <svg class="scene-art" viewBox="0 0 880 400" aria-label="Illustrated boarding hallway with Gate 018, paw prints across the floor, and a vintage suitcase with a peeking puppy">
+            <rect width="880" height="400" fill="#F3E8FC" />
+            <polygon points="170,235 710,235 850,400 30,400" fill="#E6D5F8" stroke="#482F61" stroke-width="2.2" />
+            <rect x="655" y="70" width="146" height="164" rx="16" fill="#FFF8EE" stroke="#482F61" stroke-width="2.5" />
+            <text x="728" y="108" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13.5" font-weight="700" fill="#35224A">GATE 018</text>
+            <text x="728" y="132" text-anchor="middle" font-family="Courier Prime, monospace" font-size="10.5" font-weight="700" fill="#62467D">JG-018 • PAW ISLAND</text>
+
+            <g class="paw-step-1" transform="translate(310, 335)" fill="#7A5699"><ellipse cx="0" cy="4" rx="6" ry="4.5" /><circle cx="-5" cy="-2" r="2.3" /><circle cx="0" cy="-4" r="2.3" /><circle cx="5" cy="-2" r="2.3" /></g>
+            <g class="paw-step-2" transform="translate(390, 312)" fill="#7A5699"><ellipse cx="0" cy="4" rx="6" ry="4.5" /><circle cx="-5" cy="-2" r="2.3" /><circle cx="0" cy="-4" r="2.3" /><circle cx="5" cy="-2" r="2.3" /></g>
+            <g class="paw-step-3" transform="translate(475, 290)" fill="#7A5699"><ellipse cx="0" cy="4" rx="6" ry="4.5" /><circle cx="-5" cy="-2" r="2.3" /><circle cx="0" cy="-4" r="2.3" /><circle cx="5" cy="-2" r="2.3" /></g>
+            <g class="paw-step-4" transform="translate(560, 268)" fill="#7A5699"><ellipse cx="0" cy="4" rx="6" ry="4.5" /><circle cx="-5" cy="-2" r="2.3" /><circle cx="0" cy="-4" r="2.3" /><circle cx="5" cy="-2" r="2.3" /></g>
+
+            <g class="puppy-peek" transform="translate(248, 240)">
+              <circle cx="0" cy="8" r="15" fill="#F7D5B0" stroke="#35224A" stroke-width="2" />
+              <ellipse cx="-13" cy="6" rx="5.5" ry="10" fill="#C9966B" stroke="#35224A" stroke-width="1.8" />
+              <ellipse cx="13" cy="6" rx="5.5" ry="10" fill="#C9966B" stroke="#35224A" stroke-width="1.8" />
+              <circle cx="-5" cy="6" r="2.2" fill="#241714" /><circle cx="5" cy="6" r="2.2" fill="#241714" />
+            </g>
+
+            <g transform="translate(208, 258)">
+              <rect x="4" y="10" width="76" height="46" rx="10" fill="#E6B282" stroke="#35224A" stroke-width="2.4" />
+              <path d="M24 10 L24 2 Q24 -2 30 -2 L54 -2 Q60 -2 60 2 L60 10" fill="none" stroke="#35224A" stroke-width="2.2" />
+            </g>
+          </svg>
+
+          <button type="button" class="spot-pin" data-spot="suitcase" style="left:28%;top:57%;">🧳 Suitcase</button>
+          <button type="button" class="spot-pin" data-spot="gate" style="left:82.5%;top:14%;">🚪 Gate 018</button>
+        </div>
+
+        <div class="bubble-strip">
+          “Attention, passengers of Flight JG-018! Captain Jagriti has arrived—sixteen impatient little passengers are waiting!”
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-parchment" data-jump="AIRPORT">← Back</button>
+          <button type="button" class="btn-storybook" data-jump="COCKPIT">Step Into Cockpit →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SCENE 3: COCKPIT (CAPTAIN JAGRITI & CO-PILOT DEVANSHU + 3-BEAT)   -->
+    <!-- ================================================================= -->
+    <section id="view-COCKPIT" class="scene-view">
+      <div class="storybook-card">
+        <div class="scene-banner-top">
+          <span class="chapter-tag">Scene III • Flight JG-018 Cockpit</span>
+          <button type="button" class="btn-parchment" data-jump="HALLWAY">← Hallway</button>
+        </div>
+
+        <div class="illustrated-stage">
+          <svg class="scene-art" viewBox="0 0 880 390" aria-label="Illustrated aircraft cockpit with Captain Jagriti, Co-Pilot Devanshu, cloud windows, controls, pink teddy, diary, and boarding pass">
+            <rect width="880" height="390" fill="#FFF7EB" />
+            <path d="M160 190 L160 92 C160 56, 195 38, 240 38 L410 38 L410 190 Z" fill="var(--sky)" stroke="#482F61" stroke-width="2.5" />
+            <path d="M470 190 L470 38 L640 38 C685 38, 720 56, 720 92 L720 190 Z" fill="var(--sky)" stroke="#482F61" stroke-width="2.5" />
+
+            <g class="cloud-drift" fill="#FFFDF8" stroke="#482F61" stroke-width="1.8">
+              <path d="M210 98 C210 84, 230 82, 239 90 C248 79, 268 81, 273 92 C285 92, 290 99, 287 106 L214 106 C210 106, 210 101, 210 98 Z" />
+            </g>
+
+            <!-- Captain Jagriti (Left) -->
+            <g transform="translate(300, 224)">
+              <path d="M-26 92 C-24 46, -12 34, 0 34 C12 34, 24 46, 26 92 Z" fill="#6D5691" stroke="#35224A" stroke-width="2.2" />
+              <circle cx="0" cy="8" r="24" fill="#F5C7AC" stroke="#35224A" stroke-width="2.2" />
+              <polygon points="-22,-12 22,-12 18,-25 -18,-25" fill="#6D5691" stroke="#35224A" stroke-width="1.8" />
+              <g class="char-blink"><circle cx="-7" cy="9" r="3" fill="#241714" /><circle cx="7" cy="9" r="3" fill="#241714" /></g>
+              <path d="M-5 17 Q0 22 5 17" fill="none" stroke="#8C4A5E" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Co-Pilot Devanshu (Right) -->
+            <g transform="translate(565, 224)">
+              <path d="M-26 92 C-24 46, -12 34, 0 34 C12 34, 24 46, 26 92 Z" fill="#5D749E" stroke="#35224A" stroke-width="2.2" />
+              <circle cx="0" cy="8" r="24" fill="#F4C7AC" stroke="#35224A" stroke-width="2.2" />
+              <path d="M-20 -12 C-17 -26, 17 -26, 20 -12 Z" fill="#5D749E" stroke="#35224A" stroke-width="1.8" />
+              <g class="char-blink"><circle cx="-7" cy="9" r="3" fill="#241714" /><circle cx="7" cy="9" r="3" fill="#241714" /></g>
+              <path d="M-6 17 Q0 23 6 17" fill="none" stroke="#35224A" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Cockpit Control Console -->
+            <path d="M110 304 L770 304 L805 390 L75 390 Z" fill="#E8D8F7" stroke="#482F61" stroke-width="2.4" />
+            <rect x="260" y="318" width="360" height="52" rx="12" fill="#FFFDF8" stroke="#482F61" stroke-width="2" />
+          </svg>
+
+          <button type="button" class="spot-pin" data-spot="devanshu" style="left:64%;top:44%;">🫡 Devanshu</button>
+          <button type="button" class="spot-pin" data-spot="teddy" style="left:20%;top:59%;">🧸 Teddy</button>
+          <button type="button" class="spot-pin" data-spot="diary" style="left:46%;top:74%;">📓 Diary</button>
+          <button type="button" class="spot-pin" data-spot="souvenirs" style="left:68%;top:74%;">🪪 ID &amp; Pass</button>
+        </div>
+
+        <div class="bubble-strip">
+          “Captain Jagriti, co-pilot Devanshu is ready! Tap the console controls below for three gentle heartbeats.”
+        </div>
+
+        <div class="action-bar">
+          <button id="threeBeatBtn" type="button" class="btn-parchment">💓 3 Heartbeats</button>
+          <button type="button" class="btn-storybook" data-jump="CABIN">Visit 16 Babies in Cabin →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SCENE 4: PASSENGER CABIN WITH ALL 16 BABIES (APP-U & CHIKU)       -->
+    <!-- ================================================================= -->
+    <section id="view-CABIN" class="scene-view">
+      <div class="storybook-card">
+        <div class="scene-banner-top">
+          <span class="chapter-tag">Scene IV • Passenger Cabin (16 Little Passengers)</span>
+          <button type="button" class="btn-parchment" data-jump="COCKPIT">← Cockpit</button>
+        </div>
+
+        <div class="illustrated-stage">
+          <svg id="cabinArtSvg" class="scene-art" viewBox="0 0 880 340" aria-label="Illustrated aircraft cabin with oval windows, seats, overhead bins, and wagging little passengers">
+            <rect width="880" height="340" fill="#F8F0FF" />
+            <rect x="70" y="52" width="110" height="54" rx="26" fill="var(--sky)" stroke="#482F61" stroke-width="2.2" />
+            <rect x="240" y="52" width="110" height="54" rx="26" fill="var(--sky)" stroke="#482F61" stroke-width="2.2" />
+            <rect x="530" y="52" width="110" height="54" rx="26" fill="var(--sky)" stroke="#482F61" stroke-width="2.2" />
+            <rect x="700" y="52" width="110" height="54" rx="26" fill="var(--sky)" stroke="#482F61" stroke-width="2.2" />
+
+            <!-- Cabin Seats & Cute Wagging Doodle -->
+            <rect x="110" y="168" width="130" height="120" rx="18" fill="#E6D7FA" stroke="#482F61" stroke-width="2.2" />
+            <rect x="640" y="168" width="130" height="120" rx="18" fill="#E6D7FA" stroke="#482F61" stroke-width="2.2" />
+
+            <g transform="translate(440, 174)">
+              <path class="tail-wag" d="M24 58 Q46 42 54 58" fill="none" stroke="#482F61" stroke-width="4" stroke-linecap="round" />
+              <circle cx="0" cy="48" r="28" fill="#FFE6C7" stroke="#482F61" stroke-width="2.2" />
+              <ellipse cx="-24" cy="44" rx="9" ry="15" fill="#E6B68A" stroke="#482F61" stroke-width="2" />
+              <ellipse cx="24" cy="44" rx="9" ry="15" fill="#E6B68A" stroke="#482F61" stroke-width="2" />
+              <g class="char-blink"><circle cx="-9" cy="46" r="3.2" fill="#241714" /><circle cx="9" cy="46" r="3.2" fill="#241714" /></g>
+              <path d="M-6 56 Q0 62 6 56" fill="none" stroke="#8C4A5E" stroke-width="2" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="cabinBubble" class="bubble-strip">
+          Tap any of Jagriti’s sixteen babies below to hear their cozy cabin reaction and see their boarding ticket!
+        </div>
+
+        <div id="passengerStrip" class="cabin-seat-strip" aria-label="Sixteen little passengers"></div>
+
+        <div class="action-bar">
+          <button id="cabinTicketBtn" type="button" class="btn-parchment">🎫 Boarding Ticket</button>
+          <button id="startFlightBtn" type="button" class="btn-storybook">Everyone's On Board — Let's Fly! ✈️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SCENE 5: CARTOON TAKEOFF, SKY TRANSITION, MAP & LANDING           -->
+    <!-- ================================================================= -->
+    <section id="view-FLIGHT" class="scene-view">
+      <div class="storybook-card">
+        <div class="scene-banner-top">
+          <span class="chapter-tag">Scene V • Flight JG-018 to Paw Island</span>
+          <button id="replayFlightBtn" type="button" class="btn-parchment">↺ Replay Flight</button>
+        </div>
+
+        <div class="illustrated-stage">
+          <svg id="flightArtSvg" class="scene-art" viewBox="0 0 880 360" aria-label="Hand-drawn flight map with pastel clouds, blue ocean, islands, dotted golden route, and Paw Island">
+            <rect width="880" height="360" fill="var(--sky)" />
+            <ellipse cx="215" cy="195" rx="115" ry="72" fill="#F6E8C6" stroke="#482F61" stroke-width="2" />
+            <text x="215" y="198" text-anchor="middle" font-family="Courier Prime, monospace" font-size="11" font-weight="700" fill="#35224A">JAGRITI INT'L</text>
+
+            <ellipse cx="675" cy="175" rx="132" ry="84" fill="#E5F4DC" stroke="#482F61" stroke-width="2.2" />
+            <text x="675" y="178" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700" fill="#35224A">PAW ISLAND 🏝️</text>
+
+            <path d="M315 186 Q495 72 565 172" fill="none" stroke="#D99B26" stroke-width="4" stroke-dasharray="10 10" />
+
+            <!-- Reusable Cream & Lavender Airplane Doodle JG-018 -->
+            <g id="flightPlaneNode" class="plane-glide" transform="translate(520, 146)">
+              <ellipse cx="0" cy="0" rx="44" ry="12" fill="#FFF9E6" stroke="#482F61" stroke-width="2" />
+              <polygon points="-8,3 -28,24 8,6" fill="#D5B8F5" stroke="#482F61" stroke-width="1.8" />
+              <polygon points="-38,-4 -52,-20 -30,-8" fill="#D5B8F5" stroke="#482F61" stroke-width="1.8" />
+              <text x="-4" y="3" text-anchor="middle" font-family="Courier Prime, monospace" font-size="7.5" font-weight="700" fill="#35224A">JG-018</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="flightCaption" class="bubble-strip">
+          “Captain Jagriti and her sixteen little babies are officially off on an adventure! 🥹🐾”
+        </div>
+
+        <div class="action-bar">
+          <button id="skipFlightBtn" type="button" class="btn-parchment">⏭ Skip Flight</button>
+          <button id="exploreIslandBtn" type="button" class="btn-storybook">Let's Explore Paw Island! 🦋</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SCENE 6: PAW ISLAND MAP & 5 PLAYABLE DESTINATIONS                 -->
+    <!-- ================================================================= -->
+    <section id="view-ISLAND" class="scene-view">
+      <div class="storybook-card">
+        <div class="scene-banner-top">
+          <span class="chapter-tag">Scene VI • Paw Island (<span id="collectibleCountTxt">0</span>/3 Collectibles)</span>
+          <button type="button" class="btn-parchment" data-jump="FLIGHT">← Flight Map</button>
+        </div>
+
+        <div class="illustrated-stage">
+          <svg class="scene-art" viewBox="0 0 880 340" aria-label="Hand-drawn Paw Island map with cottages, gardens, beach, meadow, starry hill, Heart Pond, and Golden Dream Garden">
+            <rect width="880" height="340" fill="var(--sky)" />
+            <ellipse cx="440" cy="176" rx="340" ry="142" fill="#E8F5DD" stroke="#482F61" stroke-width="2.4" />
+            <path d="M180 120 Q380 86 580 122 Q680 185 590 252 Q390 264 210 232" fill="none" stroke="#D5A67E" stroke-width="5" stroke-dasharray="8 8" />
+          </svg>
+
+          <button type="button" class="spot-pin" data-dest="village" style="left:24%;top:34%;">🏡 Paw Village</button>
+          <button type="button" class="spot-pin" data-dest="butterfly" style="left:52%;top:28%;">🦋 Butterfly Garden</button>
+          <button type="button" class="spot-pin" data-dest="beach" style="left:75%;top:42%;">🏖️ Treasure Beach</button>
+          <button type="button" class="spot-pin" data-dest="picnic" style="left:66%;top:72%;">🧺 Picnic Meadow</button>
+          <button type="button" class="spot-pin" data-dest="stars" style="left:32%;top:72%;">⭐ Starry Hill</button>
+          <button type="button" class="spot-pin" data-dest="pond" style="left:46%;top:54%;">💖 Heart Pond</button>
+          <button type="button" class="spot-pin" data-dest="garden" style="left:20%;top:56%;">🌹 Dream Garden</button>
+        </div>
+
+        <div id="islandBubble" class="bubble-strip">
+          Tap any destination on Paw Island to explore at your own cozy pace!
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SCENE 7: SECRET HEART POND, BOTH COMPLETE LETTERS & 5-TAP FINALE    -->
+    <!-- ================================================================= -->
+    <section id="view-POND" class="scene-view">
+      <div class="storybook-card">
+        <div class="scene-banner-top">
+          <span class="chapter-tag">Scene VII • Secret Heart Pond</span>
+          <button type="button" class="btn-parchment" data-jump="ISLAND">← Paw Island</button>
+        </div>
+
+        <div class="pond-scene-box">
+          <div style="font-size:28px;">🌸 🦋 🌊 ⛵ 🪵</div>
+          <p class="font-hand" style="font-size:23px;margin:8px 0;">
+            A heart-shaped pond with water lilies, a wooden bench, a paper boat, and a folded paper airplane resting beside the shore…
+          </p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+            <button id="openLittleLetterBtn" type="button" class="btn-storybook">✈️ Letter to Little Jagriti</button>
+            <button id="openMainLetterBtn" type="button" class="btn-storybook">💌 Chapter XV Birthday Letter</button>
+          </div>
+        </div>
+
+        <div id="letterReaderBox" class="storybook-card hidden" style="margin-top:12px;">
+          <div class="scene-banner-top">
+            <strong id="letterHeadingTxt" class="font-serif" style="font-size:18px;"></strong>
+            <button id="closeLetterBtn" type="button" class="btn-parchment">Close Letter</button>
+          </div>
+          <div id="letterParagraphsHost" class="font-hand" style="font-size:22px;line-height:1.45;"></div>
+          <div style="margin-top:12px;text-align:center;">
+            <button id="fiveTapSigBtn" type="button" class="sig-secret-trigger" aria-label="Devanshu signature">— Devanshu ♡</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SCENE 8: GOLDEN DREAM GARDEN & THE ETERNAL ROSE                   -->
+    <!-- ================================================================= -->
+    <section id="view-GARDEN" class="scene-view">
+      <div class="storybook-card" style="text-align:center;">
+        <div class="scene-banner-top">
+          <span class="chapter-tag">Scene VIII • Golden Dream Garden</span>
+          <button type="button" class="btn-parchment" data-jump="POND">← Heart Pond</button>
+        </div>
+
+        <button id="roseDomeBtn" type="button" class="rose-dome-trigger" aria-label="Tap the Eternal Rose inside the glass dome">
+          <span style="font-size:44px;">🌹</span>
+          <span style="font-size:11px;">Tap to Bloom</span>
+        </button>
+
+        <p class="font-hand" style="font-size:23px;margin:8px 0;">
+          “For every little dream that deserves to keep blooming. ✨”
+        </p>
+
+        <button id="saveRoseBtn" type="button" class="btn-storybook">Keep The Eternal Rose 🌹</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- CENTERED STORYBOOK POPUP MODAL (DARK-MODE AWARE) -->
+  <div id="popupModal" class="storybook-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="storybook-modal-box">
+      <div id="popupIcon" style="font-size:32px;margin-bottom:6px;">✨</div>
+      <h3 id="popupTitle" class="font-serif" style="margin:0 0 8px;font-size:20px;"></h3>
+      <div id="popupBody" class="font-hand" style="font-size:21px;line-height:1.4;margin-bottom:14px;"></div>
+      <div id="popupExtraAction" class="hidden" style="margin-bottom:12px;"></div>
+      <button id="closePopupBtn" type="button" class="btn-storybook">Close</button>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN 5-TAP SECRET SKY OVERLAY -->
+  <div id="skySecretOverlay" class="sky-secret-overlay" role="dialog" aria-modal="true" aria-label="Secret Transmission Sky">
+    <div class="sky-secret-card">
+      <div style="text-align:center;font-size:28px;margin-bottom:6px;">☁️ ✈️ 🦋 ✨ 💌</div>
+      <h3 class="font-serif" style="margin:0 0 10px;text-align:center;">SECRET TRANSMISSION 💌</h3>
+      <div class="font-hand" style="font-size:22px;line-height:1.42;">
+        <p style="margin:0 0 8px;">To Captain Jagriti,</p>
+        <p style="margin:0 0 8px;">If you've found this, you've discovered one of the tiniest secrets I hid in your sky.</p>
+        <p style="margin:0 0 8px;">There are sixteen little passengers, one very special Captain, and a co-pilot who wanted to make this little journey unforgettable.</p>
+        <p style="margin:0 0 8px;">And somewhere among all these clouds, butterflies and stars, there's a simple little wish:</p>
+        <p style="margin:0 0 8px;">May the little girl who once dreamed of flying always find reasons to look up at the sky. 🥹✈️💖</p>
+        <p style="margin:0;">— Devanshu ♡</p>
+      </div>
+      <div class="action-bar" style="margin-top:14px;">
+        <button id="keepSecretBtn" type="button" class="btn-storybook">Keep This Little Secret 🦋</button>
+        <button id="closeSkySecretBtn" type="button" class="btn-parchment">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const DAY_NUM = 15;
+      const STORAGE_KEY = 'bday18_day15_complete_v1';
+      const THEME_KEY = 'bday18_day15_night_v1';
+      const $ = (id) => document.getElementById(id);
+
+      const SCENES = ['AIRPORT', 'HALLWAY', 'COCKPIT', 'CABIN', 'FLIGHT', 'ISLAND', 'POND', 'GARDEN'];
+
+      const EASTER_EGGS = [
+        { id: 'front-heart', label: 'Front Heart Secret Note' },
+        { id: 'departure-board', label: 'Flipping Departure Board' },
+        { id: 'peeking-puppy', label: 'Peeking Puppy Suitcase' },
+        { id: 'three-heartbeats', label: 'Three Cockpit Heartbeats' },
+        { id: 'cabin-passenger', label: 'Cabin Boarding Ticket' },
+        { id: 'island-collectible', label: 'Paw Island Keepsake' },
+        { id: 'little-letter', label: 'Letter to Little Jagriti' },
+        { id: 'main-letter', label: 'Chapter XV Birthday Letter' },
+        { id: 'five-tap-sky', label: '5-Tap Secret Sky Finale' },
+        { id: 'eternal-rose', label: 'The Eternal Rose' }
+      ];
+
+      const LITTLE_JAGRITI_LETTER = [
+        'Dear little Jagriti,',
+        'I wonder how many times you looked towards the sky and imagined yourself flying amongst those clouds.',
+        "Perhaps you imagined wearing a captain's uniform, sitting inside an aeroplane and discovering places that seemed so far away.",
+        "Today, someone remembered that little dream of yours and wanted to celebrate it.",
+        "You're growing older now, and perhaps your dreams are growing and changing with you.",
+        "That's okay.",
+        "You don't have to become exactly the person you once imagined to make your younger self proud.",
+        "I hope you grow into someone who feels free to explore, change her mind, discover new ambitions and choose her own destination.",
+        "And I hope that somewhere inside you, there will always be that little girl who looked towards the sky with curiosity and excitement.",
+        "Keep that beautiful curiosity alive.",
+        "Happy almost eighteenth birthday, little Captain.",
+        "With lots of affection,",
+        "Devanshu ♡"
+      ];
+
+      const MAIN_DAY15_LETTER = [
+        "Good morningggg, Captain Jagriti! 😘💖✈️",
+        "Hehehe, yes, CAPTAIN JAGRITI!",
+        "Aaj humari Miss Jagriti passenger nhi hain, aaj toh madam khud captain hain. 😝",
+        "You know, babyyy, when I think about that little version of you who once dreamed of becoming a pilot, I find it so incredibly sweet.",
+        "A little Jagriti looking towards the sky, imagining herself flying an aeroplane, travelling above the clouds and discovering places she had never seen before. 🥹✨️",
+        "I don't know exactly what that little girl imagined whenever she thought about becoming a pilot, but today I wanted to create something that celebrates that dream of hers.",
+        "And that's why, babuuu, today you have your very own airline, your very own aircraft, your captain's ID and some very special passengers waiting for you.",
+        "Although humko lgta hai kii Tikky, Carie, Baldy aur Oreo ko sambhalna aeroplane sambhalne se bhi zyada mushkil hone wala hai. 😭🐾",
+        "Hehehe, good luck, Captain!",
+        "But jokes apart, there's something I really want to tell you today.",
+        "Babyyy, you're just four days away from turning eighteen. You're growing older, and with time, your dreams might change too.",
+        "Things that once fascinated you might become little childhood memories, while completely new things might find a place in your heart.",
+        "And that's absolutely okay.",
+        "You don't owe your childhood self the exact future she once imagined. You're allowed to discover new interests, change your mind, choose a different direction and figure things out at your own pace.",
+        "But I hope you never lose that curiosity and excitement with which little Jagriti once looked towards the sky. 🦋",
+        "Hum chahte hain kii tum apne sapno ko kabhi chhota matt samajhna, babuuu.",
+        "Whether those dreams are about travelling somewhere, building a career, learning something new, giving your babies a beautiful life or simply creating a peaceful little world for yourself.",
+        "Whatever genuinely matters to you deserves your attention and effort.",
+        "And I hope I can be someone who encourages you, listens to your ambitions and celebrates your achievements without ever making you feel that you have to choose a particular path for me.",
+        "I want to see you becoming someone YOU are proud of. 🥹💖",
+        "Aur jab kabhi tumko lge kii cheezein tumhare plans ke according nhi ho rhi hain, please apne aap se disappointed matt ho jaana.",
+        "Not every journey follows the route we initially imagined. Sometimes we discover beautiful destinations that weren't even part of our original plans.",
+        "Give yourself the freedom to explore those possibilities.",
+        "You have so much ahead of you, babyyy. So many places you haven't visited, so many experiences you haven't had, so many things you haven't learned and so many reasons to be excited about the future.",
+        "And there's absolutely no need to figure everything out just because you're turning eighteen.",
+        "Take your time, meri jaan.",
+        "Enjoy the journey as much as the destination. 🧿✨️",
+        "Someday, I would love to sit beside you on an actual aeroplane, looking at the clouds through the window, listening to you tell me about all the little things you used to imagine as a child.",
+        "Aur obviously window seat tumhari hogi, Captain Jagriti. Hum thoda adjust kr lenge. 😔😝",
+        "Perhaps we'll discover unfamiliar cities, collect little souvenirs, take silly photographs and come back with another collection of stories to remember.",
+        "But for today, here's a little sky made especially for you.",
+        "A little celebration of a dream that once belonged to a little girl, and of all the dreams that the almost-eighteen-year-old Jagriti has yet to discover.",
+        "I hope little Jagriti would be proud of how far you've come.",
+        "Of the kindness you carry, the love you give to your babies, the things you've learned and the person you're gradually becoming.",
+        "And I hope you'll always remember to be proud of yourself too. 💖",
+        "Four more days, babuuu.",
+        "Four more days until eighteen.",
+        "May your future be filled with opportunities that excite you, people who encourage you, places that inspire you and dreams that make you want to wake up and discover what the next day holds.",
+        "Now, Captain Jagriti, your passengers are waiting, your little aircraft is ready, and there's an entire sky for you to explore.",
+        "Have a beautiful journey, babyyyy! ✈️💌",
+        "Happiesttt 15th chapter, meri princessss!",
+        "I love youuuuu so so muchhh! 😘💋💖🥰🧿",
+        "The sky was never your limit, babyyy. It was only the beginning.",
+        "— Devanshu ♡"
+      ];
+
+      function readStoredState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      const saved = readStoredState();
+      const state = {
+        scene: SCENES.includes(saved.scene) ? saved.scene : 'AIRPORT',
+        history: Array.isArray(saved.history) && saved.history.length ? saved.history.filter((s) => SCENES.includes(s)) : ['AIRPORT'],
+        collectibles: Array.isArray(saved.collectibles) ? Array.from(new Set(saved.collectibles)) : [],
+        eggs: Array.isArray(saved.eggs) ? Array.from(new Set(saved.eggs)) : [],
+        fiveTapSaved: Boolean(saved.fiveTapSaved),
+        night: Boolean(saved.night)
+      };
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function syncCounters() {
+        if ($('eggsCountTxt')) $('eggsCountTxt').textContent = `${state.eggs.length}/${EASTER_EGGS.length}`;
+        if ($('journalEggsTxt')) $('journalEggsTxt').textContent = `Easter Eggs: ${state.eggs.length}/${EASTER_EGGS.length}`;
+        if ($('collectibleCountTxt')) $('collectibleCountTxt').textContent = String(state.collectibles.length);
+      }
+
+      function markEgg(eggId) {
+        if (!EASTER_EGGS.some((e) => e.id === eggId)) return;
+        if (!state.eggs.includes(eggId)) {
+          state.eggs.push(eggId);
+          persist();
+          try { window.MemoryBox?.saveEgg?.(DAY_NUM, eggId); } catch (_) {}
+        }
+        syncCounters();
+      }
+
+      const BABIES_16 = [
+        { name: 'Tuktuk', seat: '01A', note: 'Wagging tail first in line for window snacks!' },
+        { name: 'Khichdi', seat: '01B', note: 'Cozy and curious by the aisle!' },
+        { name: 'Motu', seat: '02A', note: 'Already dozing softly near the clouds.' },
+        { name: 'Tinny', seat: '02B', note: 'Looking out for tiny butterflies!' },
+        { name: 'Nikky', seat: '03A', note: 'Ready for Paw Island adventures!' },
+        { name: 'Tikky', seat: '03B', note: 'Keeping an eye on the snack basket!' },
+        { name: 'Marie', seat: '04A', note: 'Wearing a tiny ribbon for Flight JG-018!' },
+        { name: 'Carie', seat: '04B', note: 'Smiling at Captain Jagriti!' },
+        { name: 'Kaju', seat: '05A', note: 'Counting fluffy clouds above the wing!' },
+        { name: 'Hezal', seat: '05B', note: 'Excited for Picnic Meadow!' },
+        { name: 'Ginny', seat: '06A', note: 'Wagging happily in Seat 06A!' },
+        { name: 'Baldy', seat: '06B', note: 'Cheerful co-cheerleader in the cabin!' },
+        { name: 'Bulgie', seat: '07A', note: 'Eyes wide open at the sunrise sky!' },
+        { name: 'Oreo', seat: '07B', note: 'Sweet & sleepy near the window!' },
+        { name: 'Appu', seat: '08A', note: 'Purring softly in the kitten row!' },
+        { name: 'Chiku', seat: '08B', note: 'Watching a tiny butterfly flutter by!' }
+      ];
+
+      function showPopup(icon, title, htmlOrText, extraHtml, onExtraClick) {
+        $('popupIcon').textContent = icon || '✨';
+        $('popupTitle').textContent = title || '';
+        $('popupBody').innerHTML = htmlOrText || '';
+        const extraBox = $('popupExtraAction');
+        if (extraBox) {
+          if (extraHtml) {
+            extraBox.innerHTML = extraHtml;
+            extraBox.classList.remove('hidden');
+            const actBtn = extraBox.querySelector('button');
+            if (actBtn && typeof onExtraClick === 'function') {
+              actBtn.addEventListener('click', onExtraClick);
+            }
+          } else {
+            extraBox.innerHTML = '';
+            extraBox.classList.add('hidden');
+          }
+        }
+        $('popupModal').classList.add('open');
+      }
+
+      function downloadCanvasPng(canvas, filename) {
+        try {
+          const url = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } catch (_) {
+          showPopup('🎨', 'Download Ready', `Your <strong>${filename}</strong> souvenir is ready on screen!`);
+        }
+      }
+
+      function openPlushieCardPopup() {
+        const c = document.createElement('canvas');
+        c.width = 480;
+        c.height = 300;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFF8EE';
+        ctx.fillRect(0, 0, 480, 300);
+        ctx.strokeStyle = '#C79A48';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(12, 12, 456, 276);
+        ctx.fillStyle = '#F8C8DC';
+        ctx.beginPath();
+        ctx.arc(110, 118, 22, 0, Math.PI * 2);
+        ctx.arc(170, 118, 22, 0, Math.PI * 2);
+        ctx.arc(140, 148, 38, 0, Math.PI * 2);
+        ctx.ellipse(140, 204, 42, 34, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#35224A';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = '#35224A';
+        ctx.font = 'bold 24px Georgia, serif';
+        ctx.fillText('Co-Pilot Plushie Card', 205, 112);
+        ctx.font = 'bold 15px monospace';
+        ctx.fillStyle = '#62467D';
+        ctx.fillText('Flight JG-018 • Cabin Mascot', 205, 146);
+        ctx.fillText('17 Dec 2026 • Paw Island', 205, 174);
+
+        const bodyHtml =
+          `<p style="margin:0 0 10px;">“Even at cruising altitude, every plushie deserves a cozy seat beside Captain Jagriti.” 🧸💖</p>` +
+          `<img src="${c.toDataURL('image/png')}" alt="Co-Pilot Plushie Card" style="width:100%;max-width:340px;border-radius:14px;border:2px solid #C79A48;" />`;
+
+        showPopup(
+          '🧸',
+          'Cockpit Plushie Keepsake',
+          bodyHtml,
+          '<button type="button" class="btn-parchment">⬇ Download Plushie Card (.png)</button>',
+          () => downloadCanvasPng(c, 'captain-jagriti-plushie-card.png')
+        );
+      }
+
+      function openRetroIdCardPopup() {
+        const c = document.createElement('canvas');
+        c.width = 560;
+        c.height = 340;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#F6EAD8';
+        ctx.fillRect(0, 0, 560, 340);
+        ctx.strokeStyle = '#C79A48';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(14, 14, 532, 312);
+        ctx.fillStyle = '#35224A';
+        ctx.font = 'bold 14px monospace';
+        ctx.fillText('JAGRITI AIRWAYS • RETRO CAPTAIN ID & PASS', 34, 48);
+        ctx.font = 'bold 26px Georgia, serif';
+        ctx.fillText('CAPTAIN JAGRITI', 34, 96);
+        ctx.font = 'bold 15px monospace';
+        ctx.fillStyle = '#62467D';
+        ctx.fillText('FLIGHT: JG-018  •  DATE: 17 DEC 2026', 34, 134);
+        ctx.fillText('DESTINATION: PAW ISLAND', 34, 162);
+        ctx.fillText('4 DAYS UNTIL EIGHTEEN', 34, 190);
+        ctx.fillStyle = '#F8C8DC';
+        ctx.beginPath();
+        ctx.arc(452, 152, 46, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#35224A';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = '#35224A';
+        ctx.font = 'bold 30px serif';
+        ctx.fillText('JG', 432, 162);
+
+        const bodyHtml =
+          `<p style="margin:0 0 10px;">Captain Jagriti • Flight JG-018 • 17 December 2026 • Paw Island</p>` +
+          `<img src="${c.toDataURL('image/png')}" alt="Retro Captain ID Card" style="width:100%;max-width:360px;border-radius:14px;border:2px solid #C79A48;" />`;
+
+        showPopup(
+          '🪪',
+          "Captain Jagriti's Retro ID & Pass",
+          bodyHtml,
+          '<button type="button" class="btn-parchment">⬇ Download Retro ID Card (.png)</button>',
+          () => downloadCanvasPng(c, 'captain-jagriti-retro-id.png')
+        );
+      }
+
+      $('closePopupBtn')?.addEventListener('click', () => $('popupModal').classList.remove('open'));
+      $('popupModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'popupModal') $('popupModal').classList.remove('open');
+      });
+
+      function goScene(next, pushHistory = true) {
+        if (!SCENES.includes(next)) return;
+        if (pushHistory && state.history[state.history.length - 1] !== next) {
+          state.history.push(next);
+        }
+        state.scene = next;
+        persist();
+        SCENES.forEach((s) => $('view-' + s)?.classList.toggle('active', s === next));
+        syncCounters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      $('goBackBtn')?.addEventListener('click', () => {
+        if (state.history.length > 1) {
+          state.history.pop();
+          goScene(state.history[state.history.length - 1], false);
+        } else {
+          goScene('AIRPORT', false);
+        }
+      });
+
+      document.querySelectorAll('[data-jump]').forEach((b) => {
+        b.addEventListener('click', () => goScene(b.dataset.jump));
+      });
+
+      $('journalDrawerBtn')?.addEventListener('click', () => $('journalDrawer')?.classList.toggle('hidden'));
+      $('closeJournalDrawerBtn')?.addEventListener('click', () => $('journalDrawer')?.classList.add('hidden'));
+
+      function addCollectible(id, icon, title, msg) {
+        if (!state.collectibles.includes(id)) {
+          state.collectibles.push(id);
+          persist();
+        }
+        syncCounters();
+        try { window.MemoryBox?.saveCollectible?.(DAY_NUM, icon, title); } catch (_) {}
+        showPopup(icon, title, msg);
+      }
+
+      // Front Heart Secret Note
+      $('frontHeartBtn')?.addEventListener('click', () => {
+        const btn = $('frontHeartBtn');
+        btn.classList.toggle('popped');
+        markEgg('front-heart');
+        showPopup('💖', 'Little Secret Note', 'Before you even board Flight JG-018, remember how proudly your little sky roots for you every single day. ✨');
+      });
+
+      // Departure Board Flip
+      let boardAlt = false;
+      $('flipBoardBtn')?.addEventListener('click', () => {
+        boardAlt = !boardAlt;
+        markEgg('departure-board');
+        if (boardAlt) {
+          $('depLine1').textContent = 'GATE 018 • 16 BABIES ON BOARD';
+          $('depLine2').textContent = 'CO-PILOT: DEVANSHU';
+          $('depLine3').textContent = 'NEXT STOP: PAW ISLAND 🏝️';
+        } else {
+          $('depLine1').textContent = 'SPECIAL FLIGHT JG-018';
+          $('depLine2').textContent = 'CAPTAIN: JAGRITI';
+          $('depLine3').textContent = 'DESTINATION: A LITTLE CHILDHOOD DREAM';
+        }
+      });
+
+      $('toHallwayBtn')?.addEventListener('click', () => goScene('HALLWAY'));
+
+      // Spot Pins
+      document.querySelectorAll('[data-spot]').forEach((pin) => {
+        pin.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const sp = pin.dataset.spot;
+          if (sp === 'board') { markEgg('departure-board'); showPopup('📋', 'Departure Board', 'SPECIAL FLIGHT JG-018 • CAPTAIN: JAGRITI • DESTINATION: A LITTLE CHILDHOOD DREAM'); }
+          else if (sp === 'cafe') showPopup('☕', 'Vanilla Café', 'Warm vanilla aroma across the sunrise terminal before takeoff.');
+          else if (sp === 'captain') showPopup('✈️', 'Captain Jagriti', 'Stepping into the uniform with a heart full of curiosity.');
+          else if (sp === 'suitcase') {
+            markEgg('peeking-puppy');
+            try { window.MemoryBox?.saveEgg?.(DAY_NUM, 'peeking-puppy-suitcase'); } catch (_) {}
+            showPopup('🧳', 'Peek-a-Boo Puppy', 'A tiny puppy peeks out beside the suitcase before trotting toward Gate 018! 🐾');
+          } else if (sp === 'gate') showPopup('🚪', 'Gate 018', 'Captain Jagriti’s flight to Paw Island is ready.');
+          else if (sp === 'devanshu') {
+            showPopup('🫡', 'Co-Pilot Devanshu', '“Ready whenever you are, Captain Jagriti! Sixteen little passengers are already cheering for Flight JG-018.” ✈️💖');
+          } else if (sp === 'teddy') {
+            openPlushieCardPopup();
+          } else if (sp === 'diary') {
+            showPopup('📓', "Captain's Flight Log", '“17 December 2026 — Four days until eighteen. Today, the sky is yours, Jagriti.” ✨');
+          } else if (sp === 'souvenirs') {
+            openRetroIdCardPopup();
+          }
+        });
+      });
+
+      // Three Heartbeats with Gentle Whole-Screen Glow
+      function playThreeHeartbeats() {
+        markEgg('three-heartbeats');
+        const glow = $('screenHeartbeatGlow');
+        const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        [0, 880, 1760].forEach((delay) => {
+          setTimeout(() => {
+            if (!reduced && glow) {
+              glow.classList.add('active');
+              setTimeout(() => glow.classList.remove('active'), 260);
+            }
+            try {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              const audio = $('bgMusic');
+              if (AC && (!audio || audio.muted)) {
+                const ctx = new AC();
+                const now = ctx.currentTime;
+                [76, 90].forEach((f, idx) => {
+                  const o = ctx.createOscillator();
+                  const g = ctx.createGain();
+                  o.type = 'sine';
+                  o.frequency.setValueAtTime(f, now + idx * 0.16);
+                  g.gain.setValueAtTime(0.08, now + idx * 0.16);
+                  g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.16 + 0.14);
+                  o.connect(g); g.connect(ctx.destination);
+                  o.start(now + idx * 0.16); o.stop(now + idx * 0.16 + 0.16);
+                });
+              }
+            } catch (_) {}
+          }, delay);
+        });
+        setTimeout(() => {
+          showPopup('💓', 'Three Heartbeats', '“Even above the clouds, some feelings need no words. 💖”');
+        }, 2150);
+      }
+
+      $('threeBeatBtn')?.addEventListener('click', playThreeHeartbeats);
+
+      // Cabin 16 Babies Strip
+      const strip = $('passengerStrip');
+      let activePet = BABIES_16[0];
+      if (strip) {
+        strip.innerHTML = BABIES_16.map((b, i) =>
+          `<button type="button" class="passenger-doodle-btn ${i === 0 ? 'active' : ''}" data-pidx="${i}"><span>${b.name === 'Appu' || b.name === 'Chiku' ? '🐱' : '🐾'}</span><span>${b.name}</span><small style="opacity:0.75;">${b.seat}</small></button>`
+        ).join('');
+        strip.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-pidx]');
+          if (!btn) return;
+          strip.querySelectorAll('.passenger-doodle-btn').forEach((x) => x.classList.remove('active'));
+          btn.classList.add('active');
+          activePet = BABIES_16[Number(btn.dataset.pidx)] || BABIES_16[0];
+          $('cabinBubble').textContent = `${activePet.name} (Seat ${activePet.seat}): “${activePet.note}”`;
+        });
+      }
+
+      $('cabinTicketBtn')?.addEventListener('click', () => {
+        markEgg('cabin-passenger');
+        showPopup('🎫', `Boarding Ticket • ${activePet.name}`, `Flight JG-018 • Seat ${activePet.seat}<br/>Passenger: ${activePet.name}<br/>Destination: Paw Island`);
+      });
+
+      $('startFlightBtn')?.addEventListener('click', () => goScene('FLIGHT'));
+      $('skipFlightBtn')?.addEventListener('click', () => {
+        $('flightCaption').textContent = '“Welcome to Paw Island, Captain Jagriti! 🏝️💖”';
+        showPopup('🏝️', 'Welcome to Paw Island, Captain Jagriti! 🏝️💖', 'All sixteen little paws have arrived safely, and the island is waiting for you! 🐾');
+      });
+      $('replayFlightBtn')?.addEventListener('click', () => {
+        $('flightCaption').textContent = '“Captain Jagriti and her sixteen little babies are officially off on an adventure! 🥹🐾”';
+      });
+      $('exploreIslandBtn')?.addEventListener('click', () => goScene('ISLAND'));
+
+      // Paw Island Destinations
+      document.querySelectorAll('[data-dest]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const d = b.dataset.dest;
+          if (d === 'butterfly') { markEgg('island-collectible'); addCollectible('butterfly-sticker', '🦋', 'Butterfly Sticker', '“Some beautiful things are worth slowing down for. Just like this little moment. 🦋💖”'); }
+          else if (d === 'beach') { markEgg('island-collectible'); addCollectible('golden-seashell', '🐚', 'Golden Seashell', '“Not every treasure is gold. Some are tiny memories we carry with us. ✨”'); }
+          else if (d === 'stars') { markEgg('island-collectible'); addCollectible('starry-constellation', '⭐', 'Starry Constellation', '“Here\'s one more little star for the girl who once dreamed of reaching the sky. ✨”'); }
+          else if (d === 'pond') goScene('POND');
+          else if (d === 'garden') goScene('GARDEN');
+          else if (d === 'village') showPopup('🏡', 'Paw Village', '“Welcome to Paw Village! The babies have officially declared this their new holiday home. 😭🐾”');
+          else if (d === 'picnic') showPopup('🧺', 'Picnic Meadow', '“Picnic successfully organized by Captain Jagriti! 🐾💖”');
+        });
+      });
+
+      // Letters & 5-Tap Signature Secret
+      function renderLetter(kind) {
+        const isMain = kind === 'main';
+        markEgg(isMain ? 'main-letter' : 'little-letter');
+        const lines = isMain ? MAIN_DAY15_LETTER : LITTLE_JAGRITI_LETTER;
+        $('letterHeadingTxt').textContent = isMain ? 'Chapter XV — The Sky Was Always Yours' : 'Letter to Little Jagriti';
+        $('letterParagraphsHost').innerHTML = lines.map((p) => `<p style="margin:0 0 8px;">${p}</p>`).join('');
+        $('letterReaderBox')?.classList.remove('hidden');
+      }
+
+      $('openLittleLetterBtn')?.addEventListener('click', () => renderLetter('little'));
+      $('openMainLetterBtn')?.addEventListener('click', () => renderLetter('main'));
+      $('closeLetterBtn')?.addEventListener('click', () => $('letterReaderBox')?.classList.add('hidden'));
+
+      let sigTaps = 0;
+      let lastSigTap = 0;
+      let savedLetterScrollY = 0;
+      $('fiveTapSigBtn')?.addEventListener('click', () => {
+        const now = Date.now();
+        if (now - lastSigTap < 260) return;
+        lastSigTap = now;
+        sigTaps++;
+        if (sigTaps >= 5) {
+          sigTaps = 0;
+          markEgg('five-tap-sky');
+          savedLetterScrollY = window.scrollY || window.pageYOffset || 0;
+          $('skySecretOverlay')?.classList.add('open');
+        }
+      });
+
+      $('keepSecretBtn')?.addEventListener('click', () => {
+        if (!state.fiveTapSaved) {
+          state.fiveTapSaved = true;
+          persist();
+        }
+        try { window.MemoryBox?.saveEgg?.(DAY_NUM, 'five-tap-sky-secret'); } catch (_) {}
+        showPopup('🦋', 'Secret Saved', 'Your secret transmission has been saved to your discoveries!');
+      });
+      $('closeSkySecretBtn')?.addEventListener('click', () => {
+        $('skySecretOverlay')?.classList.remove('open');
+        window.scrollTo({ top: savedLetterScrollY, behavior: 'auto' });
+      });
+
+      // Eternal Rose Garden
+      $('roseDomeBtn')?.addEventListener('click', () => $('roseDomeBtn')?.classList.add('bloomed'));
+      $('saveRoseBtn')?.addEventListener('click', () => {
+        $('roseDomeBtn')?.classList.add('bloomed');
+        markEgg('eternal-rose');
+        addCollectible('eternal-rose', '🌹', 'Eternal Rose', '“For every little dream that deserves to keep blooming. ✨”');
+      });
+
+      $('eggsCounterBtn')?.addEventListener('click', () => {
+        const rows = EASTER_EGGS.map((e) => {
+          const found = state.eggs.includes(e.id);
+          return `<div style="padding:6px 10px;margin-bottom:6px;border-radius:10px;border:1px solid var(--gold);display:flex;justify-content:space-between;font-family:Quicksand,sans-serif;font-size:15px;"><span>${e.label}</span><strong>${found ? 'Found ✓' : 'Hidden'}</strong></div>`;
+        }).join('');
+        showPopup('✦', `Easter Eggs (${state.eggs.length}/${EASTER_EGGS.length})`, rows);
+      });
+
+      // Hint Button
+      $('hintBtn')?.addEventListener('click', () => {
+        document.querySelectorAll('.spot-pin').forEach((p) => {
+          p.classList.add('hint-ring');
+          setTimeout(() => p.classList.remove('hint-ring'), 1200);
+        });
+        showPopup('💡', 'Gentle Clue', 'Tap glowing pins in each scene, try the 3 Heartbeats in the cockpit, explore Paw Island, or tap “— Devanshu ♡” 5 times in a letter!');
+      });
+
+      // Music & Dark Mode
+      let playing = false;
+      $('musicToggleBtn')?.addEventListener('click', () => {
+        const a = $('bgMusic');
+        playing = !playing;
+        if (a) {
+          if (playing) a.play().catch(() => {});
+          else a.pause();
+        }
+        $('musicToggleBtn').textContent = playing ? '⏸ Aashayein' : '▶ Aashayein';
+      });
+
+      function applyNight(isNight) {
+        document.body.classList.toggle('night-mode', isNight);
+        $('themeToggleBtn').textContent = isNight ? '☀️' : '🌙';
+      }
+      if (localStorage.getItem(THEME_KEY) === 'true') state.night = true;
+      $('themeToggleBtn')?.addEventListener('click', () => {
+        state.night = !state.night;
+        persist();
+        try { localStorage.setItem(THEME_KEY, String(state.night)); } catch (_) {}
+        applyNight(state.night);
+      });
+
+      applyNight(state.night);
+      syncCounters();
+      goScene(state.scene, false);
+    })();
+  </script>
+</body>
+</html>
