@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chapter XVI — A Little Shop of Tomorrows ✨</title>
+
+  <!-- Storybook Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Unified GitHub Pages Shared Essentials (Relative Paths Only) -->
+  <link rel="stylesheet" href="../essentials/memory.css" onerror="this.remove()" />
+  <link rel="stylesheet" href="../essentials/shared.css" onerror="this.remove()" />
+  <script>
+    (function () {
+      var isCanvasPreview = (window.location.protocol === 'about:' || window.location.protocol === 'blob:' || window.location.protocol === 'data:' || window.location.href === 'about:srcdoc');
+      window.__isDay16CanvasPreview = isCanvasPreview;
+      if (isCanvasPreview) return;
+      ['../essentials/config.js', '../essentials/memory.js', '../essentials/shared.js'].forEach(function (src) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.defer = true;
+        s.onerror = function () { s.remove(); };
+        document.head.appendChild(s);
+      });
+    })();
+  </script>
+
+  <style>
+    /* ===================================================================== */
+    /* 1. DESIGN TOKENS — VINTAGE MAGICAL SHOP PALETTE                       */
+    /* ===================================================================== */
+    :root {
+      --amber: #E9B86B;
+      --cream: #FFF7EA;
+      --rose: #D99AA5;
+      --sage: #7E9A84;
+      --sage-dark: #4F6B55;
+      --choco: #5B3B2E;
+      --choco-deep: #2B1C17;
+      --lavender: #B8A6CE;
+      --sky-dusk: #27324F;
+      --sky-mid: #3D4168;
+      --sky-low: #6E586E;
+      --hud-bg: rgba(43, 28, 23, 0.86);
+      --shadow-soft: 0 18px 42px rgba(20, 12, 10, 0.42);
+    }
+
+    body.night-mode {
+      --sky-dusk: #12172B;
+      --sky-mid: #1F2240;
+      --sky-low: #38283A;
+      --cream: #F6ECE0;
+      --choco-deep: #1E1410;
+      --hud-bg: rgba(18, 14, 24, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--cream);
+      background: linear-gradient(180deg, var(--sky-dusk) 0%, var(--sky-mid) 54%, var(--sky-low) 100%);
+      min-height: 100dvh;
+    }
+
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .font-hand { font-family: 'Caveat', cursive; }
+    .font-mono { font-family: 'Courier Prime', monospace; }
+    .hidden { display: none !important; }
+
+    /* ===================================================================== */
+    /* 2. TOP HUD & BUTTONS                                                  */
+    /* ===================================================================== */
+    .top-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: max(10px, env(safe-area-inset-top)) 10px 8px;
+      background: linear-gradient(180deg, rgba(20, 14, 18, 0.82) 0%, rgba(20, 14, 18, 0) 100%);
+      pointer-events: none;
+    }
+    .top-hud > * { pointer-events: auto; }
+    .hud-group { display: inline-flex; align-items: center; gap: 6px; }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(233, 184, 107, 0.75);
+      background: var(--hud-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+    .hud-pill:active { transform: scale(0.95); }
+    .hud-icon { width: 40px; padding: 0; font-size: 16px; }
+
+    .btn-warm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--choco-deep);
+      background: linear-gradient(135deg, #F6CF86 0%, #D99AA5 100%);
+      color: #2B1C17;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(20, 12, 10, 0.25);
+    }
+    .btn-warm:active { transform: scale(0.97); }
+
+    /* ===================================================================== */
+    /* 3. PHASE 1 — RAINY STREET, PARALLAX, STOREFRONT & DOOR SEQUENCE       */
+    /* ===================================================================== */
+    .street-viewport {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+    .street-viewport.entering-door {
+      transform: scale(1.16);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #rainCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .parallax-layer {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease-out;
+    }
+
+    .storefront-svg {
+      display: block;
+      width: 100%;
+      height: 100dvh;
+      min-height: 640px;
+      object-fit: cover;
+    }
+
+    .door-light-spill {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      background: radial-gradient(circle at 50% 62%, rgba(255, 224, 150, 0.85) 0%, rgba(233, 184, 107, 0.32) 38%, rgba(233, 184, 107, 0) 70%);
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+    .door-light-spill.lit { opacity: 1; }
+
+    .scene-hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 25;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 247, 234, 0.85);
+      background: rgba(43, 28, 23, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #FFF7EA;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+    .scene-hotspot:active { transform: translate(-50%, -50%) scale(0.95); }
+
+    .door-glow-pulse {
+      animation: doorPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes doorPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 224, 150, 0.55), 0 6px 16px rgba(0, 0, 0, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 224, 150, 0), 0 6px 18px rgba(233, 184, 107, 0.55); }
+    }
+
+    #shopDoorLeaf {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #shopDoorLeaf.door-is-open { transform: scaleX(0.28) skewY(-6deg); }
+
+    #doorHandle {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+    #doorHandle.door-handle-turned { transform: rotate(28deg); }
+
+    #hangingSignSvg {
+      transform-box: fill-box;
+      transform-origin: top center;
+    }
+    .sign-swing { animation: signSwingAnim 1.1s ease-in-out; }
+    @keyframes signSwingAnim {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(9deg); }
+      55% { transform: rotate(-7deg); }
+      80% { transform: rotate(3deg); }
+    }
+
+    .kitten-stretch { animation: kittenStretchAnim 0.8s ease; }
+    @keyframes kittenStretchAnim {
+      0%, 100% { transform: scale(1, 1); }
+      45% { transform: scale(1.12, 0.88); }
+    }
+
+    /* Opening Hanging Note Card */
+    .opening-note-card {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(24px);
+      z-index: 45;
+      width: min(92vw, 390px);
+      padding: 16px 18px;
+      border-radius: 20px;
+      border: 2px solid var(--amber);
+      background: rgba(255, 247, 234, 0.96);
+      color: var(--choco-deep);
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .opening-note-card.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .opening-note-card p {
+      margin: 0 0 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 21px;
+      line-height: 1.32;
+    }
+
+    /* Mini Comic Bubble Toast */
+    .mini-bubble {
+      position: fixed;
+      left: 50%;
+      top: max(62px, calc(env(safe-area-inset-top) + 52px));
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 98;
+      max-width: min(92vw, 380px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--amber);
+      background: #FFF7EA;
+      color: #2B1C17;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .mini-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Exterior Butterfly & Heart FX */
+    .butter-flight {
+      position: fixed;
+      z-index: 85;
+      font-size: 24px;
+      pointer-events: none;
+      animation: butterFlyAway 2.8s ease-in-out forwards;
+    }
+    @keyframes butterFlyAway {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+      20% { opacity: 1; transform: translate(-24px, -42px) scale(1.1); }
+      60% { opacity: 0.95; transform: translate(34px, -110px) rotate(12deg); }
+      100% { opacity: 0; transform: translate(-18px, -170px) scale(0.8); }
+    }
+    .floating-mini-heart {
+      position: fixed;
+      z-index: 86;
+      font-size: 20px;
+      pointer-events: none;
+      animation: miniHeartUp 1.65s ease-out forwards;
+    }
+    @keyframes miniHeartUp {
+      0% { opacity: 0; transform: translateY(0) scale(0.7); }
+      25% { opacity: 1; transform: translateY(-18px) scale(1.15); }
+      100% { opacity: 0; transform: translateY(-76px) scale(0.9); }
+    }
+
+    /* Phase 1 Interior Entrance Preview */
+    .interior-preview {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 35%, #6A4935 0%, #36231C 68%, #1E1410 100%);
+      text-align: center;
+    }
+    .interior-preview.active { display: flex; }
+    .interior-preview-card {
+      width: min(92vw, 400px);
+      padding: 26px 22px;
+      border-radius: 26px;
+      border: 2px solid var(--amber);
+      background: rgba(255, 247, 234, 0.96);
+      color: #2B1C17;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* ===================================================================== */
+    /* 4. PHASE 2 — INSIDE THE LITTLE SHOP (3 EXPLORABLE AREAS + CARDS)     */
+    /* ===================================================================== */
+    .shop-interior {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      display: none;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255, 226, 156, 0.16), transparent 58%),
+        linear-gradient(180deg, #3B271F 0%, #2B1C17 100%);
+      overflow-y: auto;
+      padding: calc(max(12px, env(safe-area-inset-top)) + 48px) 12px 92px;
+    }
+    .shop-interior.active { display: block; }
+
+    .dust-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      background-image:
+        radial-gradient(circle, rgba(255, 232, 178, 0.55) 1.5px, transparent 2px),
+        radial-gradient(circle, rgba(255, 247, 234, 0.4) 1px, transparent 1.5px);
+      background-size: 90px 90px, 140px 140px;
+      animation: dustFloat 16s linear infinite;
+      opacity: 0.45;
+    }
+    @keyframes dustFloat {
+      from { background-position: 0 0, 20px 40px; }
+      to { background-position: 0 -180px, 20px -140px; }
+    }
+
+    .interior-scene-track {
+      position: relative;
+      z-index: 16;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .interior-area {
+      position: relative;
+      display: none;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--amber);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+    }
+    .interior-area.active { display: block; animation: areaFadeIn 0.36s ease; }
+    @keyframes areaFadeIn {
+      from { opacity: 0.35; transform: scale(0.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .area-svg {
+      display: block;
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+    }
+
+    .area-cards-deck {
+      background: rgba(255, 247, 234, 0.96);
+      color: #2B1C17;
+      padding: 12px;
+      border-top: 2px solid var(--amber);
+    }
+
+    .shopkeeper-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 1.5px dashed #C79A48;
+      background: rgba(233, 184, 107, 0.16);
+      margin-bottom: 10px;
+    }
+
+    .shopkeeper-avatar-float {
+      font-size: 28px;
+      flex-shrink: 0;
+      animation: cardFloatGentle 2.6s ease-in-out infinite;
+    }
+
+    @keyframes cardFloatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .object-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .obj-btn {
+      min-height: 98px;
+      padding: 10px 8px;
+      border-radius: 16px;
+      border: 1.8px solid var(--amber);
+      background: linear-gradient(165deg, #FFFDF8 0%, #F6E6CE 100%);
+      color: #2B1C17;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(43, 28, 23, 0.12);
+      transition: transform 0.16s ease;
+    }
+    .obj-btn:active { transform: scale(0.96); }
+    .obj-btn .obj-ico { font-size: 24px; line-height: 1; }
+    .obj-btn .obj-sub { font-size: 10.5px; font-weight: 600; color: #6E4B3E; }
+    .obj-btn.full-span { grid-column: 1 / -1; min-height: 76px; }
+
+    .interior-area-nav {
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 75;
+      display: inline-flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1.5px solid var(--amber);
+      background: rgba(43, 28, 23, 0.92);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .area-nav-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .area-nav-btn.active {
+      background: linear-gradient(135deg, #F6CF86 0%, #D99AA5 100%);
+      color: #2B1C17;
+      transform: translateY(-1px);
+    }
+
+    .devanshu-greet-bubble {
+      position: fixed;
+      left: 50%;
+      top: max(66px, calc(env(safe-area-inset-top) + 56px));
+      transform: translateX(-50%);
+      z-index: 78;
+      width: min(92vw, 370px);
+      padding: 14px 16px;
+      border-radius: 20px;
+      border: 2px solid var(--amber);
+      background: #FFF7EA;
+      color: #2B1C17;
+      box-shadow: var(--shadow-soft);
+      font-family: 'Caveat', cursive;
+      font-size: 21px;
+      line-height: 1.32;
+    }
+    .devanshu-greet-bubble p { margin: 0 0 6px; }
+
+    .flowers-sway {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: flowerSway 3.6s ease-in-out infinite alternate;
+    }
+    @keyframes flowerSway {
+      from { transform: rotate(-4deg); }
+      to { transform: rotate(4deg); }
+    }
+
+    .pendulum-swing {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: pendSwing 1.9s ease-in-out infinite alternate;
+    }
+    @keyframes pendSwing {
+      from { transform: rotate(-10deg); }
+      to { transform: rotate(10deg); }
+    }
+
+    .candle-flicker {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: candleFlickerAnim 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes candleFlickerAnim {
+      0% { transform: scale(0.95, 1.04) rotate(-2deg); opacity: 0.92; }
+      100% { transform: scale(1.06, 0.94) rotate(2.5deg); opacity: 1; }
+    }
+
+    .shopkeeper-wave {
+      transform-box: fill-box;
+      transform-origin: 18px 118px;
+      animation: shopkeeperWaveAnim 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes shopkeeperWaveAnim {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(9deg); }
+    }
+
+    .jar-shake { animation: jarShakeAnim 0.45s ease; }
+    @keyframes jarShakeAnim {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+      25% { transform: translate(-50%, -50%) rotate(-8deg); }
+      75% { transform: translate(-50%, -50%) rotate(8deg); }
+    }
+
+    .window-condensation-heart {
+      position: fixed;
+      left: 50%;
+      top: 38%;
+      transform: translate(-50%, -50%);
+      z-index: 90;
+      text-align: center;
+      color: rgba(255, 247, 234, 0.92);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      animation: condensationFade 4.4s ease forwards;
+    }
+    @keyframes condensationFade {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.88); }
+      15% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      75% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.04); }
+    }
+
+    /* Phase 2 Modal */
+    .phase2-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(24, 14, 12, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .phase2-modal-backdrop.open { display: flex; }
+
+    .phase2-modal-card {
+      width: min(92vw, 390px);
+      max-height: 86dvh;
+      overflow-y: auto;
+      padding: 22px 18px;
+      border-radius: 24px;
+      border: 2px solid var(--amber);
+      background: #FFF7EA;
+      color: #2B1C17;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      line-height: 1.38;
+    }
+
+    body.night-mode .phase2-modal-card,
+    body.night-mode .cookie-crack-arena,
+    body.night-mode .fortune-slip,
+    body.night-mode .postcard-card,
+    body.night-mode .checkout-panel,
+    body.night-mode .unwrap-stage-card,
+    body.night-mode .vintage-receipt-paper,
+    body.night-mode .parcel-reveal-box,
+    body.night-mode .stationery-sheet,
+    body.night-mode .teaser-card-box {
+      background: #231916;
+      color: #F6ECE0;
+      border-color: #D4A15A;
+    }
+
+    body.night-mode .fortune-slip,
+    body.night-mode .postcard-card,
+    body.night-mode .vintage-receipt-paper {
+      background: #2B1F1B;
+      color: #F6ECE0;
+    }
+
+    .notebook-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      margin: 6px 0;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(233, 184, 107, 0.65);
+      background: rgba(255, 253, 248, 0.72);
+      color: inherit;
+      font-family: 'Caveat', cursive;
+      font-size: 21px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    body.night-mode .notebook-check-item {
+      background: rgba(58, 41, 35, 0.78);
+    }
+
+    .notebook-check-item.checked {
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    .cozy-kitten-bubble {
+      position: fixed;
+      left: 50%;
+      bottom: max(72px, calc(env(safe-area-inset-bottom) + 62px));
+      transform: translateX(-50%);
+      z-index: 98;
+      width: min(92vw, 370px);
+      padding: 14px 16px;
+      border-radius: 20px;
+      border: 2px solid var(--amber);
+      background: #FFF7EA;
+      color: #2B1C17;
+      box-shadow: var(--shadow-soft);
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      line-height: 1.34;
+      text-align: center;
+    }
+
+    body.night-mode .cozy-kitten-bubble {
+      background: #231916;
+      color: #F6ECE0;
+      border-color: #D4A15A;
+    }
+
+    /* ===================================================================== */
+    /* 5. PHASE 3 — FORTUNE COOKIES, POSTCARD, HEARTBEAT DOME & BUTTERFLY    */
+    /* ===================================================================== */
+    .cookie-stage-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 91;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(24, 14, 12, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .cookie-stage-overlay.open { display: flex; }
+
+    .cookie-crack-arena {
+      width: min(92vw, 390px);
+      padding: 22px 18px;
+      border-radius: 24px;
+      border: 2px solid var(--amber);
+      background: #FFF7EA;
+      color: #2B1C17;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .cookie-halves-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 46px;
+      margin: 6px 0 12px;
+      min-height: 58px;
+    }
+    .cookie-half {
+      display: inline-block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cookie-crack-arena.cracked .cookie-half.left { transform: translateX(-18px) rotate(-18deg); }
+    .cookie-crack-arena.cracked .cookie-half.right { transform: translateX(18px) rotate(18deg); }
+
+    .fortune-slip {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--amber);
+      background: #FFFDF8;
+      color: #2B1C17;
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      line-height: 1.38;
+      opacity: 0;
+      transform: scaleY(0.2);
+      transform-origin: top center;
+      transition: opacity 0.45s ease 0.25s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+    .cookie-crack-arena.cracked .fortune-slip { opacity: 1; transform: scaleY(1); }
+
+    .cookie-picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .cookie-chip-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--amber);
+      background: #FFF7EA;
+      color: #2B1C17;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cookie-chip-btn.opened { background: linear-gradient(135deg, #E9B86B, #D99AA5); }
+
+    .postcard-wrap {
+      width: min(88vw, 350px);
+      min-height: 220px;
+      margin: 6px auto 12px;
+    }
+    .postcard-card {
+      width: 100%;
+      min-height: 220px;
+      border-radius: 16px;
+      border: 2px solid var(--amber);
+      background: #FFFDF8;
+      color: #2B1C17;
+      padding: 16px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+    }
+    .postcard-side { display: none; }
+    .postcard-side.active { display: block; }
+
+    .heartbeat-dim-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 86;
+      pointer-events: none;
+      background: rgba(18, 10, 20, 0.56);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .heartbeat-dim-layer.active { opacity: 1; }
+    .heartbeat-dim-layer.pulse {
+      background: radial-gradient(circle at 50% 50%, rgba(244, 154, 194, 0.36) 0%, rgba(18, 10, 20, 0.62) 72%);
+    }
+
+    /* ===================================================================== */
+    /* 6. PHASE 4 — FIVE-KISS CHECKOUT, RECEIPT & MYSTERIOUS PARCEL          */
+    /* ===================================================================== */
+    .checkout-overlay, .phase5-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 92;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+      background: rgba(20, 12, 14, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow-y: auto;
+    }
+    .checkout-overlay.open, .phase5-overlay.open { display: flex; }
+
+    .checkout-panel, .unwrap-stage-card {
+      width: 100%;
+      max-width: 420px;
+      margin: auto;
+      padding: 20px 16px 22px;
+      border-radius: 24px;
+      border: 2px solid var(--amber);
+      background: #FFF7EA;
+      color: #2B1C17;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .register-display-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 190px;
+      min-height: 46px;
+      padding: 6px 14px;
+      margin: 8px auto 12px;
+      border-radius: 10px;
+      border: 2.5px solid #C79A48;
+      background: #211815;
+      color: #FFE6A8;
+      font-family: 'Courier Prime', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .vintage-receipt-paper {
+      width: 100%;
+      margin: 10px auto 14px;
+      padding: 20px 16px 18px;
+      background: #FBF4E4;
+      color: #3E2A20;
+      border: 1.5px solid #C7A882;
+      border-radius: 4px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      text-align: left;
+    }
+    .receipt-sep { border: 0; border-top: 1.5px dashed #B59572; margin: 10px 0; }
+    .receipt-line { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+    .receipt-barcode {
+      height: 36px;
+      margin: 12px auto 6px;
+      width: 78%;
+      background: repeating-linear-gradient(90deg, #4E382C 0 2px, transparent 2px 5px, #4E382C 5px 6px, transparent 6px 10px, #4E382C 10px 13px, transparent 13px 15px);
+      opacity: 0.85;
+    }
+    .receipt-butterfly-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .hearts-pay-row { display: flex; justify-content: center; gap: 8px; margin: 10px 0 8px; flex-wrap: wrap; }
+    .heart-pay-btn {
+      min-width: 46px;
+      min-height: 46px;
+      border-radius: 50%;
+      border: 1.8px solid #D99AA5;
+      background: #FFFDF8;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .heart-pay-btn.sent { background: #FCE0E8; border-color: #C75B7A; transform: scale(1.08); }
+
+    .parcel-reveal-box {
+      margin-top: 14px;
+      padding: 16px 14px;
+      border-radius: 18px;
+      border: 2px dashed #C79A48;
+      background: rgba(251, 244, 228, 0.92);
+      color: #2B1C17;
+    }
+    .parcel-reveal-box.glow { box-shadow: 0 0 24px rgba(233, 184, 107, 0.72); }
+
+    /* ===================================================================== */
+    /* 7. PHASE 5 — LETTER STATIONERY, JAR SECRET, CLOSING & CH. XVII TEASER */
+    /* ===================================================================== */
+    .stationery-sheet {
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+      padding: 24px 20px 26px;
+      border-radius: 10px;
+      border: 2px solid #D4B48C;
+      background: #FBF5E6;
+      color: #2F201A;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      line-height: 1.7;
+    }
+    .stationery-body {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(16px, 4.1vw, 18px);
+      line-height: 1.72;
+      margin: 14px 0;
+    }
+    .stationery-body p { margin: 0 0 14px; }
+    .p5-signature-btn {
+      background: none;
+      border: none;
+      padding: 6px 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 32px;
+      font-weight: 700;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .jar-secret-card {
+      width: min(92vw, 400px);
+      margin: auto;
+      padding: 24px 20px;
+      border-radius: 24px;
+      border: 2px solid #E9B86B;
+      background: radial-gradient(circle at 50% 25%, rgba(255, 232, 178, 0.25), #1F182D 72%);
+      color: #FFF7EA;
+      text-align: center;
+    }
+
+    .closing-sky-card {
+      width: min(94vw, 460px);
+      margin: auto;
+      padding: 26px 20px;
+      border-radius: 24px;
+      border: 2px solid #E9B86B;
+      background: linear-gradient(180deg, #161F42 0%, #2D2654 58%, #4A3244 100%);
+      color: #FFF7EA;
+      text-align: center;
+    }
+
+    .teaser-cloud-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, rgba(61, 46, 84, 0.92), rgba(20, 14, 28, 0.96));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .teaser-cloud-overlay.open { display: flex; animation: teaserPopFade 0.5s ease; }
+    @keyframes teaserPopFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .teaser-cloud-puff {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: 0.45;
+      pointer-events: none;
+      background: radial-gradient(circle, #FFF7EA 0%, #D99AA5 48%, rgba(184, 166, 206, 0) 74%);
+      animation: teaserCloudDrift 6s ease-in-out infinite alternate;
+    }
+    .teaser-cloud-puff.c1 { width: 260px; height: 150px; top: 8%; left: -40px; }
+    .teaser-cloud-puff.c2 { width: 280px; height: 160px; bottom: 10%; right: -50px; animation-direction: alternate-reverse; animation-duration: 7s; }
+    @keyframes teaserCloudDrift {
+      from { transform: translateX(-18px) translateY(0px); }
+      to { transform: translateX(22px) translateY(-10px); }
+    }
+    .teaser-card-box {
+      position: relative;
+      z-index: 2;
+      width: min(92vw, 410px);
+      padding: 26px 22px;
+      border-radius: 26px;
+      border: 2px solid var(--amber);
+      background: rgba(255, 247, 234, 0.96);
+      color: #2B1C17;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      animation: teaserCardPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes teaserCardPop {
+      from { transform: scale(0.84) translateY(16px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reserved local song filename for Chapter XVI -->
+  <audio id="bgMusic" src="./msc_16.mp3" loop preload="none"></audio>
+
+  <!-- Subtle Rainfall Canvas & Golden Door Light Spill -->
+  <canvas id="rainCanvas" aria-hidden="true"></canvas>
+  <div id="doorLightSpill" class="door-light-spill" aria-hidden="true"></div>
+  <div id="miniBubble" class="mini-bubble" role="status" aria-live="polite"></div>
+
+  <!-- Top Minimal HUD -->
+  <header class="top-hud">
+    <div class="hud-group">
+      <a id="topChaptersLink" href="../index.html" class="hud-pill" aria-label="Back to chapters" title="Chapters">🏠</a>
+      <button id="frontDoorBtn" type="button" class="hud-pill" aria-label="Back to front door" title="Front Door">🚪</button>
+      <button id="skipIntroBtn" type="button" class="hud-pill" aria-label="Skip intro" title="Skip Intro">⏭️</button>
+    </div>
+    <div class="hud-group">
+      <button id="soundToggleBtn" type="button" class="hud-pill" aria-label="Toggle sound" title="Sound">🔇</button>
+      <button id="themeToggleBtn" type="button" class="hud-pill hud-icon" aria-label="Toggle dark mode" title="Dark Mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- PHASE 1: RAINY COBBLESTONE STREET & STOREFRONT                      -->
+  <!-- =================================================================== -->
+  <main id="streetViewport" class="street-viewport">
+    <div id="parallaxLayer" class="parallax-layer">
+      <svg class="storefront-svg" viewBox="0 0 430 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hand-painted style rainy evening street with A Little Shop of Tomorrows storefront">
+        <defs>
+          <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#222C4A" />
+            <stop offset="56%" stop-color="#4A4266" />
+            <stop offset="100%" stop-color="#8C666E" />
+          </linearGradient>
+          <linearGradient id="windowGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFE6A8" />
+            <stop offset="100%" stop-color="#E9A85B" />
+          </linearGradient>
+        </defs>
+
+        <!-- Dusk Sky & Vintage Buildings -->
+        <rect width="430" height="760" fill="url(#duskSky)" />
+        <rect x="0" y="130" width="90" height="430" fill="#3B313B" />
+        <rect x="340" y="150" width="90" height="410" fill="#352B36" />
+
+        <!-- Warmly Lit Street Lamp -->
+        <circle cx="52" cy="240" r="34" fill="#FFE6A8" opacity="0.28" />
+        <line x1="52" y1="255" x2="52" y2="565" stroke="#221917" stroke-width="6" />
+        <rect x="42" y="226" width="20" height="28" rx="4" fill="#FFE6A8" stroke="#221917" stroke-width="2" />
+
+        <!-- Main Gift Shop Storefront -->
+        <rect x="64" y="148" width="302" height="422" rx="8" fill="#F5E9D6" stroke="#3B2820" stroke-width="3" />
+        <polygon points="50,152 215,78 380,152" fill="#7E9A84" stroke="#3B2820" stroke-width="3" />
+
+        <!-- Shop Signboard -->
+        <rect x="94" y="168" width="242" height="58" rx="10" fill="#4A332A" stroke="#E9B86B" stroke-width="2.5" />
+        <text id="mainSignTitleTxt" x="215" y="194" text-anchor="middle" fill="#FFF7EA" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700">A Little Shop of Tomorrows</text>
+        <text id="mainSignSubTxt" x="215" y="214" text-anchor="middle" fill="#FFE6A8" font-family="Caveat, cursive" font-size="14">Little things for beautiful futures.</text>
+
+        <!-- Hanging Reversible Sign -->
+        <g id="hangingSignSvg" transform="translate(86, 266)">
+          <rect x="-32" y="0" width="64" height="42" rx="8" fill="#FFF7EA" stroke="#4A332A" stroke-width="2" />
+          <text id="hangingSignLine1" x="0" y="20" text-anchor="middle" fill="#5B3B2E" font-family="Caveat, cursive" font-size="11" font-weight="700">Open for</text>
+          <text id="hangingSignLine2" x="0" y="33" text-anchor="middle" fill="#9E3B56" font-family="Caveat, cursive" font-size="11.5" font-weight="700">Jagriti ♡</text>
+        </g>
+
+        <!-- Dusty-Pink Striped Awning -->
+        <g transform="translate(58, 240)">
+          <rect x="0" y="0" width="314" height="44" rx="6" fill="#D99AA5" stroke="#3B2820" stroke-width="2.4" />
+          <rect x="34" y="0" width="30" height="44" fill="#FFF7EA" />
+          <rect x="98" y="0" width="30" height="44" fill="#FFF7EA" />
+          <rect x="162" y="0" width="30" height="44" fill="#FFF7EA" />
+          <rect x="226" y="0" width="30" height="44" fill="#FFF7EA" />
+        </g>
+
+        <!-- Warm Glowing Display Window -->
+        <rect x="86" y="328" width="136" height="164" rx="10" fill="url(#windowGlow)" stroke="#4A332A" stroke-width="4" />
+        <line x1="154" y1="328" x2="154" y2="492" stroke="#4A332A" stroke-width="3" />
+        <line x1="86" y1="410" x2="222" y2="410" stroke="#4A332A" stroke-width="3" />
+        <text x="120" y="378" text-anchor="middle" font-size="22">✨</text>
+        <text x="186" y="378" text-anchor="middle" font-size="20">🎁</text>
+        <text x="120" y="452" text-anchor="middle" font-size="20">🥠</text>
+        <text x="186" y="452" text-anchor="middle" font-size="20">🧸</text>
+        <rect x="98" y="464" width="112" height="22" rx="4" fill="#FFF7EA" stroke="#9E3B56" stroke-width="1.2" />
+        <text x="154" y="479" text-anchor="middle" fill="#4A332A" font-family="Caveat, cursive" font-size="10.5" font-weight="700">Reserved for Miss Jagriti ♡</text>
+
+        <!-- Sage-Green Wooden Door -->
+        <rect x="244" y="314" width="98" height="256" rx="8" fill="#2A1B14" />
+        <g id="shopDoorLeaf">
+          <rect x="244" y="314" width="98" height="256" rx="8" fill="#7E9A84" stroke="#3B2820" stroke-width="3" />
+          <rect x="260" y="336" width="66" height="90" rx="6" fill="url(#windowGlow)" stroke="#3B2820" stroke-width="2.5" />
+          <circle id="doorHandle" cx="324" cy="462" r="7" fill="#E9B86B" stroke="#3B2820" stroke-width="1.8" />
+        </g>
+
+        <!-- Potted Flowers & Sleeping Kitten -->
+        <text x="116" y="556" text-anchor="middle" font-size="30">🌷🌹</text>
+        <g id="sleepingKittenSvg" transform="translate(182, 536)">
+          <ellipse cx="22" cy="18" rx="22" ry="13" fill="#F2DEC6" stroke="#3B2820" stroke-width="2" />
+          <path id="kittenEyes" d="M13,18 Q16,21 19,18 M25,18 Q28,21 31,18" fill="none" stroke="#3B2820" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+
+        <!-- Wet Cobblestone Street Reflecting Golden Lights -->
+        <rect x="0" y="568" width="430" height="192" fill="#2B2430" />
+        <ellipse cx="154" cy="624" rx="88" ry="14" fill="#FFE6A8" opacity="0.22" />
+        <ellipse cx="292" cy="634" rx="66" ry="12" fill="#D99AA5" opacity="0.2" />
+      </svg>
+
+      <!-- Natural Exterior Hotspots -->
+      <button id="signHotspotBtn" type="button" class="scene-hotspot" style="left:21%;top:37%;" aria-label="Tap the hanging shop sign">Sign</button>
+      <button id="flowerHotspotBtn" type="button" class="scene-hotspot" style="left:16%;top:72%;" aria-label="Tap the flower pots">🌷 Flowers</button>
+      <button id="kittenHotspotBtn" type="button" class="scene-hotspot" style="left:54%;top:73%;" aria-label="Tap the sleeping kitten 3 times for morning greeting">🐱 Kitten (0/3)</button>
+      <button id="doorHotspotBtn" type="button" class="scene-hotspot door-glow-pulse" style="left:69%;top:60%;" aria-label="Tap the sage-green door to enter">🚪 Open Door</button>
+    </div>
+  </main>
+
+  <!-- Hanging Opening Note -->
+  <aside id="openingNoteCard" class="opening-note-card" aria-label="Opening message">
+    <p>Good morninggg, Miss Jagriti! 💌</p>
+    <p>Just three more days until eighteen...</p>
+    <p>There's a little shop waiting for you today. It doesn't sell ordinary things, though.</p>
+    <p>Come inside and see what it has been keeping for you. 🥹✨️</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
+      <button id="dismissNoteBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#F6E9D3;">Explore Outside</button>
+      <button id="enterFromNoteBtn" type="button" class="btn-warm">Enter Shop →</button>
+    </div>
+  </aside>
+
+  <!-- Phase 1 Interior Entrance Preview -->
+  <section id="interiorPreview" class="interior-preview" aria-label="Interior Entrance Preview">
+    <div class="interior-preview-card">
+      <div style="font-size:38px;margin-bottom:8px;">🔔 ✨</div>
+      <h1 class="font-serif" style="margin:0 0 8px;font-size:24px;">Welcome, Miss Jagriti.</h1>
+      <p class="font-hand" style="font-size:24px;margin:0 0 16px;">We've been expecting you! ✨️</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+        <button id="backToStreetBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#F6E9D3;">← Street</button>
+        <button id="stepIntoShopInteriorBtn" type="button" class="btn-warm">Step Inside Shop →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- PHASE 2: INSIDE THE LITTLE SHOP OF TOMORROWS (3 EXPLORABLE AREAS + CARDS) -->
+  <!-- =================================================================== -->
+  <section id="shopInterior" class="shop-interior" aria-label="Inside the Little Shop of Tomorrows">
+    <div class="dust-layer" aria-hidden="true"></div>
+
+    <aside id="devanshuGreetBubble" class="devanshu-greet-bubble hidden" role="dialog" aria-label="Shopkeeper Devanshu greeting">
+      <p>Arreee, Miss Jagriti! Finallyyy! 😝💖</p>
+      <p>I've been keeping this little shop ready especially for you.</p>
+      <p>Take your time, explore everything, and don't forget to check the suspicious-looking things. 👀</p>
+      <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+        <button id="closeGreetBubbleBtn" type="button" class="btn-warm" style="min-height:36px;padding:0 16px;font-size:12px;">Explore Shop ✨</button>
+      </div>
+    </aside>
+
+    <div class="interior-scene-track">
+      <!-- AREA 1: SHELVES OF TOMORROWS -->
+      <div id="area-shelves" class="interior-area active" aria-label="The Shelves of Tomorrows">
+        <svg class="area-svg" viewBox="0 0 430 420" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="shelfWoodGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8A5E46" />
+              <stop offset="100%" stop-color="#583828" />
+            </linearGradient>
+            <radialGradient id="jarStarAura" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#FFF0BE" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#E9B86B" stop-opacity="0.15" />
+            </radialGradient>
+          </defs>
+          <rect width="430" height="420" fill="#463026" />
+          <rect x="24" y="54" width="382" height="332" rx="12" fill="#322019" stroke="#E9B86B" stroke-width="2.5" />
+          <g class="candle-flicker" transform="translate(215, 76)">
+            <rect x="-5" y="14" width="10" height="22" rx="2" fill="#FFF7EA" stroke="#3B2820" stroke-width="1.5" />
+            <ellipse cx="0" cy="7" rx="5.5" ry="8" fill="#FFE394" />
+          </g>
+          <g class="flowers-sway" transform="translate(84, 38)">
+            <line x1="0" y1="0" x2="0" y2="30" stroke="#D99AA5" stroke-width="2" />
+            <circle cx="-6" cy="32" r="7" fill="#D99AA5" /><circle cx="6" cy="36" r="6" fill="#B8A6CE" />
+          </g>
+          <g class="flowers-sway" transform="translate(342, 38)">
+            <line x1="0" y1="0" x2="0" y2="28" stroke="#7E9A84" stroke-width="2" />
+            <circle cx="-5" cy="30" r="6" fill="#E9B86B" /><circle cx="7" cy="34" r="7" fill="#7E9A84" />
+          </g>
+          <rect x="24" y="164" width="382" height="10" rx="3" fill="url(#shelfWoodGrad)" stroke="#3B2820" stroke-width="1.5" />
+          <rect x="24" y="290" width="382" height="10" rx="3" fill="url(#shelfWoodGrad)" stroke="#3B2820" stroke-width="1.5" />
+          <circle cx="88" cy="130" r="28" fill="url(#jarStarAura)" />
+          <rect x="66" y="102" width="44" height="58" rx="10" fill="#FFE6A8" opacity="0.9" stroke="#4A332A" stroke-width="2" />
+          <text x="88" y="138" text-anchor="middle" font-size="20">✨</text>
+          <ellipse cx="304" cy="226" rx="46" ry="56" fill="#CEE8FC" opacity="0.78" stroke="#E9B86B" stroke-width="5" />
+          <rect x="66" y="186" width="104" height="196" rx="10" fill="#5B3B2E" stroke="#E9B86B" stroke-width="2.2" />
+          <circle cx="118" cy="230" r="30" fill="#FFF7EA" stroke="#2B1C17" stroke-width="2.2" />
+          <text id="clockFaceTxt" x="118" y="235" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#2B1C17">--:--</text>
+          <line class="pendulum-swing" x1="118" y1="264" x2="118" y2="342" stroke="#E9B86B" stroke-width="3" />
+          <circle class="pendulum-swing" cx="118" cy="346" r="8" fill="#E9B86B" />
+        </svg>
+
+        <div class="area-cards-deck">
+          <div class="shopkeeper-banner">
+            <span class="shopkeeper-avatar-float">✨</span>
+            <div>
+              <h2 class="font-serif" style="margin:0;font-size:18px;">The Shelves of Tomorrows</h2>
+              <p class="font-hand" style="margin:1px 0 0;font-size:18px;line-height:1.2;">“Tap a shelf keepsake below to discover what’s inside.”</p>
+            </div>
+          </div>
+          <div class="object-grid">
+            <button id="jarOfStarsBtn" type="button" class="obj-btn">
+              <span class="obj-ico">🫙</span>
+              <span>Jar of Stars</span>
+              <span class="obj-sub">Floating starlight wish</span>
+            </button>
+            <button id="antiqueMirrorBtn" type="button" class="obj-btn">
+              <span class="obj-ico">🪞</span>
+              <span>Antique Mirror</span>
+              <span class="obj-sub">Words on the glass</span>
+            </button>
+            <button id="grandClockBtn" type="button" class="obj-btn">
+              <span class="obj-ico">🕰️</span>
+              <span>Grandfather Clock</span>
+              <span class="obj-sub">Rotates to 18:18</span>
+            </button>
+            <button id="hiddenButterflyBtn" type="button" class="obj-btn">
+              <span class="obj-ico">🦋</span>
+              <span>Lavender Butterfly</span>
+              <span class="obj-sub">Fluttering reminder</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AREA 2: COZY CORNER -->
+      <div id="area-cozy" class="interior-area" aria-label="The Cozy Corner">
+        <svg class="area-svg" viewBox="0 0 430 420" preserveAspectRatio="xMidYMid slice">
+          <rect width="430" height="420" fill="#4A342B" />
+          <rect x="64" y="46" width="302" height="176" rx="14" fill="#27324F" stroke="#E9B86B" stroke-width="4.5" />
+          <line x1="215" y1="46" x2="215" y2="222" stroke="#E9B86B" stroke-width="3.5" />
+          <line x1="64" y1="134" x2="366" y2="134" stroke="#E9B86B" stroke-width="3.5" />
+          <path class="flowers-sway" d="M64 46 Q104 134 64 222" fill="#7E9A84" opacity="0.92" />
+          <path class="flowers-sway" d="M366 46 Q326 134 366 222" fill="#7E9A84" opacity="0.92" />
+          <rect x="34" y="268" width="156" height="114" rx="20" fill="#D99AA5" stroke="#2B1C17" stroke-width="2.2" />
+          <text x="112" y="332" text-anchor="middle" font-size="28">🐱</text>
+          <rect x="216" y="284" width="180" height="96" rx="14" fill="#6D4A38" stroke="#E9B86B" stroke-width="2" />
+          <text x="306" y="336" text-anchor="middle" font-size="24">🥠 🥠 🥠</text>
+          <rect x="268" y="232" width="76" height="44" rx="9" fill="#C45C5C" stroke="#2B1C17" stroke-width="2" />
+          <text x="306" y="260" text-anchor="middle" font-size="20">📮</text>
+        </svg>
+
+        <div class="area-cards-deck">
+          <div class="shopkeeper-banner">
+            <span class="shopkeeper-avatar-float">🐱</span>
+            <div>
+              <h2 class="font-serif" style="margin:0;font-size:18px;">The Cozy Corner</h2>
+              <p class="font-hand" style="margin:1px 0 0;font-size:18px;line-height:1.2;">“Three little fortunes for three little days. 🥠”</p>
+            </div>
+          </div>
+          <div class="object-grid">
+            <button id="rainyWindowBtn" type="button" class="obj-btn">
+              <span class="obj-ico">🪟</span>
+              <span>Rainy Window</span>
+              <span class="obj-sub">Trace on the glass</span>
+            </button>
+            <button id="interiorKittenBtn" type="button" class="obj-btn">
+              <span class="obj-ico">🐱</span>
+              <span>Cozy Kitten</span>
+              <span class="obj-sub">Wake or curl back</span>
+            </button>
+            <button id="cookiesTeaserBtn" type="button" class="obj-btn">
+              <span class="obj-ico">🥠</span>
+              <span>3 Fortune Cookies</span>
+              <span class="obj-sub">Crack open for fortunes</span>
+            </button>
+            <button id="mailboxTeaserBtn" type="button" class="obj-btn">
+              <span class="obj-ico">📮</span>
+              <span>Secret Mailbox</span>
+              <span class="obj-sub">Postcard for Jagriti</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AREA 3: SHOPKEEPER'S COUNTER -->
+      <div id="area-counter" class="interior-area" aria-label="The Shopkeeper's Counter">
+        <svg class="area-svg" viewBox="0 0 430 420" preserveAspectRatio="xMidYMid slice">
+          <rect width="430" height="420" fill="#422E25" />
+          <rect x="34" y="42" width="176" height="148" rx="10" fill="#232B26" stroke="#E9B86B" stroke-width="2.5" />
+          <text x="122" y="68" text-anchor="middle" fill="#FFE6A8" font-family="Courier Prime, monospace" font-size="9.5" font-weight="700">TODAY'S SPECIAL OFFER</text>
+          <text x="122" y="92" text-anchor="middle" fill="#FFF7EA" font-family="Caveat, cursive" font-size="14">Little dreams &amp; wishes.</text>
+          <text x="122" y="114" text-anchor="middle" fill="#FFF7EA" font-family="Caveat, cursive" font-size="14">Thoughtful promises.</text>
+          <text x="122" y="142" text-anchor="middle" fill="#F6C1CE" font-family="Caveat, cursive" font-size="13.5">Currency accepted:</text>
+          <text x="122" y="162" text-anchor="middle" fill="#FFE6A8" font-family="Caveat, cursive" font-size="15">Affection only. ♡</text>
+          <text x="122" y="180" text-anchor="middle" fill="#CBB8EC" font-family="Courier Prime, monospace" font-size="8.5">No money required.</text>
+
+          <g transform="translate(274, 86)">
+            <path d="M20 156 C24 98, 48 82, 66 82 C84 82, 108 98, 112 156 Z" fill="#FFF7EA" stroke="#2B1C17" stroke-width="2.2" />
+            <rect x="42" y="94" width="48" height="60" rx="6" fill="#7A533E" stroke="#2B1C17" stroke-width="2" />
+            <rect x="48" y="106" width="36" height="14" rx="3" fill="#FFF7EA" />
+            <text x="66" y="116" text-anchor="middle" fill="#2B1C17" font-family="Caveat, cursive" font-size="8.5" font-weight="700">Devanshu</text>
+            <g class="shopkeeper-wave">
+              <path d="M26 112 Q6 96 10 80" fill="none" stroke="#F4C7AC" stroke-width="7" stroke-linecap="round" />
+              <circle cx="10" cy="78" r="5.5" fill="#F4C7AC" stroke="#2B1C17" stroke-width="1.6" />
+            </g>
+            <circle cx="66" cy="52" r="30" fill="#F4C7AC" stroke="#2B1C17" stroke-width="2.2" />
+            <path d="M36 46 C39 18, 93 18, 96 46 C84 35, 72 33, 66 33 C58 33, 46 35, 36 46 Z" fill="#2A201D" />
+            <circle cx="55" cy="53" r="3.2" fill="#2B1C17" /><circle cx="77" cy="53" r="3.2" fill="#2B1C17" />
+            <path d="M56 66 Q66 74 76 66" fill="none" stroke="#2B1C17" stroke-width="2" stroke-linecap="round" />
+          </g>
+
+          <rect x="16" y="250" width="398" height="140" rx="12" fill="#634030" stroke="#E9B86B" stroke-width="2.5" />
+          <text x="86" y="302" text-anchor="middle" font-size="30">🧾</text>
+          <text x="176" y="302" text-anchor="middle" font-size="28">📓</text>
+          <text x="268" y="302" text-anchor="middle" font-size="28">💖</text>
+          <text x="352" y="302" text-anchor="middle" font-size="28">🎁</text>
+        </svg>
+
+        <div class="area-cards-deck">
+          <div class="shopkeeper-banner">
+            <span class="shopkeeper-avatar-float">🧑‍🍳</span>
+            <div>
+              <h2 class="font-serif" style="margin:0;font-size:18px;">The Shopkeeper's Counter</h2>
+              <p class="font-hand" style="margin:1px 0 0;font-size:18px;line-height:1.2;">“Affection accepted here. ♡ No money required!”</p>
+            </div>
+          </div>
+          <div class="object-grid">
+            <button id="registerTeaserBtn" type="button" class="obj-btn">
+              <span class="obj-ico">🧾</span>
+              <span>Cash Register</span>
+              <span class="obj-sub">5-Kiss Checkout receipt</span>
+            </button>
+            <button id="notebookBtn" type="button" class="obj-btn">
+              <span class="obj-ico">📓</span>
+              <span>Shop Notebook</span>
+              <span class="obj-sub">18 Dec checklist</span>
+            </button>
+            <button id="glassHeartTeaserBtn" type="button" class="obj-btn">
+              <span class="obj-ico">💖</span>
+              <span>Glass Heart Dome</span>
+              <span class="obj-sub">Three gentle heartbeats</span>
+            </button>
+            <button id="parcelTeaserBtn" type="button" class="obj-btn">
+              <span class="obj-ico">🎁</span>
+              <span>Wrapped Parcel</span>
+              <span class="obj-sub">Checkout &amp; gift</span>
+            </button>
+            <button id="hiddenDrawerBtn" type="button" class="obj-btn full-span">
+              <span class="obj-ico">🗄️</span>
+              <span>Shopkeeper's Hidden Drawer</span>
+              <span class="obj-sub">Devanshu's quiet reflection note</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="interior-area-nav" aria-label="Shop interior areas">
+      <button type="button" class="area-nav-btn active" data-area="shelves">✨ Shelves</button>
+      <button type="button" class="area-nav-btn" data-area="cozy">🐱 Cozy Corner</button>
+      <button type="button" class="area-nav-btn" data-area="counter">🪵 Counter</button>
+    </nav>
+  </section>
+
+  <!-- Shared Modal -->
+  <div id="phase2Modal" class="phase2-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="phase2-modal-card">
+      <div id="p2ModalIcon" style="font-size:34px;margin-bottom:6px;">✨</div>
+      <h2 id="p2ModalTitle" class="font-serif" style="margin:0 0 10px;font-size:22px;"></h2>
+      <div id="p2ModalBody"></div>
+      <button id="closeP2ModalBtn" type="button" class="btn-warm" style="margin-top:8px;">Close</button>
+    </div>
+  </div>
+
+  <!-- Cozy Corner Kitten Speech Card -->
+  <aside id="cozyKittenCard" class="cozy-kitten-bubble hidden" role="dialog" aria-label="Cozy Corner Kitten">
+    <div style="font-size:28px;margin-bottom:4px;">🐱</div>
+    <p id="cozyKittenText" style="margin:0 0 10px;"></p>
+    <button id="closeCozyKittenBtn" type="button" class="btn-warm" style="min-height:36px;padding:0 16px;font-size:12px;">Purr &amp; Close</button>
+  </aside>
+
+  <!-- Heartbeat Dimmer -->
+  <div id="heartbeatDimLayer" class="heartbeat-dim-layer" aria-hidden="true"></div>
+
+  <!-- Phase 3: Three Golden Fortune Cookies -->
+  <div id="cookieStageOverlay" class="cookie-stage-overlay" role="dialog" aria-modal="true" aria-label="Three Golden Fortune Cookies">
+    <div id="cookieCrackArena" class="cookie-crack-arena">
+      <h2 class="font-serif" style="margin:0 0 4px;font-size:21px;">Three Little Fortunes 🥠</h2>
+      <p style="margin:0 0 8px;font-size:12px;opacity:0.8;">Three little fortunes for three little days.</p>
+      <div class="cookie-picker-row">
+        <button type="button" class="cookie-chip-btn" data-fortune="0">🥠 Courage</button>
+        <button type="button" class="cookie-chip-btn" data-fortune="1">🥠 Happiness</button>
+        <button type="button" class="cookie-chip-btn" data-fortune="2">🥠 Dreams</button>
+      </div>
+      <div class="cookie-halves-row" aria-hidden="true">
+        <span class="cookie-half left">🥐</span>
+        <span class="cookie-half right">🥠</span>
+      </div>
+      <div id="fortuneSlipBox" class="fortune-slip">Tap a cookie above to crack it open and read its fortune! ✨</div>
+      <div id="fortuneStarUnlock" class="hidden" style="margin-top:12px;padding:10px;border-radius:14px;border:1.5px solid var(--amber);background:rgba(233,184,107,0.18);">
+        <div style="font-size:24px;">⭐</div>
+        <div class="font-hand" style="font-size:21px;font-weight:700;">“The best parts of your story are still waiting to be written.”</div>
+        <div style="font-size:11px;opacity:0.85;">Saved as collectible: <strong>Three Little Fortunes</strong></div>
+      </div>
+      <button id="closeCookieStageBtn" type="button" class="btn-warm" style="margin-top:12px;">Close</button>
+    </div>
+  </div>
+
+  <!-- Phase 3: Secret Mailbox Postcard -->
+  <div id="postcardOverlay" class="phase2-modal-backdrop" role="dialog" aria-modal="true" aria-label="Secret Mailbox Vintage Postcard">
+    <div class="phase2-modal-card">
+      <div class="postcard-wrap">
+        <div class="postcard-card">
+          <div id="postcardFront" class="postcard-side active">
+            <div style="font-size:40px;margin-bottom:6px;">🏡🌸🦋</div>
+            <div class="font-hand" style="font-size:26px;font-weight:700;color:#4A332A;">To all the tomorrows waiting for you...</div>
+            <p style="font-size:12px;color:#6D4A38;margin-top:8px;">Delivered gently to Miss Jagriti ♡</p>
+          </div>
+          <div id="postcardBack" class="postcard-side" style="text-align:left;font-family:'Caveat',cursive;font-size:20px;line-height:1.3;">
+            <p style="margin:0 0 6px;">Dear future Jagriti,</p>
+            <p style="margin:0 0 6px;">I hope you're still finding happiness in little things.</p>
+            <p style="margin:0 0 6px;">I hope you're surrounded by kindness, still talking to your little babies, still laughing at silly things and still discovering beautiful reasons to love life.</p>
+            <p style="margin:0 0 6px;">And whenever things feel difficult, I hope you remember how much you deserve patience, understanding and happiness.</p>
+            <p style="margin:0;">With warm wishes,<br/>Devanshu ♡</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+        <button id="flipPostcardBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#F6E9D3;">↺ Flip Postcard</button>
+        <button id="downloadPostcardBtn" type="button" class="btn-warm">⬇ Download PNG</button>
+        <button id="closePostcardBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#FFF7EA;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 4: Five-Kiss Checkout & Vintage Receipt -->
+  <div id="checkoutOverlay" class="checkout-overlay" role="dialog" aria-modal="true" aria-label="The Five-Kiss Checkout">
+    <div class="checkout-panel">
+      <h2 class="font-serif" style="margin:0 0 4px;font-size:21px;">Antique Brass Cash Register</h2>
+      <p style="margin:0 0 6px;font-size:12px;opacity:0.8;">Affection accepted here. ♡</p>
+      <div id="registerDisplayBox" class="register-display-box">₹0.00</div>
+      <div id="checkoutShopkeeperNote" class="font-hand" style="font-size:20px;line-height:1.3;margin:0 0 8px;">
+        “Arreee, Miss Jagriti! 😝 Finished exploring your little shop? I've prepared something especially for you. And don't worry, we don't accept boring old money here. 👀💖”
+      </div>
+      <button id="pullRegisterLeverBtn" type="button" class="btn-warm" style="margin:4px auto 8px;">🛎️ Pull Register Lever</button>
+
+      <div id="receiptSection" class="hidden">
+        <div class="vintage-receipt-paper">
+          <div style="text-align:center;">
+            <strong style="font-size:14px;letter-spacing:0.06em;">A LITTLE SHOP OF TOMORROWS</strong><br/>
+            <span style="font-size:11px;">Est. 18 December 2026</span>
+          </div>
+          <hr class="receipt-sep" />
+          <div style="text-align:center;font-size:11.5px;">
+            <strong>SPECIAL CUSTOMER:</strong><br/>MISS JAGRITI<br/>Receipt No. 018-XVI
+          </div>
+          <hr class="receipt-sep" />
+          <div class="receipt-line"><span>A pocketful of courage</span><span>1 kiss</span></div>
+          <div class="receipt-line"><span>A jar of little dreams</span><span>1 kiss</span></div>
+          <div class="receipt-line"><span>Unlimited reasons to smile</span><span>1 kiss</span></div>
+          <div class="receipt-line"><span>Three golden fortune cookies</span><span>1 kiss</span></div>
+          <div class="receipt-line"><span>A lifetime of new possibilities</span><span>1 kiss</span></div>
+          <hr class="receipt-sep" />
+          <div style="text-align:center;">
+            <strong style="font-size:14px;color:#9E3B56;">GRAND TOTAL: 5 KISSES 💋</strong><br/>
+            <span style="font-size:11.5px;">Payment method: Affection ♡</span><br/>
+            <span id="receiptTxStatus" style="font-size:11px;font-weight:700;color:#6D4A38;">Status: Ready at Counter</span>
+          </div>
+          <div style="text-align:center;font-size:10.5px;margin-top:8px;opacity:0.88;">
+            Special customer discount:<br/>Everything else is complimentary.<br/>
+            No due date. No expiry date. Payment entirely optional.
+          </div>
+          <hr class="receipt-sep" />
+          <div style="text-align:center;font-size:11px;">
+            <em>Some of the most precious things in life cannot be bought.</em><br/>
+            Thank you for visiting our little shop.<br/>
+            <strong>Proprietor: Devanshu ♡</strong>
+          </div>
+          <div class="receipt-barcode" aria-hidden="true"></div>
+          <div style="text-align:center;font-size:10.5px;letter-spacing:0.1em;">JAGRITI — 018 — CHAPTER XVI</div>
+          <div style="text-align:center;margin-top:4px;">
+            <button id="receiptButterflyBtn" type="button" class="receipt-butterfly-btn" aria-label="Little butterfly stamp">🦋</button>
+            <div id="receiptButterflyNote" class="hidden font-hand" style="font-size:19px;color:#6D4A38;margin-top:2px;">
+              “Pssst... you were always the special customer. This whole little shop was made for you. 🦋💖”
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:10px;">
+          <button id="chooseHeartsPayBtn" type="button" class="btn-warm">Send five little hearts 💖</button>
+          <button id="chooseGiftPayBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#F6E9D3;">It's a gift today! 🎁</button>
+        </div>
+
+        <div id="fiveHeartsTray" class="hidden">
+          <div class="hearts-pay-row">
+            <button type="button" class="heart-pay-btn" data-hidx="0">🤍</button>
+            <button type="button" class="heart-pay-btn" data-hidx="1">🤍</button>
+            <button type="button" class="heart-pay-btn" data-hidx="2">🤍</button>
+            <button type="button" class="heart-pay-btn" data-hidx="3">🤍</button>
+            <button type="button" class="heart-pay-btn" data-hidx="4">🤍</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;margin-top:8px;">
+          <button id="downloadReceiptBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#FFFDF8;">⬇ Download Receipt PNG</button>
+        </div>
+
+        <div id="mysteriousParcelBox" class="parcel-reveal-box hidden">
+          <div style="font-size:38px;">🎁🌸</div>
+          <div class="font-hand" style="font-size:21px;line-height:1.3;margin:6px 0;">
+            “To Miss Jagriti,<br/>Something that cannot be bought, wrapped especially for you.<br/>18 December 2026 ♡”
+          </div>
+          <p style="font-size:11.5px;margin:4px 0 8px;opacity:0.85;">
+            “Waittt! There's one more thing. This little parcel isn't on the receipt. It's something I wanted to give you separately. 🥹💌”
+          </p>
+          <button id="tapParcelPreviewBtn" type="button" class="btn-warm">Touch Wrapped Parcel ✨</button>
+          <button id="unwrapParcelBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#FFFDF8;margin-top:6px;">Unwrap Gift 💌</button>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button id="closeCheckoutBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#FFF7EA;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 5: Parcel Unwrap Animation -->
+  <div id="unwrapOverlay" class="phase5-overlay" role="dialog" aria-modal="true" aria-label="Unwrapping the Mysterious Parcel">
+    <div class="unwrap-stage-card">
+      <div id="unwrapStageEmoji" style="font-size:52px;margin-bottom:8px;">🎁</div>
+      <h2 class="font-serif" style="margin:0 0 8px;font-size:21px;">A Gift That Cannot Be Bought</h2>
+      <p id="unwrapStageText" class="font-hand" style="font-size:22px;margin:0 0 14px;">Untying the dusty-pink ribbon…</p>
+      <button id="skipUnwrapBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#FFFDF8;">Skip Animation →</button>
+    </div>
+  </div>
+
+  <!-- Phase 5: Vintage Birthday Letter Stationery -->
+  <div id="birthdayLetterOverlay" class="phase5-overlay" role="dialog" aria-modal="true" aria-label="Chapter XVI Birthday Letter">
+    <article class="stationery-sheet">
+      <div style="text-align:center;margin-bottom:10px;">
+        <div style="font-size:22px;letter-spacing:6px;">🌸 🦋 🌸</div>
+        <h1 class="font-serif" style="margin:6px 0 2px;font-size:clamp(22px,6vw,28px);">Chapter XVI</h1>
+        <div class="font-hand" style="font-size:26px;font-weight:700;opacity:0.9;">A Gift That Cannot Be Bought</div>
+        <div style="font-size:12.5px;opacity:0.78;margin-top:4px;">18 December 2026 • Three Days Until Eighteen</div>
+      </div>
+      <hr class="receipt-sep" />
+
+      <div id="originalLetterContainer" class="stationery-body">
+        <p>Good morningggg, my sweetuuu! 😘💖</p>
+        <p>Teen din aur babyyy, just three more days until you turn eighteen. 🥹🦋</p>
+        <p>Aaj socha tumhare liye ek chhoti si dukaan banate hain, jahan tumhe paise kharch karne ki zarurat hi naa pade. Although paanch kisses ka bill toh bana diya h maine, hehehe. 😝💋</p>
+        <p>But babyy, if there really were a shop where I could buy anything for you, you know what I would choose?</p>
+        <p>I'd buy you peaceful mornings, endless reasons to giggle, courage for the days when things get difficult, and a little extra happiness for those days when nothing seems to go right.</p>
+        <p>I'd get you a little jar full of confidence, so whenever you doubt yourself, you could open it and remember how capable you are. 🥹</p>
+        <p>Aur ek aisi diary jisme tumhare saare dreams likhe ho, chaahe woh kitne bhi chhote ya bade kyu naa ho. I would love to see you turn those little dreams into reality, one by one.</p>
+        <p>But unfortunately, there's no such shop in the real world, babuu.</p>
+        <p>There are certain things that money simply cannot buy, and there are certain things that words alone cannot give.</p>
+        <p>And that's why, today, instead of making some grand, filmy promises to you, I want to make a few little ones that I genuinely want to live by.</p>
+        <p>I want to become better at listening to you, especially when something is bothering you. I don't want you to feel that you have to explain the same thing again and again just to be understood.</p>
+        <p>I want to appreciate those little things about you that I sometimes notice but forget to express.</p>
+        <p>Tumhara woh baat krte krte giggle krna, tumhara mujhe samjhana, tumhara apne babies ke baare me itne pyaar se batana, aur woh tumhari random random baatein jo kabhi khatam hi nhi hoti. 😭💖</p>
+        <p>I want to keep learning about you, because people grow, their dreams change, their interests change, and there's always something new to discover about someone.</p>
+        <p>And babyy, I don't want these things to remain beautiful sentences on a webpage. I want my actions to gradually give meaning to every little thing I've written here.</p>
+        <p>As you're about to turn eighteen, I also want you to remember that you don't suddenly have to become someone who knows everything.</p>
+        <p>Tumhe har cheez abhi se figure out krne ki zarurat nhi h, babuu.</p>
+        <p>You're allowed to make mistakes, change your mind, discover new interests, be silly, have lazy days and get excited over the tiniest things.</p>
+        <p>Growing older doesn't mean leaving that little Jagriti behind. Let her keep her curiosity, her giggles, her dreams and her love for all those little babies. 🥹🧿</p>
+        <p>And I hope that, years from now, whenever you stumble upon this little website again, you'll remember how excited someone was about celebrating your eighteenth birthday.</p>
+        <p>How he made an entire little shop for you, filled it with silly surprises, hid messages in the most random places, and even made a receipt that asked for five kisses instead of money. 😭😝</p>
+        <p>I hope it makes you smile just as much then as it hopefully does today.</p>
+        <p>So here's your little gift, babyyy.</p>
+        <p>Not a promise that every tomorrow will be perfect, but a wish that every tomorrow brings you something worth looking forward to.</p>
+        <p>May your dreams grow bigger, your worries grow smaller, and your life become filled with beautiful little moments that you never saw coming.</p>
+        <p>Three more days, Miss Jagriti. 🥹💌</p>
+        <p>Happy almost eighteenth birthday, my princessss! 💖🦋🧿✨️</p>
+        <p>With lots and lots of love,</p>
+        <p><strong>— Devanshu ♡</strong></p>
+        <p>P.S. Babyyy, woh paanch kisses wala receipt sambhaal ke rkhnaaa, itni exclusive dukaan ka receipt baar baar nhi milta h. 😝💋</p>
+        <p>P.P.S. Dukaan ke har kone ko achhe se explore krna, Miss Jagriti. Tumhare liye kuch chhoti chhoti baatein chhupa ke rkhi h maine. Aur haan, letter khatam hone ka matlab ye nhi kii saare surprises khatam ho gye. 👀🦋</p>
+        <p>P.P.P.S. Only three more days, my birthday grwlll! 🥹💖🧿</p>
+      </div>
+
+      <hr class="receipt-sep" />
+      <div style="text-align:center;margin-top:10px;">
+        <button id="p5SignatureBtn" type="button" class="p5-signature-btn" aria-label="Devanshu signature">— Devanshu ♡</button>
+      </div>
+      <div style="margin:14px auto;padding:14px;border-radius:16px;border:1.5px dashed #C79A48;background:rgba(233,184,107,0.12);text-align:center;">
+        <div style="font-size:32px;">✨ 🫙 ✨</div>
+        <strong class="font-serif" style="font-size:16px;">Jar of Beautiful Tomorrows</strong>
+        <p style="font-size:13px;margin:4px 0;">“Three little stars for the three remaining days, and a little reminder of all the possibilities that lie ahead.”</p>
+        <div style="font-size:11px;opacity:0.75;margin-bottom:8px;">18.12.2026 — Chapter XVI</div>
+        <button id="collectJarBtn" type="button" class="btn-warm">Keep Jar Collectible ✨</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;">
+        <button id="closeLetterToFarewellBtn" type="button" class="btn-warm">Close Letter &amp; Return to Counter</button>
+        <button id="accessibleJarSecretBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#FFFDF8;">Open Secret Jar Note</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Phase 5: Five-Tap Secret Cinematic — The Jar of Tomorrows -->
+  <div id="jarSecretOverlay" class="phase5-overlay" role="dialog" aria-modal="true" aria-label="Secret Little Note — The Jar of Tomorrows">
+    <div class="jar-secret-card">
+      <div style="font-size:44px;margin-bottom:6px;">✨ 🫙 🦋 💖</div>
+      <div class="font-hand" style="font-size:24px;line-height:1.42;text-align:left;">
+        <p style="margin:0 0 8px;"><strong>SECRET LITTLE NOTE 💌</strong></p>
+        <p style="margin:0 0 8px;">You found another one!</p>
+        <p style="margin:0 0 8px;">There are only three days left until your eighteenth birthday, and there are so many beautiful tomorrows waiting for you.</p>
+        <p style="margin:0 0 8px;">I hope you always find reasons to be curious, to laugh, to dream and to become whoever you want to be.</p>
+        <p style="margin:0 0 10px;">Never stop discovering the little magic hidden in ordinary things. 🥹🦋</p>
+        <p style="margin:0;text-align:right;">— Devanshu ♡</p>
+      </div>
+      <div style="display:flex;justify-content:center;margin-top:14px;">
+        <button id="closeJarSecretBtn" type="button" class="btn-warm">Back to Letter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 5: Shopkeeper's Farewell -->
+  <div id="farewellOverlay" class="phase5-overlay" role="dialog" aria-modal="true" aria-label="Shopkeeper's Farewell">
+    <div class="unwrap-stage-card">
+      <div style="font-size:38px;margin-bottom:6px;">🧑‍🍳 🐱</div>
+      <p class="font-hand" style="font-size:22px;line-height:1.36;margin:0 0 10px;">
+        “Thank you for visiting my little shop, Miss Jagriti! 🥹💖<br/>I hope you found something here that made you smile.<br/>You can come back whenever you want. Your little treasures will be right here.”
+      </p>
+      <p style="font-size:13px;margin:0 0 14px;opacity:0.85;"><strong>Kitten:</strong> “Meow! Don't forget your treasures! 🐾”</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+        <button id="exploreAgainBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#F6E9D3;">Explore Shop Again</button>
+        <button id="leaveShopBtn" type="button" class="btn-warm">Leave the Little Shop 🌙</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 5: Closing Cinematic -->
+  <div id="closingCinematicOverlay" class="phase5-overlay" role="dialog" aria-modal="true" aria-label="Chapter XVI Complete">
+    <div class="closing-sky-card">
+      <div style="font-size:34px;letter-spacing:8px;margin-bottom:8px;">⭐ ⭐ ⭐</div>
+      <div style="font-size:38px;margin-bottom:8px;">🏡 🦋</div>
+      <h2 class="font-serif" style="margin:0 0 4px;font-size:22px;">A Little Shop of Tomorrows</h2>
+      <p class="font-hand" style="font-size:24px;margin:0 0 12px;color:#FFE6A8;">“Thank you for visiting, Miss Jagriti. ♡”</p>
+      <hr class="receipt-sep" />
+      <div style="font-size:15px;line-height:1.65;margin:12px 0 16px;">
+        <strong>Chapter XVI — Complete</strong><br/>
+        Three little days.<br/>
+        Countless beautiful possibilities.<br/>
+        And a whole new chapter waiting for you. 🦋
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+        <a id="closingReturnLink" href="../index.html" class="btn-warm" style="text-decoration:none;">← Return to Countdown</a>
+        <button id="replayClosingBtn" type="button" class="hud-pill" style="color:#2B1C17;background:#FFF7EA;">↺ Replay Closing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Surprise Chapter XVII Teaser Popup -->
+  <div id="ch17TeaserOverlay" class="teaser-cloud-overlay" role="dialog" aria-modal="true" aria-label="Chapter XVII Teaser">
+    <div class="teaser-cloud-puff c1" aria-hidden="true"></div>
+    <div class="teaser-cloud-puff c2" aria-hidden="true"></div>
+    <div class="teaser-card-box">
+      <div style="font-size:32px;margin-bottom:8px;">☁️ 🧸 💖</div>
+      <div class="font-hand" style="font-size:22px;line-height:1.42;">
+        <p style="margin:0 0 10px;">Tomorrow, we're going somewhere a little different.</p>
+        <p style="margin:0 0 10px;">Not into the future, but into a little piece of the past.</p>
+        <p style="margin:0 0 10px;">A moment that never happened.<br />A photograph that was never taken.<br />A memory I wish we could have shared.</p>
+        <p style="margin:0 0 10px;">See you tomorrow, little Jagriti. 🥹🧸💖</p>
+        <p style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:16.5px;font-weight:700;color:#5B3B2E;">Chapter XVII — A Memory We Never Had.</p>
+      </div>
+      <button id="closeCh17TeaserBtn" type="button" class="btn-warm" style="width:100%;margin-top:14px;">See You Tomorrow ☁️💖</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const STORAGE_KEY = 'bday18_day16_phase1_v1';
+      const THEME_KEY = 'bday18_day16_night_v1';
+      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const $ = (id) => document.getElementById(id);
+
+      const state = {
+        soundEnabled: false,
+        signFlipped: false,
+        entered: false,
+        kittenMorningTaps: 0,
+        night: localStorage.getItem(THEME_KEY) === 'true'
+      };
+
+      function handleParentChapterNav(e) {
+        if (!window.__isDay16CanvasPreview) return;
+        e.preventDefault();
+        showBubble('On your birthday site, this goes back to the 18 Chapters countdown ✨', 3200);
+      }
+      $('topChaptersLink')?.addEventListener('click', handleParentChapterNav);
+      $('closingReturnLink')?.addEventListener('click', handleParentChapterNav);
+
+      function returnToFrontDoor() {
+        clearTimeout(ch17TeaserTimer);
+        unwrapTimers.forEach(clearTimeout);
+        unwrapTimers = [];
+        $('ch17TeaserOverlay')?.classList.remove('open');
+        $('closingCinematicOverlay')?.classList.remove('open');
+        $('farewellOverlay')?.classList.remove('open');
+        $('jarSecretOverlay')?.classList.remove('open');
+        $('birthdayLetterOverlay')?.classList.remove('open');
+        $('unwrapOverlay')?.classList.remove('open');
+        $('checkoutOverlay')?.classList.remove('open');
+        $('postcardOverlay')?.classList.remove('open');
+        $('cookieStageOverlay')?.classList.remove('open');
+        $('cozyKittenCard')?.classList.add('hidden');
+        $('phase2Modal')?.classList.remove('open');
+        $('devanshuGreetBubble')?.classList.add('hidden');
+        $('shopInterior')?.classList.remove('active');
+        $('interiorPreview')?.classList.remove('active');
+        state.entered = false;
+        $('streetViewport')?.classList.remove('entering-door');
+        $('shopDoorLeaf')?.classList.remove('door-is-open');
+        $('doorHandle')?.classList.remove('door-handle-turned');
+        $('doorLightSpill')?.classList.remove('lit');
+        playShopBell();
+        showBubble('Back at the rainy front door! 🌧️🚪', 2400);
+      }
+      $('frontDoorBtn')?.addEventListener('click', returnToFrontDoor);
+
+      if (window.__isDay16CanvasPreview && $('bgMusic')) {
+        $('bgMusic').removeAttribute('src');
+      }
+
+      function saveDiscovery(flag) {
+        try {
+          const cur = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          cur[flag] = true;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cur));
+          window.MemoryBox?.saveEgg?.(16, flag);
+        } catch (_) {}
+      }
+
+      function applyTheme(isNight) {
+        document.body.classList.toggle('night-mode', isNight);
+        if ($('themeToggleBtn')) $('themeToggleBtn').textContent = isNight ? '☀️' : '🌙';
+      }
+
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!state.soundEnabled) return null;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function playTone(freq, dur, vol, type, delay) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const t = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(vol || 0.05, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.03);
+        } catch (_) {}
+      }
+
+      function playShopBell() {
+        playTone(1318.5, 0.65, 0.07, 'sine', 0);
+        playTone(1760, 0.65, 0.06, 'sine', 0.08);
+      }
+
+      function playCh17TeaserCue() {
+        playTone(659.25, 0.22, 0.05, 'triangle', 0);
+        playTone(880, 0.28, 0.045, 'sine', 0.12);
+        try {
+          if (!reducedMotion && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            navigator.vibrate([45, 55, 45]);
+          }
+        } catch (_) {}
+      }
+
+      let bubbleTimer = null;
+      function showBubble(msg, durationMs) {
+        const el = $('miniBubble');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, durationMs || 2800);
+      }
+
+      applyTheme(state.night);
+      $('themeToggleBtn')?.addEventListener('click', () => {
+        state.night = !state.night;
+        localStorage.setItem(THEME_KEY, String(state.night));
+        applyTheme(state.night);
+        if (state.night && !state.soundEnabled) {
+          state.soundEnabled = true;
+          if ($('soundToggleBtn')) $('soundToggleBtn').textContent = '🔊';
+          const bg = $('bgMusic');
+          if (bg && !window.__isDay16CanvasPreview && bg.getAttribute('src')) {
+            bg.play().catch(() => {});
+          }
+          playShopBell();
+        }
+      });
+
+      $('soundToggleBtn')?.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        if ($('soundToggleBtn')) $('soundToggleBtn').textContent = state.soundEnabled ? '🔊' : '🔇';
+        const bg = $('bgMusic');
+        if (bg && !window.__isDay16CanvasPreview && bg.getAttribute('src')) {
+          if (state.soundEnabled) bg.play().catch(() => {});
+          else bg.pause();
+        }
+        if (state.soundEnabled) playShopBell();
+      });
+
+      // Rain Canvas
+      const rainCanvas = $('rainCanvas');
+      const rCtx = rainCanvas ? rainCanvas.getContext('2d') : null;
+      const drops = Array.from({ length: reducedMotion ? 16 : 64 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        len: 10 + Math.random() * 14,
+        speed: 4.5 + Math.random() * 3.5
+      }));
+
+      function resizeRain() {
+        if (!rainCanvas) return;
+        rainCanvas.width = window.innerWidth;
+        rainCanvas.height = window.innerHeight;
+      }
+      resizeRain();
+      window.addEventListener('resize', resizeRain);
+
+      function renderRain() {
+        if (rCtx && !state.entered && !document.hidden) {
+          rCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+          rCtx.strokeStyle = 'rgba(255, 247, 234, 0.34)';
+          rCtx.lineWidth = 1.2;
+          drops.forEach((d) => {
+            if (!reducedMotion) {
+              d.x -= 0.7; d.y += d.speed;
+              if (d.y > rainCanvas.height) { d.y = -20; d.x = Math.random() * rainCanvas.width; }
+              if (d.x < 0) d.x = rainCanvas.width;
+            }
+            rCtx.beginPath();
+            rCtx.moveTo(d.x, d.y);
+            rCtx.lineTo(d.x - 2.2, d.y + d.len);
+            rCtx.stroke();
+          });
+        }
+        requestAnimationFrame(renderRain);
+      }
+      requestAnimationFrame(renderRain);
+
+      // Gentle Parallax
+      if (!reducedMotion && $('parallaxLayer')) {
+        window.addEventListener('pointermove', (e) => {
+          const rx = ((e.clientX / window.innerWidth) - 0.5) * -10;
+          const ry = ((e.clientY / window.innerHeight) - 0.5) * -6;
+          $('parallaxLayer').style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+        }, { passive: true });
+      }
+
+      // Opening Note Reveal
+      const introTimer = setTimeout(() => $('openingNoteCard')?.classList.add('visible'), reducedMotion ? 100 : 1200);
+      $('skipIntroBtn')?.addEventListener('click', () => {
+        clearTimeout(introTimer);
+        $('openingNoteCard')?.classList.add('visible');
+      });
+      $('dismissNoteBtn')?.addEventListener('click', () => $('openingNoteCard')?.classList.remove('visible'));
+
+      // Phase 1 Exterior Surprises
+      const MORNING_KITTEN_LINES = [
+        'Mrrp? *stretches tiny paws* Good morning, Miss Jagriti! 🐾',
+        'Meow! Three more days until eighteen... the shop is warm inside! ✨',
+        'Purrrr~ Today’s special customer is officially awake! Have the sweetest day, Jagriti! 🐱💖'
+      ];
+      $('kittenHotspotBtn')?.addEventListener('click', () => {
+        saveDiscovery('sleeping-kitten');
+        if ($('kittenEyes')) $('kittenEyes').setAttribute('d', 'M14,17 L18,17 M26,17 L30,17');
+        $('sleepingKittenSvg')?.classList.remove('kitten-stretch');
+        void $('sleepingKittenSvg')?.offsetWidth;
+        $('sleepingKittenSvg')?.classList.add('kitten-stretch');
+        playTone(660, 0.14, 0.04, 'sine', 0);
+        state.kittenMorningTaps += 1;
+        const stepCount = ((state.kittenMorningTaps - 1) % 3) + 1;
+        if ($('kittenHotspotBtn')) $('kittenHotspotBtn').textContent = `🐱 Kitten (${stepCount}/3)`;
+        if (stepCount === 3) {
+          openP2Modal(
+            '🐱',
+            'Morning Greeting from the Kitten',
+            MORNING_KITTEN_LINES.map((line) => `<p style="margin:0 0 8px;">${line}</p>`).join('')
+          );
+        }
+        setTimeout(() => { if ($('kittenEyes')) $('kittenEyes').setAttribute('d', 'M13,18 Q16,21 19,18 M25,18 Q28,21 31,18'); }, 2800);
+      });
+
+      $('flowerHotspotBtn')?.addEventListener('click', (e) => {
+        saveDiscovery('flower-butterfly');
+        const rect = e.currentTarget.getBoundingClientRect();
+        const b = document.createElement('div');
+        b.className = 'butter-flight'; b.textContent = '🦋';
+        b.style.left = `${rect.left + rect.width / 2}px`; b.style.top = `${rect.top}px`;
+        document.body.appendChild(b);
+        const h = document.createElement('div');
+        h.className = 'floating-mini-heart'; h.textContent = '💖';
+        h.style.left = `${rect.left + rect.width / 2 + 12}px`; h.style.top = `${rect.top - 10}px`;
+        document.body.appendChild(h);
+        setTimeout(() => b.remove(), 3000);
+        setTimeout(() => h.remove(), 1800);
+        showBubble('A tiny butterfly fluttered toward the glowing window! 🦋💖', 2600);
+      });
+
+      $('signHotspotBtn')?.addEventListener('click', () => {
+        saveDiscovery('shop-sign');
+        state.signFlipped = !state.signFlipped;
+        $('hangingSignSvg')?.classList.remove('sign-swing');
+        void $('hangingSignSvg')?.offsetWidth;
+        $('hangingSignSvg')?.classList.add('sign-swing');
+        playTone(740, 0.12, 0.04, 'triangle', 0);
+        if (state.signFlipped) {
+          if ($('mainSignTitleTxt')) $('mainSignTitleTxt').textContent = 'Special Guest: Miss Jagriti ♡';
+          if ($('mainSignSubTxt')) $('mainSignSubTxt').textContent = 'Accepted currency: affection only.';
+          if ($('hangingSignLine1')) $('hangingSignLine1').textContent = 'Currency:';
+          if ($('hangingSignLine2')) $('hangingSignLine2').textContent = 'Affection ♡';
+        } else {
+          if ($('mainSignTitleTxt')) $('mainSignTitleTxt').textContent = 'A Little Shop of Tomorrows';
+          if ($('mainSignSubTxt')) $('mainSignSubTxt').textContent = 'Little things for beautiful futures.';
+          if ($('hangingSignLine1')) $('hangingSignLine1').textContent = 'Open for';
+          if ($('hangingSignLine2')) $('hangingSignLine2').textContent = 'Jagriti ♡';
+        }
+      });
+
+      // Door Entrance Transition
+      function enterShopSequence() {
+        if (state.entered) return;
+        state.entered = true;
+        saveDiscovery('entered-shop');
+        $('openingNoteCard')?.classList.remove('visible');
+        $('doorHandle')?.classList.add('door-handle-turned');
+        playTone(175, 0.55, 0.03, 'triangle', 0);
+        setTimeout(() => {
+          $('shopDoorLeaf')?.classList.add('door-is-open');
+          $('doorLightSpill')?.classList.add('lit');
+          playShopBell();
+        }, 220);
+        setTimeout(() => $('streetViewport')?.classList.add('entering-door'), 720);
+        setTimeout(() => $('interiorPreview')?.classList.add('active'), 1250);
+      }
+      $('doorHotspotBtn')?.addEventListener('click', enterShopSequence);
+      $('enterFromNoteBtn')?.addEventListener('click', enterShopSequence);
+      $('backToStreetBtn')?.addEventListener('click', () => {
+        state.entered = false;
+        $('interiorPreview')?.classList.remove('active');
+        $('streetViewport')?.classList.remove('entering-door');
+        $('shopDoorLeaf')?.classList.remove('door-is-open');
+        $('doorHandle')?.classList.remove('door-handle-turned');
+        $('doorLightSpill')?.classList.remove('lit');
+      });
+
+      // Phase 2 Interior Areas & Discoveries
+      let greeted = false;
+      let kittenAwake = false;
+      let clockSetTo1818 = false;
+
+      function formatLiveClockTime() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
+      function syncGrandfatherClockFace() {
+        if (!$('clockFaceTxt')) return;
+        if (clockSetTo1818) {
+          $('clockFaceTxt').textContent = '18:18';
+          return;
+        }
+        $('clockFaceTxt').textContent = formatLiveClockTime();
+      }
+
+      syncGrandfatherClockFace();
+      setInterval(syncGrandfatherClockFace, 1000);
+      const notebookTasks = [
+        { label: 'Prepare the shop.', done: true },
+        { label: 'Hide little surprises.', done: true },
+        { label: 'Keep the fortune cookies ready.', done: true },
+        { label: 'Welcome the most special customer.', done: true },
+        { label: "Give her today's letter.", done: false }
+      ];
+
+      function renderNotebookHtml() {
+        const itemsHtml = notebookTasks.map((t, idx) =>
+          `<button type="button" class="notebook-check-item ${t.done ? 'checked' : ''}" data-nbidx="${idx}" aria-pressed="${t.done ? 'true' : 'false'}">` +
+            `<span>${t.done ? '✓' : '□'}</span><span>${t.label}</span>` +
+          `</button>`
+        ).join('');
+        return `<p style="font-size:18px;opacity:0.85;margin:0 0 8px;">18 December 2026</p>` +
+          `<div style="max-width:290px;margin:0 auto;">${itemsHtml}</div>` +
+          `<div style="text-align:right;margin-top:8px;">🦋</div>`;
+      }
+
+      function openP2Modal(icon, title, htmlBody) {
+        if ($('p2ModalIcon')) $('p2ModalIcon').textContent = icon;
+        if ($('p2ModalTitle')) $('p2ModalTitle').textContent = title;
+        if ($('p2ModalBody')) $('p2ModalBody').innerHTML = htmlBody;
+        $('phase2Modal')?.classList.add('open');
+      }
+      $('closeP2ModalBtn')?.addEventListener('click', () => $('phase2Modal')?.classList.remove('open'));
+      $('phase2Modal')?.addEventListener('click', (e) => { if (e.target.id === 'phase2Modal') $('phase2Modal').classList.remove('open'); });
+      $('p2ModalBody')?.addEventListener('click', (e) => {
+        const row = e.target.closest('[data-nbidx]');
+        if (!row) return;
+        const idx = Number(row.dataset.nbidx);
+        if (!notebookTasks[idx]) return;
+        notebookTasks[idx].done = !notebookTasks[idx].done;
+        playTone(620, 0.08, 0.04, 'triangle', 0);
+        if ($('p2ModalBody')) $('p2ModalBody').innerHTML = renderNotebookHtml();
+      });
+      $('closeCozyKittenBtn')?.addEventListener('click', () => $('cozyKittenCard')?.classList.add('hidden'));
+
+      document.querySelectorAll('.area-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.interior-area').forEach((el) => el.classList.toggle('active', el.id === `area-${btn.dataset.area}`));
+          document.querySelectorAll('.area-nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      $('stepIntoShopInteriorBtn')?.addEventListener('click', () => {
+        $('interiorPreview')?.classList.remove('active');
+        $('shopInterior')?.classList.add('active');
+        playShopBell();
+        if (!greeted) { greeted = true; setTimeout(() => $('devanshuGreetBubble')?.classList.remove('hidden'), 300); }
+      });
+      $('closeGreetBubbleBtn')?.addEventListener('click', () => $('devanshuGreetBubble')?.classList.add('hidden'));
+
+      $('jarOfStarsBtn')?.addEventListener('click', (e) => {
+        saveDiscovery('p2-jar-of-stars');
+        const btn = e.currentTarget;
+        btn.classList.remove('jar-shake'); void btn.offsetWidth; btn.classList.add('jar-shake');
+        openP2Modal('✨', 'Jar of Stars', '<p>“May you always have something beautiful to look forward to, even on the most ordinary days. ✨️”</p>');
+      });
+      $('antiqueMirrorBtn')?.addEventListener('click', () => {
+        saveDiscovery('p2-antique-mirror');
+        const jagritiDoodleSvg =
+          '<svg viewBox="0 0 180 200" width="160" height="178" style="display:block;margin:0 auto 10px;border-radius:18px;border:2px solid #C79A48;background:linear-gradient(180deg,#E8F4E6 0%,#FFFDF8 72%);" role="img" aria-label="Cute doodle portrait of Jagriti in the antique mirror">' +
+            '<path d="M44 74 C36 116, 30 148, 42 172 L138 172 C150 148, 144 116, 136 74 Z" fill="#261B18" />' +
+            '<path d="M50 188 C52 154, 70 144, 90 144 C110 144, 128 154, 130 188 Z" fill="#FFFDF8" stroke="#3B2820" stroke-width="2.2" />' +
+            '<path d="M52 162 L72 188 M128 162 L108 188" stroke="#E89CB4" stroke-width="6" stroke-linecap="round" />' +
+            '<rect x="81" y="122" width="18" height="26" rx="8" fill="#F5C6AC" stroke="#3B2820" stroke-width="2" />' +
+            '<ellipse cx="90" cy="92" rx="31" ry="37" fill="#F6CBB2" stroke="#3B2820" stroke-width="2.2" />' +
+            '<path d="M58 84 C56 44, 124 44, 122 84 C114 64, 102 58, 90 58 C78 58, 66 64, 58 84 Z" fill="#261B18" />' +
+            '<path d="M68 81 Q77 77 84 80 M96 80 Q103 77 112 81" fill="none" stroke="#261B17" stroke-width="2" stroke-linecap="round" />' +
+            '<ellipse cx="76" cy="89" rx="5.2" ry="3.8" fill="#241714" /><circle cx="74.6" cy="87.8" r="1.4" fill="#FFF" />' +
+            '<ellipse cx="104" cy="89" rx="5.2" ry="3.8" fill="#241714" /><circle cx="102.6" cy="87.8" r="1.4" fill="#FFF" />' +
+            '<ellipse cx="67" cy="99" rx="6" ry="3.5" fill="#F29CB4" opacity="0.55" />' +
+            '<ellipse cx="113" cy="99" rx="6" ry="3.5" fill="#F29CB4" opacity="0.55" />' +
+            '<path d="M77 109 Q90 123 103 109 Z" fill="#C95A6E" stroke="#3B2820" stroke-width="1.8" />' +
+            '<path d="M80 110 L100 110" stroke="#FFFDF8" stroke-width="3.2" stroke-linecap="round" />' +
+            '<circle cx="122" cy="98" r="3" fill="#FFFDF8" stroke="#3B2820" stroke-width="1.2" />' +
+          '</svg>';
+        openP2Modal('🪞', 'Antique Mirror', jagritiDoodleSvg + '<p>Dear Jagriti,</p><p>I hope you always remember that your worth is so much greater than what any mirror could ever show you. 💖</p>');
+      });
+      $('grandClockBtn')?.addEventListener('click', () => {
+        saveDiscovery('p2-grandfather-clock');
+        clockSetTo1818 = true;
+        syncGrandfatherClockFace();
+        openP2Modal('🕰️', 'Grandfather Clock • 18:18', '<p>“Eighteen is not a deadline to have everything figured out.</p><p>You have time to learn, grow, change your mind and discover who you want to become. 🦋”</p>');
+      });
+      $('interiorKittenBtn')?.addEventListener('click', () => {
+        saveDiscovery('p2-cozy-kitten');
+        kittenAwake = !kittenAwake;
+        playTone(kittenAwake ? 680 : 460, 0.14, 0.04, 'sine', 0);
+        if ($('cozyKittenText')) {
+          $('cozyKittenText').textContent = kittenAwake
+            ? 'Finally! Someone interesting came into this shop. The shopkeeper talks about you all day. 😾'
+            : 'The little kitten curls softly back into its cushion. 💤';
+        }
+        $('cozyKittenCard')?.classList.remove('hidden');
+      });
+      $('rainyWindowBtn')?.addEventListener('click', () => {
+        saveDiscovery('p2-rainy-window');
+        const mark = document.createElement('div');
+        mark.className = 'window-condensation-heart';
+        mark.innerHTML = '<div style="font-size:48px;line-height:1;">♡</div><div class="font-hand" style="font-size:32px;font-weight:700;">D + J ♡</div>';
+        document.body.appendChild(mark);
+        setTimeout(() => mark.remove(), 4500);
+      });
+      $('notebookBtn')?.addEventListener('click', () => {
+        saveDiscovery('p2-shop-notebook');
+        openP2Modal('📓', "Shopkeeper's Notebook", renderNotebookHtml());
+      });
+
+      // Phase 3 Surprises
+      const FORTUNES = [
+        { title: 'Fortune One — Courage', text: 'May you never be afraid to begin again.<br/><br/>Even when things don\'t go according to plan, there will always be another little opportunity waiting for you. 🦋' },
+        { title: 'Fortune Two — Happiness', text: 'May your life be filled with unexpected giggles, peaceful mornings, little adventures and countless reasons to smile. 🥹💖' },
+        { title: 'Fortune Three — Dreams', text: 'May you grow into whoever you wish to become, without ever feeling that you have to leave your little childhood dreams behind. ✨️' }
+      ];
+      const openedFortunes = new Set();
+      $('cookiesTeaserBtn')?.addEventListener('click', () => $('cookieStageOverlay')?.classList.add('open'));
+      $('closeCookieStageBtn')?.addEventListener('click', () => $('cookieStageOverlay')?.classList.remove('open'));
+      document.querySelectorAll('.cookie-chip-btn[data-fortune]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.fortune);
+          const f = FORTUNES[idx];
+          if (!f) return;
+          openedFortunes.add(idx); btn.classList.add('opened');
+          const arena = $('cookieCrackArena');
+          arena?.classList.remove('cracked'); void arena?.offsetWidth; arena?.classList.add('cracked');
+          playTone(520, 0.08, 0.05, 'triangle', 0);
+          $('fortuneSlipBox').innerHTML = `<div style="font-size:13px;font-family:Quicksand,sans-serif;font-weight:700;margin-bottom:6px;opacity:0.8;">${f.title}</div>${f.text}`;
+          if (openedFortunes.size >= 3) {
+            saveDiscovery('p3-three-fortunes');
+            try { window.MemoryBox?.saveCollectible?.(16, '⭐', 'Three Little Fortunes'); } catch (_) {}
+            $('fortuneStarUnlock')?.classList.remove('hidden');
+          }
+        });
+      });
+
+      let postcardFlipped = false;
+      $('mailboxTeaserBtn')?.addEventListener('click', () => {
+        saveDiscovery('p3-secret-mailbox');
+        postcardFlipped = false;
+        $('postcardFront')?.classList.add('active'); $('postcardBack')?.classList.remove('active');
+        $('postcardOverlay')?.classList.add('open');
+      });
+      $('closePostcardBtn')?.addEventListener('click', () => $('postcardOverlay')?.classList.remove('open'));
+      $('flipPostcardBtn')?.addEventListener('click', () => {
+        postcardFlipped = !postcardFlipped;
+        $('postcardFront')?.classList.toggle('active', !postcardFlipped);
+        $('postcardBack')?.classList.toggle('active', postcardFlipped);
+      });
+      $('downloadPostcardBtn')?.addEventListener('click', () => {
+        try {
+          const c = document.createElement('canvas'); c.width = 640; c.height = 420;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#FFF7EA'; ctx.fillRect(0, 0, 640, 420);
+          ctx.strokeStyle = '#E9B86B'; ctx.lineWidth = 6; ctx.strokeRect(14, 14, 612, 392);
+          ctx.fillStyle = '#2B1C17'; ctx.font = 'bold 26px Georgia, serif';
+          ctx.fillText('To all the tomorrows waiting for you...', 44, 72);
+          ctx.font = '18px Georgia, serif';
+          ctx.fillText('Dear future Jagriti,', 44, 128);
+          ctx.fillText("I hope you're still finding happiness in little things.", 44, 166);
+          ctx.fillText('With warm wishes, Devanshu ♡', 44, 304);
+          const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'miss-jagriti-postcard-day16.png';
+          document.body.appendChild(a); a.click(); a.remove();
+        } catch (_) {}
+      });
+
+      let heartbeatBusy = false;
+      $('glassHeartTeaserBtn')?.addEventListener('click', () => {
+        if (heartbeatBusy) return;
+        heartbeatBusy = true;
+        saveDiscovery('p3-three-heartbeats');
+        const dim = $('heartbeatDimLayer');
+        dim?.classList.add('active');
+        [0, 820, 1640].forEach((ms) => {
+          setTimeout(() => {
+            dim?.classList.add('pulse');
+            playTone(78, 0.15, 0.16, 'sine', 0);
+            playTone(92, 0.16, 0.12, 'sine', 0.16);
+            setTimeout(() => dim?.classList.remove('pulse'), 300);
+          }, ms);
+        });
+        setTimeout(() => {
+          dim?.classList.remove('active', 'pulse');
+          heartbeatBusy = false;
+          openP2Modal('💖', 'Three Gentle Heartbeats', '<p>“Some of the most precious things in life aren\'t things at all. 💖”</p>');
+        }, 2400);
+      });
+
+      $('hiddenButterflyBtn')?.addEventListener('click', () => {
+        saveDiscovery('p3-hidden-butterfly');
+        openP2Modal('🦋', 'Hidden Lavender Butterfly', '<p>“Little reminder: growing older doesn\'t mean you have to stop finding magic in little things. 🦋”</p>');
+      });
+
+      $('hiddenDrawerBtn')?.addEventListener('click', () => {
+        saveDiscovery('p3-hidden-drawer');
+        openP2Modal('🗄️', "Shopkeeper's Hidden Drawer", '<p>Things I hope to get better at:</p><div style="text-align:left;max-width:270px;margin:0 auto 10px;"><div>Listening patiently.</div><div>Understanding before assuming.</div><div>Remembering the little things.</div><div>Expressing appreciation more often.</div><div>Showing kindness through actions, not just words.</div></div><p>— Devanshu ♡</p>');
+      });
+
+      // Phase 4 Checkout
+      let checkoutStatusText = 'READY';
+      let registerPulled = false;
+      const sentHearts = new Set();
+
+      function completeCheckoutReward(statusLabel, reply) {
+        checkoutStatusText = statusLabel;
+        if ($('registerDisplayBox')) $('registerDisplayBox').textContent = statusLabel;
+        if ($('receiptTxStatus')) $('receiptTxStatus').textContent = `Status: ${statusLabel}`;
+        if ($('checkoutShopkeeperNote')) $('checkoutShopkeeperNote').textContent = reply;
+        saveDiscovery('p4-five-kiss-receipt');
+        try { window.MemoryBox?.saveCollectible?.(16, '🧾', 'Receipt of Little Tomorrows'); } catch (_) {}
+        $('mysteriousParcelBox')?.classList.remove('hidden');
+        playShopBell();
+      }
+
+      $('registerTeaserBtn')?.addEventListener('click', () => $('checkoutOverlay')?.classList.add('open'));
+      $('parcelTeaserBtn')?.addEventListener('click', () => $('checkoutOverlay')?.classList.add('open'));
+      $('closeCheckoutBtn')?.addEventListener('click', () => $('checkoutOverlay')?.classList.remove('open'));
+      $('pullRegisterLeverBtn')?.addEventListener('click', () => {
+        if (registerPulled) { $('receiptSection')?.classList.remove('hidden'); return; }
+        registerPulled = true;
+        $('registerDisplayBox').textContent = '₹0.00';
+        setTimeout(() => { $('registerDisplayBox').textContent = '♥'; }, 360);
+        setTimeout(() => {
+          $('registerDisplayBox').textContent = '5 KISSES';
+          playShopBell();
+          $('receiptSection')?.classList.remove('hidden');
+          $('checkoutShopkeeperNote').textContent = "“That'll be five kisses, pleaseee! 😝💋 Special customer discount: everything else is complimentary!”";
+        }, 780);
+      });
+      $('chooseHeartsPayBtn')?.addEventListener('click', () => $('fiveHeartsTray')?.classList.remove('hidden'));
+      document.querySelectorAll('.heart-pay-btn[data-hidx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.hidx);
+          if (sentHearts.has(idx)) return;
+          sentHearts.add(idx); btn.classList.add('sent'); btn.textContent = '💖';
+          playTone(520 + idx * 65, 0.14, 0.04, 'sine', 0);
+          if (sentHearts.size >= 5) completeCheckoutReward('PAID WITH AFFECTION ♡', '“Transaction complete! Most adorable customer of the day. 😝✨️”');
+        });
+      });
+      $('chooseGiftPayBtn')?.addEventListener('click', () => completeCheckoutReward('COMPLIMENTARY GIFT ♡', "“Special birthday countdown offer! This one's a gift for you. 💌”"));
+      $('receiptButterflyBtn')?.addEventListener('click', () => {
+        saveDiscovery('p4-receipt-butterfly');
+        $('receiptButterflyNote')?.classList.remove('hidden');
+      });
+      $('tapParcelPreviewBtn')?.addEventListener('click', () => {
+        $('mysteriousParcelBox')?.classList.add('glow');
+        showBubble('The ribbon shimmers softly… tap Unwrap Gift to open! 🎁✨', 2800);
+      });
+
+      $('downloadReceiptBtn')?.addEventListener('click', () => {
+        try {
+          const c = document.createElement('canvas'); c.width = 760; c.height = 960;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#FBF4E4'; ctx.fillRect(0, 0, c.width, c.height);
+          ctx.strokeStyle = '#C7A882'; ctx.lineWidth = 6; ctx.strokeRect(24, 24, c.width - 48, c.height - 48);
+          ctx.fillStyle = '#3E2A20'; ctx.textAlign = 'center';
+          ctx.font = 'bold 30px Georgia, serif'; ctx.fillText('A LITTLE SHOP OF TOMORROWS', c.width / 2, 92);
+          ctx.font = '20px monospace'; ctx.fillText('Est. 18 December 2026 • Receipt No. 018-XVI', c.width / 2, 134);
+          ctx.font = 'bold 24px monospace'; ctx.fillText('SPECIAL CUSTOMER: MISS JAGRITI', c.width / 2, 188);
+          ctx.textAlign = 'left';
+          [['A pocketful of courage', '1 kiss'], ['A jar of little dreams', '1 kiss'], ['Unlimited reasons to smile', '1 kiss'], ['Three golden fortune cookies', '1 kiss'], ['A lifetime of new possibilities', '1 kiss']].forEach(([l, p], i) => {
+            ctx.fillText(l, 68, 280 + i * 54);
+            ctx.textAlign = 'right'; ctx.fillText(p, c.width - 68, 280 + i * 54); ctx.textAlign = 'left';
+          });
+          ctx.textAlign = 'center'; ctx.fillStyle = '#9E3B56'; ctx.font = 'bold 30px monospace';
+          ctx.fillText('GRAND TOTAL: 5 KISSES 💋', c.width / 2, 620);
+          ctx.fillStyle = '#3E2A20'; ctx.font = '20px monospace';
+          ctx.fillText(`Status: ${checkoutStatusText}`, c.width / 2, 668);
+          ctx.fillText('Proprietor: Devanshu ♡', c.width / 2, 748);
+          ctx.fillText('JAGRITI — 018 — CHAPTER XVI 🦋', c.width / 2, 810);
+          const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'jagriti-little-shop-receipt.png';
+          document.body.appendChild(a); a.click(); a.remove();
+        } catch (_) {}
+      });
+
+      // Phase 5 Unwrap, Letter, 5-Tap Secret, Farewell, Closing & Chapter XVII Teaser
+      let unwrapTimers = [];
+      let p5SigTaps = 0;
+      let ch17TeaserTimer = null;
+
+      function scheduleCh17Teaser() {
+        clearTimeout(ch17TeaserTimer);
+        ch17TeaserTimer = setTimeout(() => {
+          playCh17TeaserCue();
+          $('ch17TeaserOverlay')?.classList.add('open');
+        }, 1600);
+      }
+
+      function openBirthdayLetter() {
+        unwrapTimers.forEach(clearTimeout); unwrapTimers = [];
+        $('unwrapOverlay')?.classList.remove('open');
+        $('checkoutOverlay')?.classList.remove('open');
+        $('birthdayLetterOverlay')?.classList.add('open');
+      }
+
+      $('unwrapParcelBtn')?.addEventListener('click', () => {
+        $('checkoutOverlay')?.classList.remove('open');
+        $('unwrapOverlay')?.classList.add('open');
+        [
+          { ms: 0, e: '🎁', t: 'Untying the dusty-pink ribbon…' },
+          { ms: 650, e: '🌸', t: 'The dried flower gently drifts aside…' },
+          { ms: 1300, e: '💌', t: 'The golden wax seal opens…' },
+          { ms: 1950, e: '✨', t: 'A handwritten letter unfolds…' }
+        ].forEach((s) => unwrapTimers.push(setTimeout(() => {
+          $('unwrapStageEmoji').textContent = s.e;
+          $('unwrapStageText').textContent = s.t;
+        }, s.ms)));
+        unwrapTimers.push(setTimeout(openBirthdayLetter, 2550));
+      });
+      $('skipUnwrapBtn')?.addEventListener('click', openBirthdayLetter);
+
+      function openJarSecret() {
+        saveDiscovery('p5-five-tap-signature');
+        playShopBell();
+        $('jarSecretOverlay')?.classList.add('open');
+      }
+      $('p5SignatureBtn')?.addEventListener('click', () => {
+        p5SigTaps += 1;
+        if (p5SigTaps >= 5) { p5SigTaps = 0; openJarSecret(); }
+      });
+      $('accessibleJarSecretBtn')?.addEventListener('click', openJarSecret);
+      $('closeJarSecretBtn')?.addEventListener('click', () => $('jarSecretOverlay')?.classList.remove('open'));
+      $('collectJarBtn')?.addEventListener('click', (e) => {
+        try { window.MemoryBox?.saveCollectible?.(16, '✨', 'Jar of Beautiful Tomorrows'); } catch (_) {}
+        e.currentTarget.textContent = 'Jar Saved in Memory Box ✓';
+        playShopBell();
+      });
+      $('closeLetterToFarewellBtn')?.addEventListener('click', () => {
+        $('birthdayLetterOverlay')?.classList.remove('open');
+        $('farewellOverlay')?.classList.add('open');
+      });
+      $('exploreAgainBtn')?.addEventListener('click', () => {
+        $('farewellOverlay')?.classList.remove('open');
+        $('shopInterior')?.classList.add('active');
+      });
+      $('leaveShopBtn')?.addEventListener('click', () => {
+        $('farewellOverlay')?.classList.remove('open');
+        playShopBell();
+        $('closingCinematicOverlay')?.classList.add('open');
+        scheduleCh17Teaser();
+      });
+      $('replayClosingBtn')?.addEventListener('click', () => {
+        playShopBell();
+        $('closingCinematicOverlay')?.classList.add('open');
+        scheduleCh17Teaser();
+      });
+      $('closeCh17TeaserBtn')?.addEventListener('click', () => $('ch17TeaserOverlay')?.classList.remove('open'));
+      $('ch17TeaserOverlay')?.addEventListener('click', (e) => {
+        if (e.target.id === 'ch17TeaserOverlay') $('ch17TeaserOverlay')?.classList.remove('open');
+      });
+    })();
+  </script>
+</body>
+</html>
