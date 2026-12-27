@@ -1,0 +1,3070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chapter XVII — A Memory We Never Had 🧸💌</title>
+
+  <!-- Handwritten Childhood Scrapbook Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Website Essentials (Relative Paths Only, Safe in Standalone Preview) -->
+  <link rel="stylesheet" href="../essentials/memory.css" onerror="this.remove()" />
+  <link rel="stylesheet" href="../essentials/shared.css" onerror="this.remove()" />
+  <script>
+    (function () {
+      var isPreview = (window.location.protocol === 'about:' || window.location.protocol === 'blob:' || window.location.protocol === 'data:' || window.location.href === 'about:srcdoc');
+      window.__isDay17Preview = isPreview;
+      if (isPreview) return;
+      ['../essentials/config.js', '../essentials/memory.js', '../essentials/shared.js'].forEach(function (src) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.defer = true;
+        s.onerror = function () { s.remove(); };
+        document.head.appendChild(s);
+      });
+    })();
+  </script>
+
+  <style>
+    /* ===================================================================== */
+    /* 1. CHILDHOOD SCRAPBOOK DESIGN TOKENS                                  */
+    /* ===================================================================== */
+    :root {
+      --ivory: #FDF6EA;
+      --paper: #F7ECDA;
+      --pastel-pink: #F2C8CE;
+      --pink-deep: #C47A88;
+      --sky: #CFE6F7;
+      --butter: #FCE8A6;
+      --sage: #C7D9C2;
+      --sage-dark: #6F8A6B;
+      --wood: #A67B5B;
+      --wood-light: #C8A17D;
+      --wood-dark: #6B4A34;
+      --ink: #433228;
+      --ink-soft: #755B4B;
+      --brass: #D4A64E;
+      --shadow-paper: 0 14px 32px rgba(72, 48, 32, 0.16);
+      --hud-bg: rgba(253, 246, 234, 0.9);
+    }
+
+    body.night-mode {
+      --ivory: #241E28;
+      --paper: #2E2531;
+      --pastel-pink: #6B434E;
+      --pink-deep: #E5A4B2;
+      --sky: #25344E;
+      --butter: #5F4E29;
+      --sage: #324436;
+      --sage-dark: #9BB898;
+      --wood: #5E4231;
+      --wood-light: #815E46;
+      --wood-dark: #382419;
+      --ink: #F5EAE0;
+      --ink-soft: #CDBBB0;
+      --hud-bg: rgba(36, 30, 40, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(rgba(107, 74, 52, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(242, 200, 206, 0.14) 1.5px, transparent 1.5px),
+        linear-gradient(180deg, var(--sky) 0%, var(--ivory) 38%, var(--paper) 100%);
+      background-size: 16px 16px, 28px 28px, 100% 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .font-hand { font-family: 'Caveat', cursive; }
+    .font-diary { font-family: 'Patrick Hand', cursive; }
+    .hidden { display: none !important; }
+
+    /* ===================================================================== */
+    /* 2. MINIMAL EMOJI HUD (FITS 320px WITHOUT SIDEWAYS SCROLLING)          */
+    /* ===================================================================== */
+    .top-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+      background: linear-gradient(180deg, var(--hud-bg) 0%, rgba(253, 246, 234, 0) 100%);
+      pointer-events: none;
+    }
+    .top-hud > * { pointer-events: auto; }
+    .hud-group { display: inline-flex; align-items: center; gap: 6px; }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--wood-light);
+      background: var(--hud-bg);
+      color: var(--ink);
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(67, 50, 40, 0.12);
+      transition: transform 0.15s ease;
+    }
+    .hud-pill:active { transform: scale(0.95); }
+
+    .btn-scrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1.8px solid var(--wood-dark);
+      background: linear-gradient(135deg, var(--butter) 0%, var(--pastel-pink) 100%);
+      color: #3A2A22;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(67, 50, 40, 0.14);
+      transition: transform 0.15s ease;
+    }
+    .btn-scrap:active { transform: scale(0.97); }
+
+    /* ===================================================================== */
+    /* 3. MAIN SCROLLABLE MOBILE-FIRST SCRAPBOOK STAGE                       */
+    /* ===================================================================== */
+    .stage-wrap {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: calc(max(10px, env(safe-area-inset-top)) + 56px) 12px calc(max(24px, env(safe-area-inset-bottom)) + 32px);
+    }
+
+    .chapter-badge {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .chapter-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px dashed var(--wood-light);
+      background: var(--paper);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* Illustrated Childhood Bedroom Cinematic Frame */
+    .bedroom-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2.5px solid var(--wood-light);
+      background: var(--sky);
+      box-shadow: var(--shadow-paper);
+      margin-bottom: 16px;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bedroom-frame.focus-box { transform: scale(1.015); }
+    .bedroom-svg { display: block; width: 100%; height: auto; }
+
+    .curtain-sway {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: curtainDrift 5.2s ease-in-out infinite alternate;
+    }
+    @keyframes curtainDrift {
+      from { transform: rotate(-2.5deg) skewX(-1deg); }
+      to { transform: rotate(2.5deg) skewX(1.5deg); }
+    }
+
+    .sunbeam-pulse { animation: sunbeamFade 6s ease-in-out infinite alternate; }
+    @keyframes sunbeamFade { from { opacity: 0.22; } to { opacity: 0.42; } }
+
+    .plane-hover {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: planeBob 4.2s ease-in-out infinite alternate;
+    }
+    @keyframes planeBob {
+      from { transform: translateY(0px) rotate(-4deg); }
+      to { transform: translateY(-5px) rotate(3deg); }
+    }
+
+    /* Opening Note Integrated Like Pinned Stationery */
+    .opening-note-paper {
+      position: relative;
+      margin: 0 auto 18px;
+      padding: 18px 18px 16px;
+      border-radius: 6px;
+      background: var(--ivory);
+      border: 1.5px solid #DCC8AE;
+      box-shadow: 0 10px 24px rgba(72, 48, 32, 0.12);
+      transform: rotate(-0.6deg);
+    }
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 82px;
+      height: 20px;
+      border-radius: 2px;
+      background: rgba(242, 200, 206, 0.78);
+      border-left: 1px dashed rgba(107, 74, 52, 0.25);
+      border-right: 1px dashed rgba(107, 74, 52, 0.25);
+      pointer-events: none;
+    }
+    .opening-note-paper p {
+      margin: 0 0 8px;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(20px, 5.2vw, 23px);
+      line-height: 1.32;
+    }
+
+    /* ===================================================================== */
+    /* 4. THE WOODEN MEMORY BOX (PHASE 1 PRESERVED)                          */
+    /* ===================================================================== */
+    .memory-box-section { position: relative; margin: 14px auto 20px; }
+    .box-visual-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: center;
+    }
+    .box-visual-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 16px 26px rgba(67, 50, 40, 0.22));
+    }
+
+    #boxLatchGroup { transform-box: fill-box; transform-origin: center top; transition: transform 0.35s ease; }
+    #boxRibbonGroup { transition: opacity 0.45s ease, transform 0.55s ease; transform-box: fill-box; transform-origin: center; }
+    #boxLidGroup { transform-box: fill-box; transform-origin: center top; transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease; }
+    .memory-box-section.is-opening #boxLatchGroup { transform: translateY(-6px) rotate(14deg); }
+    .memory-box-section.is-opening #boxRibbonGroup { opacity: 0; transform: scale(1.12); }
+    .memory-box-section.is-open #boxLidGroup { transform: translateY(-48px) scaleY(0.28); opacity: 0.28; }
+
+    .paper-star-fx {
+      position: fixed;
+      z-index: 90;
+      font-size: 20px;
+      pointer-events: none;
+      animation: starRise 2.2s ease-out forwards;
+    }
+    @keyframes starRise {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx, 0px), -140px) scale(1.15) rotate(120deg); }
+    }
+
+    .box-contents-tray {
+      display: none;
+      position: relative;
+      margin-top: 12px;
+      padding: 18px 14px 22px;
+      border-radius: 20px;
+      border: 3px solid var(--wood);
+      background:
+        repeating-linear-gradient(90deg, rgba(107, 74, 52, 0.04) 0 8px, transparent 8px 18px),
+        var(--paper);
+      box-shadow: inset 0 10px 26px rgba(67, 50, 40, 0.18), var(--shadow-paper);
+    }
+    .box-contents-tray.open { display: block; animation: fadeUpSoft 0.55s ease; }
+    @keyframes fadeUpSoft {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tray-row-organic {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 14px 10px;
+      margin-bottom: 18px;
+    }
+
+    .keepsake-item {
+      position: relative;
+      min-width: 112px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: 'Patrick Hand', cursive;
+      font-size: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.28s ease;
+    }
+    .keepsake-item:active { transform: scale(0.95); }
+    .keepsake-item .item-label {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(253, 246, 234, 0.9);
+      border: 1px solid rgba(166, 123, 91, 0.5);
+      color: #3A2A22;
+      font-size: 12.5px;
+    }
+    body.night-mode .keepsake-item .item-label { background: rgba(46, 37, 49, 0.92); color: #F5EAE0; }
+
+    .teddy-tilt { transform: rotate(-10deg) scale(1.05) !important; }
+    .flower-lift { transform: translateY(-10px) rotate(6deg) !important; }
+
+    .prop-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 6px;
+      margin: 8px 0 14px;
+      border-top: 1px dashed rgba(166, 123, 91, 0.45);
+      border-bottom: 1px dashed rgba(166, 123, 91, 0.45);
+      font-family: 'Patrick Hand', cursive;
+      font-size: 13px;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    /* ===================================================================== */
+    /* 5. PHASE 2 — SCRAPBOOK COVER & INTERACTIVE MULTI-PAGE BOOK            */
+    /* ===================================================================== */
+    .scrapbook-cover-wrap { position: relative; max-width: 350px; margin: 12px auto 4px; }
+    .scrapbook-cover-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 24px 20px 22px 32px;
+      border-radius: 6px 14px 14px 6px;
+      border: 2px solid var(--wood-light);
+      border-left: 16px solid var(--pastel-pink);
+      background:
+        radial-gradient(rgba(107, 74, 52, 0.05) 1px, transparent 1px),
+        var(--ivory);
+      background-size: 10px 10px;
+      color: #3A2A22;
+      text-align: center;
+      box-shadow: 0 14px 28px rgba(67, 50, 40, 0.22);
+      cursor: pointer;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    body.night-mode .scrapbook-cover-btn { background: #332732; color: #F5EAE0; }
+    .scrapbook-cover-btn.opening { transform: perspective(700px) rotateY(-14deg) scale(0.98); }
+    .scrapbook-ribbon-band {
+      position: absolute;
+      left: 0; right: 0; top: 50%; height: 12px;
+      transform: translateY(-50%);
+      background: rgba(242, 200, 206, 0.85);
+      border-top: 1px dashed rgba(196, 122, 136, 0.6);
+      border-bottom: 1px dashed rgba(196, 122, 136, 0.6);
+      transition: transform 0.55s ease, opacity 0.45s ease;
+      pointer-events: none;
+    }
+    .scrapbook-cover-btn.opening .scrapbook-ribbon-band { opacity: 0; transform: translateY(-50%) scaleX(1.25); }
+
+    /* Phase 2 Scrapbook Book Container */
+    .scrapbook-book {
+      display: none;
+      margin-top: 16px;
+    }
+    .scrapbook-book.open {
+      display: block;
+      animation: fadeUpSoft 0.5s ease;
+    }
+
+    .scrap-page-card {
+      display: none;
+      position: relative;
+      padding: 24px 18px 22px;
+      border-radius: 10px 18px 18px 10px;
+      border: 2px solid var(--wood-light);
+      border-left: 10px solid var(--pastel-pink);
+      background:
+        repeating-linear-gradient(180deg, transparent 0 29px, rgba(166, 123, 91, 0.12) 29px 30px),
+        var(--ivory);
+      box-shadow: var(--shadow-paper);
+      color: var(--ink);
+    }
+    .scrap-page-card.active,
+    #phase5Section > .scrap-page-card:not(.hidden) {
+      display: block;
+      animation: pageTurnIn 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes pageTurnIn {
+      from { opacity: 0; transform: translateX(18px) rotateY(-6deg); }
+      to { opacity: 1; transform: translateX(0) rotateY(0deg); }
+    }
+
+    .page-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .vintage-photo-frame {
+      position: relative;
+      max-width: 310px;
+      margin: 14px auto;
+      padding: 10px 10px 16px;
+      border-radius: 4px;
+      background: #FFFDF8;
+      border: 1.5px solid #D9C5A8;
+      box-shadow: 0 10px 24px rgba(67, 50, 40, 0.18);
+      transform: rotate(-1.2deg);
+    }
+    body.night-mode .vintage-photo-frame {
+      background: #3A2F36;
+      border-color: #7D6252;
+    }
+    .vintage-photo-frame.alt-tilt { transform: rotate(1.3deg); }
+
+    .vintage-photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+      object-fit: contain;
+    }
+
+    .tape-corner {
+      position: absolute;
+      width: 48px;
+      height: 16px;
+      background: rgba(242, 200, 206, 0.78);
+      border-left: 1px dashed rgba(107, 74, 52, 0.2);
+      border-right: 1px dashed rgba(107, 74, 52, 0.2);
+      pointer-events: none;
+    }
+    .tape-tl { top: -7px; left: -12px; transform: rotate(-28deg); }
+    .tape-tr { top: -7px; right: -12px; transform: rotate(28deg); background: rgba(207, 230, 247, 0.8); }
+
+    .doodle-interact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px dashed var(--wood-light);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Patrick Hand', cursive;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+    .wiggle-anim { animation: teddyWiggle 0.55s ease; }
+    @keyframes teddyWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg) scale(1.06); }
+      55% { transform: rotate(10deg) scale(1.06); }
+      80% { transform: rotate(-5deg); }
+    }
+    .fly-across-anim { animation: planeZoom 0.9s ease; }
+    @keyframes planeZoom {
+      0% { transform: translateX(0) translateY(0) rotate(0deg); opacity: 1; }
+      45% { transform: translateX(32px) translateY(-16px) rotate(-14deg); opacity: 0.7; }
+      100% { transform: translateX(0) translateY(0) rotate(0deg); opacity: 1; }
+    }
+
+    /* Connecting Paths SVG (Page 4) */
+    .paths-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 10px auto;
+    }
+    .draw-path-line {
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      transition: stroke-dashoffset 1.3s ease;
+    }
+    .draw-path-line.drawn { stroke-dashoffset: 0; }
+
+    /* Main Childhood Illustration Progressive Pencil/Paper Mask Reveal (Page 5) */
+    .main-art-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 12px auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2.5px solid var(--wood-light);
+      background: var(--paper);
+      box-shadow: 0 16px 34px rgba(67, 50, 40, 0.24);
+    }
+    .main-art-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(100%) contrast(0.95) opacity(0.18);
+      transition: filter 1.6s ease, opacity 1.6s ease;
+      cursor: zoom-in;
+    }
+    .main-art-wrapper.step-sketch .main-art-img { filter: grayscale(92%) contrast(1.15) opacity(0.55); }
+    .main-art-wrapper.step-color .main-art-img { filter: grayscale(0%) contrast(1) opacity(1); }
+
+    .art-overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .overlay-butterfly {
+      position: absolute;
+      top: 14%;
+      left: 6%;
+      font-size: 20px;
+      animation: bfDrift 7.5s ease-in-out infinite alternate;
+    }
+    @keyframes bfDrift {
+      from { transform: translate(0, 0) rotate(-6deg); }
+      to { transform: translate(86px, 24px) rotate(12deg); }
+    }
+    .overlay-petal {
+      position: absolute;
+      top: 8%;
+      right: 12%;
+      font-size: 16px;
+      opacity: 0.78;
+      animation: petalFall 6.2s ease-in-out infinite;
+    }
+    @keyframes petalFall {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0.85; }
+      100% { transform: translate(-24px, 140px) rotate(95deg); opacity: 0.1; }
+    }
+
+    /* Aligned Hotspots Around Main Artwork */
+    .art-hotspot-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+
+    /* Scrapbook Navigation Bar */
+    .book-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Playground Preview (Page 6) */
+    .playground-preview-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 2px dashed var(--wood-light);
+      background: var(--sky);
+    }
+    .swing-move {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: swingGentle 3s ease-in-out infinite alternate;
+    }
+    @keyframes swingGentle {
+      from { transform: rotate(-7deg); }
+      to { transform: rotate(7deg); }
+    }
+
+    /* ===================================================================== */
+    /* 5B. PHASE 3 — THE IMAGINARY PLAYGROUND                                */
+    /* ===================================================================== */
+    .playground-section {
+      display: none;
+      margin-top: 20px;
+      padding: 18px 14px 24px;
+      border-radius: 22px;
+      border: 2.5px solid var(--wood-light);
+      background:
+        radial-gradient(rgba(107, 74, 52, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, var(--sky) 0%, var(--ivory) 32%, var(--sage) 100%);
+      background-size: 14px 14px, 100% 100%;
+      box-shadow: var(--shadow-paper);
+      color: var(--ink);
+    }
+    .playground-section.open {
+      display: block;
+      animation: fadeUpSoft 0.55s ease;
+    }
+
+    .pg-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .pg-tab-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 1.8px solid var(--wood-light);
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .pg-tab-btn.active {
+      background: linear-gradient(135deg, var(--butter) 0%, var(--pastel-pink) 100%);
+      color: #3A2A22;
+      border-color: var(--wood-dark);
+      transform: translateY(-1px);
+    }
+
+    .pg-area {
+      display: none;
+      padding: 14px 12px 16px;
+      border-radius: 18px;
+      border: 2px dashed var(--wood-light);
+      background: rgba(253, 246, 234, 0.92);
+    }
+    body.night-mode .pg-area { background: rgba(46, 37, 49, 0.94); }
+    .pg-area.active { display: block; animation: fadeUpSoft 0.35s ease; }
+
+    .pg-scene-box {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--wood-light);
+      background: var(--sky);
+      margin-bottom: 12px;
+    }
+
+    .hopscotch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 320px;
+      margin: 10px auto;
+    }
+    .hop-sq {
+      min-height: 56px;
+      border-radius: 12px;
+      border: 2.5px dashed var(--wood-light);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Patrick Hand', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .hop-sq.lit {
+      background: var(--butter);
+      color: #3A2A22;
+      border-style: solid;
+      border-color: var(--brass);
+      transform: scale(1.06);
+    }
+    .hop-sq.wrong { animation: gentleShake 0.3s ease; }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .bf-garden-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .bf-btn {
+      min-width: 60px;
+      min-height: 52px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--wood-light);
+      font-family: 'Patrick Hand', cursive;
+      font-size: 15px;
+      font-weight: 700;
+      color: #3A2A22;
+      cursor: pointer;
+      transition: transform 0.28s ease;
+    }
+    .bf-btn.found { transform: translateY(-6px) scale(1.06); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15); }
+
+    .ice-cream-preview {
+      font-size: 38px;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--wood-light);
+      background: var(--paper);
+    }
+    .pg-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    #pgDrawingCanvas {
+      display: block;
+      width: 100%;
+      height: 190px;
+      border-radius: 12px;
+      border: 2px dashed var(--wood-light);
+      background: #FFFDF8;
+      touch-action: none;
+      cursor: crosshair;
+      margin: 8px 0;
+    }
+
+    .pg-plane-path {
+      width: 100%;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--wood-light);
+      background: var(--sky);
+      margin: 8px 0 10px;
+      overflow: hidden;
+    }
+    .pg-plane-sprite {
+      font-size: 28px;
+      display: inline-block;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pg-plane-sprite.launched {
+      transform: translateX(190px) translateY(-14px) rotate(12deg);
+    }
+
+    .pocket-box {
+      margin-top: 16px;
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 2px solid var(--wood-light);
+      background: var(--paper);
+      text-align: center;
+    }
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sticker-slot {
+      padding: 8px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--wood-light);
+      background: var(--ivory);
+      font-family: 'Patrick Hand', cursive;
+      font-size: 14px;
+      opacity: 0.55;
+    }
+    .sticker-slot.earned {
+      opacity: 1;
+      border-style: solid;
+      border-color: var(--brass);
+      background: linear-gradient(135deg, rgba(252, 232, 166, 0.45), rgba(242, 200, 206, 0.45));
+    }
+
+    /* Saved Sketches Gallery (Scrapbook Memory Pocket) */
+    .saved-sketches-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--wood-light);
+      text-align: center;
+    }
+    .saved-sketches-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .saved-sketch-card {
+      position: relative;
+      padding: 8px 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--wood-light);
+      background: #FFFDF8;
+      color: #3A2A22;
+      box-shadow: 0 6px 14px rgba(67, 50, 40, 0.14);
+      text-align: center;
+    }
+    body.night-mode .saved-sketch-card {
+      background: #3A2F36;
+      color: #F5EAE0;
+      border-color: #7D6252;
+    }
+    .saved-sketch-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #FFFDF8;
+      border: 1px solid rgba(166, 123, 91, 0.35);
+      cursor: zoom-in;
+    }
+    .saved-sketch-meta {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 12.5px;
+      margin: 6px 0 4px;
+      color: var(--ink-soft);
+    }
+    .saved-sketch-dl {
+      min-height: 34px;
+      padding: 2px 10px;
+      font-size: 11.5px;
+    }
+
+    /* ===================================================================== */
+    /* 5C. PHASE 4 — CAMERA, MAILBOX, HEARTBEAT, TIME CAPSULE & CERTIFICATE  */
+    /* ===================================================================== */
+    .p4-camera-shell {
+      position: relative;
+      max-width: 300px;
+      margin: 8px auto 12px;
+      padding: 16px;
+      border-radius: 22px;
+      border: 2.5px solid var(--wood-light);
+      background: linear-gradient(160deg, #FDF6EA 0%, #F2C8CE 100%);
+      color: #3A2A22;
+      box-shadow: 0 12px 26px rgba(67, 50, 40, 0.2);
+    }
+    .p4-viewfinder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 3px solid #6B4A34;
+      background: #2B1C17;
+      margin: 8px 0;
+    }
+    .p4-viewfinder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .p4-polaroid {
+      max-width: 280px;
+      margin: 12px auto;
+      padding: 10px 10px 18px;
+      border-radius: 4px;
+      background: #FFFDF8;
+      color: #3A2A22;
+      border: 1.5px solid #D9C5A8;
+      box-shadow: 0 14px 28px rgba(67, 50, 40, 0.22);
+      transform: rotate(-1.5deg);
+      animation: polaroidSlide 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes polaroidSlide {
+      from { opacity: 0; transform: translateY(-18px) rotate(-4deg) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); }
+    }
+    .p4-postcard-side {
+      padding: 16px;
+      border-radius: 14px;
+      border: 2px solid var(--wood-light);
+      background: #FFFDF8;
+      color: #3A2A22;
+      text-align: center;
+      margin: 8px 0 12px;
+    }
+    .p4-heartbeat-dim {
+      position: fixed;
+      inset: 0;
+      z-index: 94;
+      pointer-events: none;
+      background: rgba(34, 20, 26, 0.56);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .p4-heartbeat-dim.active { opacity: 1; }
+    .p4-heartbeat-dim.pulse {
+      background: radial-gradient(circle at 50% 50%, rgba(242, 200, 206, 0.38) 0%, rgba(34, 20, 26, 0.62) 72%);
+    }
+    .p4-golden-envelope {
+      margin-top: 14px;
+      padding: 16px 14px;
+      border-radius: 16px;
+      border: 2px solid #D4A64E;
+      background: linear-gradient(160deg, rgba(252, 232, 166, 0.42), rgba(242, 200, 206, 0.32));
+      text-align: center;
+      transition: box-shadow 0.4s ease, transform 0.3s ease;
+    }
+    .p4-golden-envelope.glow {
+      box-shadow: 0 0 24px rgba(212, 166, 78, 0.65);
+      transform: translateY(-2px);
+    }
+    .folded-corner-btn {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: linear-gradient(135deg, transparent 48%, #E6D2B8 50%, #D9C5A8 100%);
+      border-top-left-radius: 10px;
+      cursor: pointer;
+    }
+    .cert-preview-card {
+      padding: 16px 14px;
+      border-radius: 12px;
+      border: 3px dashed #D4A64E;
+      background: #FFFDF8;
+      color: #3A2A22;
+      text-align: center;
+      margin: 8px 0 12px;
+    }
+
+    /* ===================================================================== */
+    /* 6. MODALS, LIGHTBOX ZOOM & CRAYON DRAWING PAD                         */
+    /* ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(42, 30, 24, 0.72);
+      backdrop-filter: blur(5px);
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: min(94vw, 410px);
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 20px 18px;
+      border-radius: 20px;
+      border: 2px solid var(--wood-light);
+      background: var(--ivory);
+      color: var(--ink);
+      text-align: center;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .zoom-img-full {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .crayon-swatch-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .crayon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+    }
+    .crayon-btn.active { border-color: var(--ink); transform: translateY(-2px); }
+
+    #crayonCanvas {
+      display: block;
+      width: 100%;
+      height: 210px;
+      border-radius: 14px;
+      border: 2px dashed var(--wood-light);
+      background: #FFFDF8;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .mini-toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(14px);
+      z-index: 98;
+      max-width: min(92vw, 360px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--wood-light);
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-paper);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .mini-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    /* Day 17: page turns preserve the original scrapbook artwork and controls. */
+    .stage-wrap > [data-d17-page]:not(.d17-active) { display:none!important; }
+    .stage-wrap > [data-d17-page].d17-active { animation:pageTurnIn .36s ease; min-width:0; }
+    #memoryBoxSection.is-open #openBoxBtn { display:none; }
+    #day17Pocket .saved-sketches-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #day17Pocket .saved-sketch-card { min-width:0; overflow-wrap:anywhere; }
+    #day17Pocket .d17-treasure-icon { font-size:30px; line-height:1.3; padding:6px; }
+    #iceCreamPreview { padding:4px; overflow:hidden; }
+    #iceCreamCanvas { display:block; width:100%; height:auto; max-width:320px; border-radius:10px; }
+    .d17-order-card { display:grid; gap:2px; padding:8px 10px; text-align:center; background:var(--ivory); color:var(--ink); border:1.5px dashed var(--wood-light); border-radius:12px; }
+    .d17-order-card strong { font-size:21px; line-height:1.25; }
+    .d17-order-card .font-diary { font-size:12.5px; color:var(--ink-soft); }
+    .d17-flavor { padding:6px 9px; font-size:14px; }
+    .d17-scoop { width:20px; height:20px; flex:0 0 20px; border-radius:50%; background:radial-gradient(circle at 32% 24%,#fff9,var(--scoop) 55%); border:1px solid #9b6b55; box-shadow:inset -2px -2px 3px #6b442822; }
+    .d17-top[aria-pressed="true"] { background:var(--pastel-pink); border-color:var(--pink-deep); }
+    @media (prefers-reduced-motion:reduce) { .stage-wrap > [data-d17-page].d17-active { animation:none; } }
+  </style>
+</head>
+<body>
+  <!-- Reserved local chapter soundtrack -->
+  <audio id="bgMusic" src="./msc_17.mp3" loop preload="none"></audio>
+
+  <!-- Minimal Emoji Top HUD -->
+  <header class="top-hud">
+    <div class="hud-group">
+      <a id="chaptersLink" href="../index.html" class="hud-pill" aria-label="Back to chapters" title="Chapters">🏠</a>
+      <button id="day17BackBtn" type="button" class="hud-pill hidden" aria-label="Previous page" title="Previous page">←</button>
+      <button id="skipIntroBtn" type="button" class="hud-pill" aria-label="Skip opening cinematic" title="Skip Intro">⏭️</button>
+    </div>
+    <div class="hud-group">
+      <button id="soundBtn" type="button" class="hud-pill" aria-label="Toggle ambient sounds" title="Sound">🔇</button>
+      <button id="themeBtn" type="button" class="hud-pill" aria-label="Toggle dark mode" title="Dark Mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="chapter-badge">
+      <span class="chapter-pill">Chapter XVII • 19 December 2026 • Two Days Until Eighteen</span>
+    </div>
+
+    <section id="day17Intro" data-d17-page class="d17-active">
+    <!-- PHASE 1: OPENING CHILDHOOD BEDROOM CINEMATIC -->
+    <section id="bedroomFrame" class="bedroom-frame" aria-label="Nostalgic childhood bedroom on a peaceful morning">
+      <svg class="bedroom-svg" viewBox="0 0 430 300" role="img" aria-label="Colored-pencil style childhood bedroom with morning window, curtains, bookshelf, wall drawings, and wooden study table">
+        <rect width="430" height="220" fill="#FBF1DE" />
+        <rect y="218" width="430" height="82" fill="#E6D2B8" />
+        <rect x="34" y="28" width="136" height="128" rx="8" fill="#CFE6F7" stroke="#8A6448" stroke-width="3.5" />
+        <line x1="102" y1="28" x2="102" y2="156" stroke="#8A6448" stroke-width="2.5" />
+        <line x1="34" y1="92" x2="170" y2="92" stroke="#8A6448" stroke-width="2.5" />
+        <polygon class="sunbeam-pulse" points="36,156 168,156 290,260 40,260" fill="#FCE8A6" opacity="0.32" />
+        <path class="curtain-sway" d="M26,24 Q48,90 28,164 L54,162 Q64,92 50,24 Z" fill="#F2C8CE" stroke="#B87A86" stroke-width="1.5" />
+        <path class="curtain-sway" d="M178,24 Q156,90 176,164 L150,162 Q140,92 154,24 Z" fill="#F2C8CE" stroke="#B87A86" stroke-width="1.5" />
+        <rect x="314" y="54" width="90" height="106" rx="4" fill="#B68B67" stroke="#6B4A34" stroke-width="2.5" />
+        <line x1="314" y1="106" x2="404" y2="106" stroke="#6B4A34" stroke-width="2.5" />
+        <rect x="324" y="68" width="12" height="36" rx="2" fill="#F2C8CE" />
+        <rect x="339" y="64" width="14" height="40" rx="2" fill="#C7D9C2" />
+        <rect x="356" y="72" width="11" height="32" rx="2" fill="#FCE8A6" />
+        <rect x="372" y="66" width="14" height="38" rx="2" fill="#CFE6F7" />
+        <g transform="translate(202, 44) rotate(-4)">
+          <rect width="44" height="52" rx="3" fill="#FFFDF8" stroke="#A67B5B" stroke-width="1.5" />
+          <circle cx="22" cy="24" r="9" fill="#FCE8A6" /><circle cx="22" cy="4" r="3" fill="#C47A88" />
+        </g>
+        <g transform="translate(254, 52) rotate(5)">
+          <rect width="42" height="48" rx="3" fill="#FFFDF8" stroke="#A67B5B" stroke-width="1.5" />
+          <path d="M12,32 Q21,14 30,32" fill="none" stroke="#6F8A6B" stroke-width="2.5" /><circle cx="21" cy="4" r="3" fill="#6F8A6B" />
+        </g>
+        <g class="plane-hover" transform="translate(232, 146)">
+          <polygon points="0,12 36,0 24,22 14,14" fill="#FFFDF8" stroke="#8A6448" stroke-width="1.5" />
+        </g>
+        <rect x="18" y="206" width="394" height="22" rx="5" fill="#A67B5B" stroke="#6B4A34" stroke-width="2.5" />
+        <rect x="40" y="228" width="18" height="62" fill="#8D6447" stroke="#6B4A34" stroke-width="2" />
+        <rect x="372" y="228" width="18" height="62" fill="#8D6447" stroke="#6B4A34" stroke-width="2" />
+        <rect x="52" y="198" width="30" height="7" rx="3" fill="#F29CB4" transform="rotate(-10 52 198)" />
+        <rect x="78" y="200" width="28" height="7" rx="3" fill="#7AB8E8" transform="rotate(8 78 200)" />
+        <rect x="320" y="198" width="30" height="7" rx="3" fill="#F4C95D" transform="rotate(-6 320 198)" />
+      </svg>
+    </section>
+
+    <!-- PHASE 1: OPENING HANDWRITTEN NOTE -->
+    <article class="opening-note-paper" aria-label="Opening note">
+      <div class="washi-tape" aria-hidden="true"></div>
+      <p>Good morningggg, Miss Jagriti! 🥹💖</p>
+      <p>Just two more days until eighteen...</p>
+      <p>But before we celebrate you growing older, how about we go somewhere a little different today?</p>
+      <p>Somewhere in our childhoods.</p>
+      <p style="margin-bottom:0;">Open the little box, babuu. There's something inside that I wish could have been a real memory. 🧸💌</p>
+    </article>
+
+      <div style="text-align:center;margin:14px 0;">
+        <button id="day17IntroNext" type="button" class="btn-scrap">Open the Memory Box →</button>
+      </div>
+    </section>
+
+    <!-- PHASE 1: THE WOODEN MEMORY BOX -->
+    <section id="memoryBoxSection" data-d17-page class="memory-box-section" aria-label="The Forgotten Memory Box">
+      <button id="openBoxBtn" type="button" class="box-visual-btn" aria-label="Tap the brass latch to open the wooden memory box">
+        <svg class="box-visual-svg" viewBox="0 0 400 220" role="img" aria-label="Worn wooden keepsake box">
+          <rect x="44" y="96" width="312" height="106" rx="10" fill="#B58863" stroke="#6B4A34" stroke-width="3" />
+          <rect x="56" y="108" width="288" height="82" rx="6" fill="#C49A74" opacity="0.55" />
+          <rect x="116" y="122" width="168" height="44" rx="5" fill="#FDF6EA" stroke="#8A6448" stroke-width="1.6" />
+          <text x="200" y="141" text-anchor="middle" fill="#433228" font-family="Caveat, cursive" font-size="15.5" font-weight="700">Somewhere in our childhoods...</text>
+          <text x="200" y="158" text-anchor="middle" fill="#8A6448" font-family="Patrick Hand, cursive" font-size="11.5">For little Jagriti, from little Devanshu.</text>
+          <text x="78" y="138" font-size="18">⭐</text>
+          <text x="308" y="176" font-size="18">🦋</text>
+          <g id="boxLidGroup">
+            <rect x="34" y="46" width="332" height="58" rx="10" fill="#C89E78" stroke="#6B4A34" stroke-width="3" />
+            <path d="M44,62 L356,62" stroke="#9C714E" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.6" />
+          </g>
+          <g id="boxRibbonGroup">
+            <rect x="190" y="44" width="20" height="58" fill="#F2C8CE" stroke="#C47A88" stroke-width="1.5" />
+            <ellipse cx="182" cy="48" rx="16" ry="9" fill="#F2C8CE" stroke="#C47A88" stroke-width="1.5" transform="rotate(-18 182 48)" />
+            <ellipse cx="218" cy="48" rx="16" ry="9" fill="#F2C8CE" stroke="#C47A88" stroke-width="1.5" transform="rotate(18 218 48)" />
+          </g>
+          <g id="boxLatchGroup">
+            <rect x="184" y="92" width="32" height="24" rx="5" fill="#D4A64E" stroke="#6B4A34" stroke-width="2" />
+            <circle cx="200" cy="105" r="3.5" fill="#6B4A34" />
+          </g>
+        </svg>
+        <div id="openBoxHint" style="margin-top:8px;">
+          <span class="btn-scrap">🔓 Tap Brass Latch to Open Box</span>
+        </div>
+      </button>
+
+      <!-- OPEN BOX CONTENTS -->
+      <div id="boxContentsTray" class="box-contents-tray" aria-label="Contents inside the wooden memory box">
+        <p class="font-hand" style="text-align:center;font-size:23px;margin:0 0 12px;color:var(--ink-soft);">
+          Inside the forgotten memory box...
+        </p>
+
+        <div class="tray-row-organic">
+          <button id="teddyEggBtn" type="button" class="keepsake-item" aria-label="Little pink teddy bear">
+            <svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true">
+              <circle cx="24" cy="22" r="10" fill="#F2C8CE" stroke="#9C5E6B" stroke-width="2" />
+              <circle cx="56" cy="22" r="10" fill="#F2C8CE" stroke="#9C5E6B" stroke-width="2" />
+              <circle cx="40" cy="36" r="19" fill="#F5D3D8" stroke="#9C5E6B" stroke-width="2" />
+              <ellipse cx="40" cy="60" rx="18" ry="15" fill="#F5D3D8" stroke="#9C5E6B" stroke-width="2" />
+              <circle cx="33" cy="34" r="2.3" fill="#433228" /><circle cx="47" cy="34" r="2.3" fill="#433228" />
+              <ellipse cx="40" cy="40" rx="3.5" ry="2.6" fill="#9C5E6B" />
+            </svg><br />
+            <span class="item-label">Pink Teddy Bear</span>
+          </button>
+
+          <button id="crayonEggBtn" type="button" class="keepsake-item" aria-label="Worn box of crayons">
+            <svg viewBox="0 0 90 76" width="84" height="72" aria-hidden="true">
+              <rect x="16" y="10" width="12" height="36" rx="2" fill="#F29CB4" stroke="#6B4A34" stroke-width="1.5" />
+              <rect x="31" y="6" width="12" height="40" rx="2" fill="#7AB8E8" stroke="#6B4A34" stroke-width="1.5" />
+              <rect x="46" y="12" width="12" height="34" rx="2" fill="#F4C95D" stroke="#6B4A34" stroke-width="1.5" />
+              <rect x="61" y="8" width="12" height="38" rx="2" fill="#8CC48B" stroke="#6B4A34" stroke-width="1.5" />
+              <rect x="10" y="34" width="70" height="34" rx="5" fill="#FCE8A6" stroke="#8A6448" stroke-width="2" />
+              <text x="45" y="56" text-anchor="middle" fill="#6B4A34" font-family="Patrick Hand, cursive" font-size="11">CRAYONS</text>
+            </svg><br />
+            <span class="item-label">Crayon Box</span>
+          </button>
+
+          <button id="flowerEggBtn" type="button" class="keepsake-item" aria-label="Pressed yellow flower">
+            <svg viewBox="0 0 76 76" width="72" height="72" aria-hidden="true">
+              <path d="M38,40 Q36,56 34,68" fill="none" stroke="#6F8A6B" stroke-width="3" stroke-linecap="round" />
+              <ellipse cx="38" cy="20" rx="8" ry="11" fill="#FCE8A6" stroke="#B68B3A" stroke-width="1.5" />
+              <ellipse cx="52" cy="30" rx="11" ry="8" fill="#FCE8A6" stroke="#B68B3A" stroke-width="1.5" />
+              <ellipse cx="46" cy="46" rx="8" ry="11" fill="#FCE8A6" stroke="#B68B3A" stroke-width="1.5" />
+              <ellipse cx="28" cy="44" rx="9" ry="10" fill="#FCE8A6" stroke="#B68B3A" stroke-width="1.5" />
+              <ellipse cx="24" cy="28" rx="11" ry="8" fill="#FCE8A6" stroke="#B68B3A" stroke-width="1.5" />
+              <circle cx="38" cy="33" r="7" fill="#D4A64E" />
+            </svg><br />
+            <span class="item-label">Pressed Flower</span>
+          </button>
+        </div>
+
+        <div class="prop-cluster" aria-label="Additional keepsakes resting inside the box">
+          <span>🖼️ Two childhood photos</span>
+          <span>✈️ Paper airplane</span>
+          <span>🔮 Marbles</span>
+          <span>📓 Small diary</span>
+          <span>📷 Toy camera</span>
+        </div>
+
+        <!-- THE MYSTERIOUS SCRAPBOOK COVER -->
+        <div class="scrapbook-cover-wrap">
+          <button id="scrapbookCoverBtn" type="button" class="scrapbook-cover-btn" aria-label="Open A Memory We Never Had scrapbook">
+            <div class="scrapbook-ribbon-band" aria-hidden="true"></div>
+            <div style="font-size:24px;margin-bottom:6px;">🦋 ✨ 🌸</div>
+            <div class="font-serif" style="font-size:20px;font-weight:700;margin-bottom:4px;">A Memory We Never Had</div>
+            <div class="font-hand" style="font-size:21px;color:var(--ink-soft);">Two little worlds, one imagined memory.</div>
+            <div style="margin-top:10px;font-size:18px;">🖐️ 🖐️</div>
+            <div style="margin-top:10px;font-size:12px;font-weight:700;color:var(--pink-deep);">Tap to Untie Ribbon &amp; Open →</div>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+        <!-- =============================================================== -->
+        <!-- PHASE 2: INTERACTIVE MULTI-PAGE SCRAPBOOK (PAGES 1–6)           -->
+        <!-- =============================================================== -->
+        <section id="scrapbookBook" data-d17-page class="scrapbook-book" aria-label="A Memory We Never Had Scrapbook">
+          <!-- Page 1: Opening Words -->
+          <article id="scrapPage-0" class="scrap-page-card active">
+            <div class="page-meta-row"><span>Page 1</span><span>✨ Opening</span></div>
+            <h2 class="font-serif" style="margin:0 0 10px;font-size:22px;text-align:center;">A Memory We Never Had</h2>
+            <p class="font-hand" style="font-size:24px;line-height:1.45;text-align:center;margin:14px 0;">
+              “Once upon a time, there were two little children who didn't know each other yet...<br/><br/>
+              Two different childhoods.<br/>
+              Two different little worlds.<br/>
+              And so many memories that would never cross paths.”
+            </p>
+          </article>
+
+          <!-- Page 2: Little Jagriti's Page -->
+          <article id="scrapPage-1" class="scrap-page-card">
+            <div class="page-meta-row"><span>Page 2</span><span>🧸 🌸 🦋</span></div>
+            <h2 class="font-hand" style="margin:0 0 8px;font-size:28px;text-align:center;">Somewhere, there was little Jagriti...</h2>
+            <div class="vintage-photo-frame">
+              <div class="tape-corner tape-tl"></div>
+              <div class="tape-corner tape-tr"></div>
+              <img src="./1797657482665.jpeg" alt="Little Jagriti holding her pink teddy bear" />
+            </div>
+            <p class="font-hand" style="font-size:22px;line-height:1.38;text-align:center;margin:8px 0 12px;">
+              “A little girl with her own little world, her favorite toys, countless dreams and a whole childhood full of stories I never got to witness. 🧸💖”
+            </p>
+            <div style="text-align:center;">
+              <button id="jagritiTeddyDoodleBtn" type="button" class="doodle-interact-btn" aria-label="Tap Pink Teddy Doodle" title="Tap Pink Teddy Doodle" style="background:none;border:0;padding:0;color:inherit;">
+                <svg viewBox="0 0 104 112" width="92" height="99" aria-hidden="true" style="display:block;max-width:100%;">
+                  <g stroke="#9C5E6B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="30" cy="21" r="13" fill="#F2B1C3"/><circle cx="74" cy="21" r="13" fill="#F2B1C3"/>
+                    <circle cx="30" cy="21" r="7" fill="#F8DCE2"/><circle cx="74" cy="21" r="7" fill="#F8DCE2"/>
+                    <ellipse cx="52" cy="77" rx="25" ry="26" fill="#F2B1C3"/>
+                    <ellipse cx="25" cy="73" rx="9" ry="19" transform="rotate(24 25 73)" fill="#F4C2CF"/>
+                    <ellipse cx="79" cy="73" rx="9" ry="19" transform="rotate(-24 79 73)" fill="#F4C2CF"/>
+                    <ellipse cx="35" cy="98" rx="15" ry="10" fill="#F4C2CF"/><ellipse cx="69" cy="98" rx="15" ry="10" fill="#F4C2CF"/>
+                    <ellipse cx="35" cy="99" rx="8" ry="5" fill="#F8E0E5" stroke-width="1.3"/><ellipse cx="69" cy="99" rx="8" ry="5" fill="#F8E0E5" stroke-width="1.3"/>
+                    <ellipse cx="52" cy="37" rx="29" ry="26" fill="#F5CBD5"/>
+                    <ellipse cx="52" cy="46" rx="15" ry="10" fill="#FBE3E8" stroke-width="1.2"/>
+                    <circle cx="41" cy="34" r="2.8" fill="#433228" stroke="none"/><circle cx="63" cy="34" r="2.8" fill="#433228" stroke="none"/>
+                    <path d="M47 41 Q52 38 57 41 Q55 47 52 47 Q49 47 47 41Z" fill="#9C5E6B" stroke-width="1.2"/>
+                    <path d="M52 47v3m0 0q-5 5-8 0m8 0q5 5 8 0" fill="none" stroke-width="1.3"/>
+                    <path d="M49 66Q35 53 36 67Q38 76 49 69M55 66Q69 53 68 67Q66 76 55 69" fill="#D77D9A"/><circle cx="52" cy="67" r="5" fill="#E99AB3"/>
+                    <path d="M29 30l4-6m37 2 4 6M42 82l-3 8m26-8 3 8" fill="none" stroke="#DFA0B0" opacity=".8" stroke-width="1.3"/>
+                  </g>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Page 3: Little Devanshu's Page -->
+          <article id="scrapPage-2" class="scrap-page-card">
+            <div class="page-meta-row"><span>Page 3</span><span>✈️ ☁️ ⭐</span></div>
+            <h2 class="font-hand" style="margin:0 0 8px;font-size:28px;text-align:center;">And somewhere else, there was little Devanshu...</h2>
+            <div class="vintage-photo-frame alt-tilt">
+              <div class="tape-corner tape-tl"></div>
+              <div class="tape-corner tape-tr"></div>
+              <img src="./36531.jpg" alt="Little Devanshu wearing his red and yellow outfit" />
+            </div>
+            <p class="font-hand" style="font-size:22px;line-height:1.38;text-align:center;margin:8px 0 12px;">
+              “Another little child, growing up in a completely different world, with absolutely no idea that our paths would cross someday.”
+            </p>
+            <div style="text-align:center;">
+              <button id="devanshuPlaneBtn" type="button" class="doodle-interact-btn" aria-label="Tap Paper Airplane" title="Tap Paper Airplane" style="background:none;border:0;padding:0;color:inherit;">
+                <svg viewBox="0 0 124 86" width="112" height="78" aria-hidden="true" style="display:block;max-width:100%;">
+                  <g stroke="#8A6448" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 69Q18 59 30 64Q44 66 48 58" fill="none" stroke="#9CB7D2" stroke-dasharray="4 5"/>
+                    <path d="M14 34L115 9L76 73L56 49L39 66L40 46Z" fill="#FFFDF8"/>
+                    <path d="M40 46L115 9L56 49L39 66Z" fill="#CFE6F7"/>
+                    <path d="M56 49L115 9L76 73Z" fill="#EEF5FA"/>
+                    <path d="M17 35L40 46L115 9" fill="none" stroke-width="1.3"/>
+                    <path d="M66 53l11 13" fill="none" stroke="#A8C2DB" stroke-width="1.3"/>
+                  </g>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Page 4: Connecting Two Childhoods -->
+          <article id="scrapPage-3" class="scrap-page-card">
+            <div class="page-meta-row"><span>Page 4</span><span>✏️ Two Paths</span></div>
+            <h2 class="font-hand" style="margin:6px 0 12px;font-size:28px;text-align:center;">“But what if our little worlds had met?”</h2>
+            <svg class="paths-svg" viewBox="0 0 360 150" role="img" aria-label="Two colored-pencil paths meeting at a garden bench">
+              <path d="M24,110 Q110,96 180,76" fill="none" stroke="#C47A88" stroke-width="4" stroke-dasharray="6 5" />
+              <path d="M336,110 Q250,96 180,76" fill="none" stroke="#5B9BD5" stroke-width="4" stroke-dasharray="6 5" />
+              <path id="pathConnect" class="draw-path-line" d="M24,110 Q110,50 180,76 Q250,50 336,110" fill="none" stroke="#D4A64E" stroke-width="4.5" stroke-linecap="round" />
+              <text x="180" y="82" text-anchor="middle" font-size="26">🪑</text>
+              <text x="32" y="128" font-size="20">👧</text>
+              <text x="314" y="128" font-size="20">👦</text>
+              <text x="115" y="42" font-size="16">🌸</text>
+              <text x="235" y="42" font-size="16">🦋</text>
+            </svg>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px;">
+              <button id="connectPencilBtn" type="button" class="btn-scrap">✏️ Draw Connecting Line</button>
+              <button id="autoConnectBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">Auto-Connect</button>
+            </div>
+          </article>
+
+          <!-- Page 5: The Main Childhood Illustration Reveal -->
+          <article id="scrapPage-4" class="scrap-page-card">
+            <div class="page-meta-row"><span>Page 5</span><span>Imagined Memory</span></div>
+            <h2 class="font-serif" style="margin:0 0 8px;font-size:21px;text-align:center;">A Memory We Never Had</h2>
+            <div id="mainArtWrapper" class="main-art-wrapper">
+              <img id="mainArtImg" class="main-art-img" src="./36534.png" alt="Imagined childhood illustration of little Jagriti and little Devanshu on a wooden bench with the pink teddy bear" />
+              <div class="art-overlay-layer" aria-hidden="true">
+                <span class="overlay-butterfly">🦋</span>
+                <span class="overlay-petal">🌸</span>
+              </div>
+            </div>
+            <div class="art-hotspot-row">
+              <button type="button" class="doodle-interact-btn" data-art-note="teddy">🧸 Teddy</button>
+              <button type="button" class="doodle-interact-btn" data-art-note="bench">🪑 Bench</button>
+              <button type="button" class="doodle-interact-btn" data-art-note="butterfly">🦋 Butterfly</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0;">
+              <button id="revealArtBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">↺ Replay Reveal</button>
+              <button id="zoomArtBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">🔍 Enlarge</button>
+            </div>
+            <p class="font-hand" style="font-size:22px;line-height:1.38;text-align:center;margin:8px 0 6px;">
+              “We never sat together on that little bench.<br/>We never shared those childhood afternoons.<br/>But imagining a little moment like this makes me appreciate the memories we get to create now. 🥹🧸”
+            </p>
+            <p class="font-diary" style="font-size:12px;text-align:center;color:var(--ink-soft);margin:0 0 10px;">
+              (An imagined childhood memory.)
+            </p>
+            <div style="text-align:center;">
+              <button id="toPlaygroundPreviewBtn" type="button" class="btn-scrap">What else could our little childhood adventure have looked like? →</button>
+            </div>
+          </article>
+
+          <!-- Page 6: Playground Preview Transition -->
+          <article id="scrapPage-5" class="scrap-page-card">
+            <div class="page-meta-row"><span>Page 6</span><span>Playground Preview</span></div>
+            <svg class="playground-preview-svg" viewBox="0 0 380 180" role="img" aria-label="Colored-pencil swing and playground preview">
+              <rect width="380" height="120" fill="#CFE6F7" />
+              <ellipse cx="190" cy="160" rx="230" ry="56" fill="#C7D9C2" stroke="#6F8A6B" stroke-width="2" />
+              <line x1="120" y1="36" x2="260" y2="36" stroke="#8A6448" stroke-width="6" stroke-linecap="round" />
+              <line x1="120" y1="36" x2="96" y2="146" stroke="#8A6448" stroke-width="5" stroke-linecap="round" />
+              <line x1="260" y1="36" x2="284" y2="146" stroke="#8A6448" stroke-width="5" stroke-linecap="round" />
+              <g class="swing-move">
+                <line x1="170" y1="36" x2="170" y2="112" stroke="#6B4A34" stroke-width="2" />
+                <line x1="210" y1="36" x2="210" y2="112" stroke="#6B4A34" stroke-width="2" />
+                <rect x="162" y="112" width="56" height="8" rx="3" fill="#D4A64E" stroke="#6B4A34" stroke-width="1.5" />
+              </g>
+              <text x="58" y="138" font-size="22">🌸</text>
+              <text x="312" y="138" font-size="22">🌼</text>
+            </svg>
+            <p class="font-diary" style="font-size:14px;text-align:center;color:var(--ink-soft);margin:12px 0 12px;">
+              If we could have shared just one childhood afternoon, perhaps it would have looked a little like this...
+            </p>
+            <div style="text-align:center;">
+              <button id="enterPlaygroundBtn" type="button" class="btn-scrap">Enter the Imaginary Playground 🌳✨</button>
+            </div>
+          </article>
+
+          <!-- Mobile-Friendly Page Turn Bar -->
+          <div class="book-nav-bar">
+            <button id="prevPageBtn" type="button" class="hud-pill" style="font-size:13.5px;padding:0 14px;">← Prev</button>
+            <span id="pageIndicatorTxt" class="font-diary" style="font-size:14.5px;color:var(--ink-soft);">Page 1 / 6</span>
+            <button id="nextPageBtn" type="button" class="btn-scrap">Next Page →</button>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- PHASE 3: A LITTLE IMAGINARY CHILDHOOD (PLAYGROUND)              -->
+        <!-- =============================================================== -->
+        <section id="playgroundSection" data-d17-page class="playground-section" aria-label="A Little Childhood We Imagined">
+          <h2 class="font-serif" style="margin:0 0 4px;font-size:clamp(21px,5.6vw,26px);text-align:center;">
+            A Little Childhood We Imagined
+          </h2>
+          <p class="font-hand" style="font-size:21px;line-height:1.3;text-align:center;margin:0 0 6px;">
+            “If we could have shared just one childhood afternoon, perhaps it would have looked a little like this...”
+          </p>
+          <p class="font-diary" style="font-size:12px;text-align:center;color:var(--ink-soft);margin:0;">
+            (An imagined childhood playground — not a real past event.)
+          </p>
+
+          <!-- Four Connected Area Tabs -->
+          <div class="pg-tabs" role="tablist" aria-label="Playground areas">
+            <button type="button" class="pg-tab-btn active" data-pg-area="play">🛝 Play Corner</button>
+            <button type="button" class="pg-tab-btn" data-pg-area="garden">🦋 Little Garden</button>
+            <button type="button" class="pg-tab-btn" data-pg-area="craft">🖍️ Craft Corner</button>
+            <button type="button" class="pg-tab-btn" data-pg-area="picnic">🍦 Picnic Corner</button>
+          </div>
+
+          <!-- AREA 1: THE PLAY CORNER (SWING + HOPSCOTCH) -->
+          <div id="pg-area-play" class="pg-area active">
+            <div class="pg-scene-box">
+              <svg class="playground-preview-svg" viewBox="0 0 380 180" style="border:none;border-radius:0;" role="img" aria-label="Play Corner with wooden swing set and sunny grass">
+                <rect width="380" height="120" fill="#CFE6F7" />
+                <ellipse cx="190" cy="160" rx="230" ry="56" fill="#C7D9C2" stroke="#6F8A6B" stroke-width="2" />
+                <line x1="90" y1="36" x2="220" y2="36" stroke="#8A6448" stroke-width="6" stroke-linecap="round" />
+                <line x1="90" y1="36" x2="66" y2="146" stroke="#8A6448" stroke-width="5" stroke-linecap="round" />
+                <line x1="220" y1="36" x2="244" y2="146" stroke="#8A6448" stroke-width="5" stroke-linecap="round" />
+                <g id="pgSwingGroup" class="swing-move">
+                  <line x1="138" y1="36" x2="138" y2="112" stroke="#6B4A34" stroke-width="2" />
+                  <line x1="176" y1="36" x2="176" y2="112" stroke="#6B4A34" stroke-width="2" />
+                  <rect x="130" y="112" width="54" height="8" rx="3" fill="#D4A64E" stroke="#6B4A34" stroke-width="1.5" />
+                </g>
+                <text x="296" y="138" font-size="30">🛝</text>
+              </svg>
+            </div>
+            <div style="text-align:center;margin-bottom:12px;">
+              <button id="pgSwingBtn" type="button" class="btn-scrap">🌳 Push the Wooden Swing</button>
+            </div>
+            <h3 class="font-serif" style="margin:6px 0 4px;font-size:17px;text-align:center;">Hopscotch Court</h3>
+            <p class="font-diary" style="font-size:13.5px;text-align:center;color:var(--ink-soft);margin:0 0 8px;">
+              Next square: <strong id="hopNextTxt">1</strong>
+            </p>
+            <div id="hopscotchGrid" class="hopscotch-grid" aria-label="Hopscotch squares 1 to 8"></div>
+            <div style="text-align:center;margin-top:8px;">
+              <button id="hopResetBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">↺ Replay Hopscotch</button>
+            </div>
+          </div>
+
+          <!-- AREA 2: THE LITTLE GARDEN -->
+          <div id="pg-area-garden" class="pg-area">
+            <h3 class="font-serif" style="margin:0 0 4px;font-size:17px;text-align:center;">Butterfly Garden (<span id="bfCountTxt">0</span>/5)</h3>
+            <p class="font-diary" style="font-size:13px;text-align:center;color:var(--ink-soft);margin:0 0 8px;">
+              Tap all five butterflies hiding among the flowers.
+            </p>
+            <div class="bf-garden-stage">
+              <button type="button" class="bf-btn" data-bf="lavender" style="background:#E6D7FA;">🦋 Lavender</button>
+              <button type="button" class="bf-btn" data-bf="yellow" style="background:#FCE8A6;">🦋 Yellow</button>
+              <button type="button" class="bf-btn" data-bf="pink" style="background:#F2C8CE;">🦋 Pink</button>
+              <button type="button" class="bf-btn" data-bf="blue" style="background:#CFE6F7;">🦋 Sky Blue</button>
+              <button type="button" class="bf-btn" data-bf="orange" style="background:#FAD7B8;">🦋 Orange</button>
+            </div>
+            <div class="pg-chip-row" style="margin-top:12px;">
+              <button id="treeNoteBtn" type="button" class="doodle-interact-btn">🌳 Hidden Tree Note</button>
+              <button id="toyCameraBtn" type="button" class="doodle-interact-btn">📷 Toy Camera</button>
+              <button id="mailboxBtn" type="button" class="doodle-interact-btn">📮 Secret Mailbox</button>
+              <button id="paperHeartBtn" type="button" class="doodle-interact-btn">💗 Paper Heart</button>
+            </div>
+            <p id="cameraPreviewLabel" class="hidden font-hand" style="text-align:center;font-size:20px;margin:8px 0 0;">
+              “Some moments deserve a place in our little memory box. 📷”
+            </p>
+          </div>
+
+          <!-- AREA 3: THE CRAFT CORNER -->
+          <div id="pg-area-craft" class="pg-area">
+            <h3 class="font-serif" style="margin:0 0 4px;font-size:17px;text-align:center;">Paper Airplane Station</h3>
+            <div class="pg-plane-path">
+              <span id="pgPlaneSprite" class="pg-plane-sprite">📄</span>
+              <span style="font-size:24px;">🪑 🌸</span>
+            </div>
+            <div class="pg-chip-row">
+              <button id="foldPlaneBtn" type="button" class="doodle-interact-btn">📄 Fold Paper</button>
+              <button id="launchPlaneBtn" type="button" class="btn-scrap">✈️ Launch Airplane</button>
+            </div>
+            <h3 class="font-serif" style="margin:14px 0 4px;font-size:17px;text-align:center;">Little Drawing Board</h3>
+            <div class="crayon-swatch-row" role="group" aria-label="Pastel crayon colors">
+              <button type="button" class="crayon-btn pg-cr active" data-pg-color="#E06D8B" style="background:#E06D8B;" aria-label="Pink crayon"></button>
+              <button type="button" class="crayon-btn pg-cr" data-pg-color="#5B9BD5" style="background:#5B9BD5;" aria-label="Blue crayon"></button>
+              <button type="button" class="crayon-btn pg-cr" data-pg-color="#E6B44C" style="background:#E6B44C;" aria-label="Yellow crayon"></button>
+              <button type="button" class="crayon-btn pg-cr" data-pg-color="#6B9E6D" style="background:#6B9E6D;" aria-label="Green crayon"></button>
+              <button type="button" class="crayon-btn pg-cr" data-pg-color="#B084CC" style="background:#B084CC;" aria-label="Lavender crayon"></button>
+              <button type="button" class="crayon-btn pg-cr" data-pg-color="#8A6448" style="background:#8A6448;" aria-label="Brown crayon"></button>
+            </div>
+            <canvas id="pgDrawingCanvas"></canvas>
+            <div class="pg-chip-row">
+              <button id="pgUndoBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">↩ Undo</button>
+              <button id="pgClearBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">Clear</button>
+              <button id="pgSaveDrawingBtn" type="button" class="btn-scrap" style="padding:0 14px;font-size:12.5px;">💾 Save to Memory Box</button>
+              <button id="pgDownloadBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">⬇ PNG</button>
+            </div>
+          </div>
+
+          <!-- AREA 4: THE PICNIC CORNER -->
+          <div id="pg-area-picnic" class="pg-area">
+            <h3 class="font-serif" style="margin:0 0 6px;font-size:17px;text-align:center;">The Pink Teddy's Picnic</h3>
+            <p id="pgTeddyReply" class="font-hand" style="font-size:21px;text-align:center;margin:0 0 8px;">
+              Tap the teddy bear on the picnic blanket! 🧸
+            </p>
+            <div class="pg-chip-row">
+              <button id="pgTeddyPicnicBtn" type="button" class="doodle-interact-btn">🧸 Tap Teddy</button>
+              <button id="pgGiveCookieBtn" type="button" class="btn-scrap">🍪 Give Cookie</button>
+            </div>
+            <hr style="border:0;border-top:1.5px dashed var(--wood-light);margin:14px 0;" />
+            <h3 class="font-serif" style="margin:0 0 6px;font-size:17px;text-align:center;">Vintage Ice Cream Cart 🍦</h3>
+            <div class="d17-order-card" aria-live="polite">
+              <span class="font-diary">Teddy's order</span>
+              <strong id="iceOrderText" class="font-hand"></strong>
+              <span class="font-diary">Build the scoops from bottom to top.</span>
+            </div>
+            <div id="iceCreamPreview" class="ice-cream-preview">
+              <canvas id="iceCreamCanvas" width="360" height="350" role="img" aria-label="A waffle cone ready for your ice cream"></canvas>
+            </div>
+            <p id="iceGameStatus" class="font-diary" aria-live="polite" style="margin:6px 0;text-align:center;">Choose your first scoop.</p>
+            <div class="pg-chip-row" aria-label="Ice cream flavors">
+              <button type="button" class="doodle-interact-btn d17-flavor" data-flavor="strawberry"><span class="d17-scoop" style="--scoop:#efa0b4"></span>Strawberry</button>
+              <button type="button" class="doodle-interact-btn d17-flavor" data-flavor="vanilla"><span class="d17-scoop" style="--scoop:#f9e7a9"></span>Vanilla</button>
+              <button type="button" class="doodle-interact-btn d17-flavor" data-flavor="chocolate"><span class="d17-scoop" style="--scoop:#a97553"></span>Chocolate</button>
+            </div>
+            <div class="pg-chip-row" aria-label="Toppings">
+              <button type="button" class="hud-pill d17-top" data-topping="sprinkles" aria-pressed="false">✨ Sprinkles</button>
+              <button type="button" class="hud-pill d17-top" data-topping="cherry" aria-pressed="false">🍒 Cherry</button>
+              <button type="button" class="hud-pill d17-top" data-topping="wafer" aria-pressed="false">🧇 Wafer</button>
+            </div>
+            <div class="pg-chip-row">
+              <button id="iceUndoBtn" type="button" class="hud-pill">↩ Undo scoop</button>
+              <button id="iceResetBtn" type="button" class="hud-pill">Restart</button>
+              <button id="iceNewOrderBtn" type="button" class="hud-pill">New order</button>
+            </div>
+            <div style="text-align:center;margin-top:8px;">
+              <button id="serveIceCreamBtn" type="button" class="btn-scrap">Serve My Ice Cream 🍦</button>
+            </div>
+          </div>
+
+          <div class="pg-chip-row" style="margin-top:14px;">
+            <button id="day17PgNext" type="button" class="btn-scrap">Next Corner →</button>
+            <button id="day17PocketBtn" type="button" class="hud-pill">🎁 Memory Pocket</button>
+          </div>
+        </section>
+          <!-- Playground Memory Pocket & Phase 4 Souvenirs -->
+          <section id="day17Pocket" data-d17-page class="pocket-box">
+            <h3 class="font-serif" style="margin:0 0 4px;font-size:17px;">Scrapbook Memory Pocket</h3>
+            <div class="sticker-grid">
+              <div id="st-chalk" class="sticker-slot">🖍️ Colorful Chalk</div>
+              <div id="st-plane" class="sticker-slot">✈️ Paper Airplane</div>
+              <div id="st-butterfly" class="sticker-slot">🦋 Butterfly</div>
+              <div id="st-icecream" class="sticker-slot">🍦 Ice Cream</div>
+            </div>
+            <div class="pg-chip-row" style="margin-top:12px;">
+              <button id="reopenCameraBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">📷 Camera</button>
+              <button id="reopenMailboxBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">📮 Postcard</button>
+              <button id="reopenCertBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">📜 Certificate</button>
+            </div>
+
+            <div class="saved-sketches-wrap" aria-label="Saved Sketches Gallery">
+              <h4 class="font-serif" style="margin:0 0 2px;font-size:15.5px;">Saved Sketches Gallery 🎨</h4>
+              <p class="font-diary" style="margin:0;font-size:12.5px;color:var(--ink-soft);">Little things you made along the way.</p>
+              <div id="savedSketchesGallery" class="saved-sketches-gallery"></div>
+            </div>
+
+            <div id="day17TreasureGallery" class="saved-sketches-gallery" aria-label="Collected treasures" style="margin-top:12px;"></div>
+            <div class="pg-chip-row"><button id="day17PocketBack" type="button" class="hud-pill">← Playground</button></div>
+            <!-- Phase 4 Golden-Hour Prepared Envelope (Now Opens Phase 5 Letter) -->
+            <div id="finalEnvelopeBox" class="p4-golden-envelope">
+              <div style="font-size:26px;">💌 🌸 🦋</div>
+              <p class="font-hand" style="font-size:20px;line-height:1.3;margin:6px 0 8px;">
+                “To Jagriti,<br/>From a little imaginary yesterday, for all the beautiful tomorrows ahead.<br/>19 December 2026.”
+              </p>
+              <button id="previewEnvelopeBtn" type="button" class="btn-scrap">Open Final Envelope 💌</button>
+            </div>
+          </section>
+
+        <!-- =============================================================== -->
+        <!-- PHASE 5: A LETTER ACROSS TIME (SUNSET, LETTER, GOODBYE, TEASER) -->
+        <!-- =============================================================== -->
+        <section id="phase5Section" data-d17-page class="hidden" aria-label="Chapter XVII — A Letter Across Time" style="margin-top:20px;">
+          <!-- 1. The Childhood Sunset -->
+          <div id="sunsetCard" class="scrap-page-card active" style="background:linear-gradient(180deg,#F7B28E 0%,#F7C9C4 42%,#FDE8C4 100%);color:#3A2A22;text-align:center;">
+            <svg viewBox="0 0 380 180" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--wood-light);margin-bottom:12px;" role="img" aria-label="Golden hour childhood sunset playground">
+              <defs>
+                <linearGradient id="sunsetSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E8937E" />
+                  <stop offset="55%" stop-color="#F7C2BD" />
+                  <stop offset="100%" stop-color="#FCE4A6" />
+                </linearGradient>
+              </defs>
+              <rect width="380" height="180" fill="url(#sunsetSkyGrad)" />
+              <circle cx="190" cy="116" r="34" fill="#FFE8A6" opacity="0.9" />
+              <ellipse cx="190" cy="166" rx="220" ry="52" fill="#9BB08E" stroke="#6B4A34" stroke-width="1.5" />
+              <text x="64" y="54" font-size="16">🕊️</text>
+              <text x="292" y="64" font-size="16">🕊️</text>
+              <text x="190" y="138" text-anchor="middle" font-size="28">🪑 🧸 💌</text>
+              <text x="92" y="128" font-size="22">🦋</text>
+              <text x="284" y="130" font-size="22">🌸</text>
+            </svg>
+            <p class="font-hand" style="font-size:23px;line-height:1.35;margin:0 0 6px;">
+              “Every little afternoon eventually comes to an end...<br/>But some memories deserve to stay.”
+            </p>
+            <button id="openFinalLetterBtn" type="button" class="btn-scrap" style="margin-top:8px;">Unfold the Birthday Letter 💌</button>
+          </div>
+
+          <!-- 2 & 3. The Main Birthday Letter -->
+          <article id="mainLetterCard" class="scrap-page-card hidden" style="margin-top:16px;">
+            <div style="text-align:center;margin-bottom:10px;">
+              <div style="font-size:20px;letter-spacing:6px;">🦋 🌸 🧸 ⭐</div>
+              <h2 class="font-serif" style="margin:6px 0 2px;font-size:clamp(20px,5.4vw,26px);">Chapter XVII — A Memory We Never Had</h2>
+              <div class="font-diary" style="font-size:13.5px;color:var(--ink-soft);">19 December 2026 — Two Days Until Eighteen</div>
+            </div>
+            <div style="max-width:160px;margin:10px auto 14px;padding:6px;border-radius:6px;background:#FFFDF8;border:1.5px solid var(--wood-light);transform:rotate(-2deg);">
+              <img src="./36534.png" alt="Miniature keepsake of A Memory We Never Had" style="display:block;width:100%;height:auto;border-radius:3px;" />
+            </div>
+            <div id="day17LetterBody" class="font-hand" style="font-size:clamp(21px,5vw,24px);line-height:1.48;margin:10px 0 16px;">
+              <p>Good morningggg, my little princessss! 😘💖</p>
+              <p>Babyyy, just two more days until you turn eighteen. 🥹</p>
+              <p>Aaj ka chapter thoda different h, because today, instead of talking about our future, I wanted to imagine a little piece of our past that never existed.</p>
+              <p>Whenever I look at your childhood pictures, especially that one with your little pink teddy, I wonder what it would've been like if we had known each other as children.</p>
+              <p>Imagine kro babuu, chhoti si Jagriti aur chhota sa Devanshu, playing together, making silly drawings, flying paper planes, sharing chocolates and arguing over whose turn it is to sit on the swing. 😭😝</p>
+              <p>Aur tum toh tb bhi mujhe daantti hogi pakka. Miss Teacher since childhood, hehehe. 😭💖</p>
+              <p>Perhaps we would've spent our afternoons drawing random things with crayons, chasing butterflies and making little paper boats whenever it rained.</p>
+              <p>There would've been so many silly stories to tell each other today.</p>
+              <p>But babyy, somewhere in this enormous world, we were two little children living completely different lives, without knowing that our paths would cross someday.</p>
+              <p>And that's such a beautiful thought to me.</p>
+              <p>There are so many stories from your childhood that I haven't heard yet. Your favorite toys, your little adventures, your silly mistakes, the things that made you laugh and the dreams you had when you were little.</p>
+              <p>I would love to hear them all someday. 🥹</p>
+              <p>That little picture of us sitting together on a bench isn't a real photograph from our childhood, babuu.</p>
+              <p>It's simply a little memory I wished we could have had.</p>
+              <p>And since I cannot go back in time to create it, I thought, why not draw it into our little world instead? 🧸💌</p>
+              <p>But as you're about to turn eighteen, there's something else I want you to remember.</p>
+              <p>Please never leave that little Jagriti behind.</p>
+              <p>The one who gets excited over little things, loves her babies, giggles at silly jokes and has countless little dreams.</p>
+              <p>Eighteen ki hone wali ho, iska matlab ye thodi h kii ab tumhe har waqt serious rehna h. 😭</p>
+              <p>Buy yourself those cute little things you like. Draw silly pictures. Watch your favorite cartoons. Get excited over butterflies. Celebrate your smallest achievements.</p>
+              <p>You deserve to enjoy those little things at every age.</p>
+              <p>And babyyy, although we couldn't share our childhoods, there are still countless memories waiting to be made.</p>
+              <p>We cannot change the pages that have already been written, but there are so many blank pages ahead of us.</p>
+              <p>And I'm grateful that I get to be a part of some of them. 💖</p>
+              <p>Two more days, babuuu.</p>
+              <p>I hope this little imaginary childhood makes you smile today.</p>
+              <p>Happy almost eighteenth birthday, my birthday grwlll! 🥹🦋💖🧿✨️</p>
+              <p><strong>P.S.</strong> Aaj jo bhi drawings bnaogi naa, unhe save zarur krnaaa. I want to keep those little masterpieces made by Miss Artist Jagriti. 😝🖍️</p>
+              <p><strong>P.P.S.</strong> That little pink teddy has something to tell you. Don't forget to tap himmm! 🧸</p>
+              <p>With lots and lots of love,</p>
+            </div>
+            <hr style="border:0;border-top:1.5px dashed var(--wood-light);margin:12px 0;" />
+            <div style="text-align:center;">
+              <button id="p5SigBtn" type="button" style="background:none;border:none;padding:6px 10px;font-family:'Caveat',cursive;font-size:32px;font-weight:700;color:inherit;cursor:pointer;" aria-label="Devanshu signature">— Devanshu ♡</button>
+              <div style="margin-top:6px;">
+                <button id="accessibleMissingPageBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">Open Secret Page ✨</button>
+              </div>
+            </div>
+            <div class="pg-chip-row" style="margin-top:14px;">
+              <button id="toFinalScrapPageBtn" type="button" class="btn-scrap">Turn to Final Scrapbook Page →</button>
+            </div>
+          </article>
+
+          <!-- 4. Five-Tap Signature Secret Reveal -->
+          <div id="missingPageCard" class="scrap-page-card hidden" style="margin-top:16px;text-align:center;">
+            <div style="font-size:24px;margin-bottom:6px;">⭐ 🧸 🦋</div>
+            <h3 class="font-serif" style="margin:0 0 8px;font-size:20px;">The Missing Childhood Page</h3>
+            <img src="./36534.png" alt="A Memory We Never Had — hidden page" style="display:block;width:100%;max-width:300px;height:auto;border-radius:8px;margin:0 auto 10px;border:2px solid var(--wood-light);" />
+            <p class="font-hand" style="font-size:22px;line-height:1.38;margin:0 0 10px;">
+              “If I could draw one extra page into our childhoods, perhaps it would look something like this.<br/><br/>
+              But the memories we make from today onward are the ones we actually get to keep.<br/><br/>
+              Here's to many more beautiful little adventures. 🧸💖”
+            </p>
+            <button id="closeMissingPageBtn" type="button" class="hud-pill" style="font-size:13px;padding:0 14px;">Back to Letter</button>
+          </div>
+
+          <!-- 5. Final Scrapbook Page -->
+          <div id="finalScrapPageCard" class="scrap-page-card hidden" style="margin-top:16px;text-align:center;">
+            <div style="font-size:18px;letter-spacing:6px;margin-bottom:6px;">🌸 ✈️ ⭐ 🦋</div>
+            <div class="vintage-photo-frame">
+              <div class="tape-corner tape-tl"></div>
+              <div class="tape-corner tape-tr"></div>
+              <img src="./36534.png" alt="A Memory We Never Had final scrapbook page" />
+            </div>
+            <p class="font-hand" style="font-size:23px;line-height:1.38;margin:10px 0 6px;">
+              “A memory we never had.<br/>A little afternoon we imagined.<br/>And a page worth keeping.”
+            </p>
+            <p class="font-diary" style="font-size:12.5px;color:var(--ink-soft);margin:0 0 12px;">
+              19.12.2026 • An imagined childhood memory.
+            </p>
+            <button id="toGoodbyeBtn" type="button" class="btn-scrap">Turn to Sunset Goodbye →</button>
+          </div>
+
+          <!-- 6. The Final Childhood Goodbye -->
+          <div id="goodbyeCard" class="scrap-page-card hidden" style="margin-top:16px;text-align:center;background:linear-gradient(180deg,#2F2D54 0%,#6B4968 52%,#C4867A 100%);color:#FFF7EA;">
+            <div style="font-size:32px;letter-spacing:6px;margin-bottom:6px;">⭐ ✈️ 🦋</div>
+            <div style="font-size:36px;margin-bottom:8px;">👧 🧸 👦</div>
+            <p class="font-hand" style="font-size:23px;line-height:1.4;margin:0 0 14px;">
+              “Goodbye, little Jagriti. 🧸<br/><br/>
+              Never forget the little things that make your world beautiful.<br/><br/>
+              Keep your curiosity.<br/>Keep your laughter.<br/>Keep discovering new dreams.<br/><br/>
+              Growing older doesn't mean leaving every little joy behind.”
+            </p>
+            <button id="toCompletionBtn" type="button" class="btn-scrap">Close the Scrapbook 🌙</button>
+          </div>
+
+          <!-- 7 & 8. Chapter XVII Completion & Tomorrow's Secret Teaser -->
+          <div id="completionCard" class="scrap-page-card hidden" style="margin-top:16px;text-align:center;">
+            <div style="font-size:30px;letter-spacing:8px;margin-bottom:6px;">⭐ 🦋</div>
+            <h2 class="font-serif" style="margin:0 0 4px;font-size:22px;">CHAPTER XVII — COMPLETE</h2>
+            <p class="font-hand" style="font-size:24px;margin:0 0 6px;color:var(--pink-deep);">A Memory We Never Had</p>
+            <p class="font-hand" style="font-size:21px;line-height:1.38;margin:0 0 14px;">
+              “Two little days.<br/>One final chapter.<br/>And a whole new beginning waiting for you.”
+            </p>
+            <div class="pg-chip-row" style="margin-bottom:14px;">
+              <button id="reopenLetterBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">💌 Letter</button>
+              <button id="revisitPgBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">🌳 Playground</button>
+              <button id="reopenSouvenirsBtn" type="button" class="hud-pill" style="font-size:12.5px;padding:0 12px;">📜 Certificate</button>
+              <a href="../index.html" id="completionCountdownLink" class="btn-scrap" style="text-decoration:none;">← Countdown</a>
+            </div>
+            <hr style="border:0;border-top:1.5px dashed var(--wood-light);margin:12px 0;" />
+            <button id="openTomorrowTeaserBtn" type="button" class="doodle-interact-btn">💌 Open tomorrow...</button>
+            <p id="tomorrowTeaserText" class="hidden font-hand" style="font-size:22px;line-height:1.4;margin:12px 0 0;">
+              “Seventeen little chapters.<br/><br/>
+              Seventeen days of surprises.<br/><br/>
+              And tomorrow, we turn the final page before your eighteenth birthday.<br/><br/>
+              One more little adventure awaits you, Miss Jagriti. 💌”
+            </p>
+          </div>
+        </section>
+  </main>
+
+  <!-- Phase 4 Heartbeat Dim Layer -->
+  <div id="p4HeartbeatDim" class="p4-heartbeat-dim" aria-hidden="true"></div>
+
+  <!-- Phase 4: Old Childhood Camera Modal -->
+  <div id="cameraModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Old Childhood Camera">
+    <div class="modal-card">
+      <h3 class="font-serif" style="margin:0 0 4px;font-size:20px;">Old Childhood Camera 📷</h3>
+      <p class="font-hand" style="font-size:20px;margin:0 0 6px;">“Shall we keep a little piece of this imaginary afternoon? 📷”</p>
+      <div class="p4-camera-shell">
+        <div style="font-size:12px;display:flex;justify-content:space-between;font-family:'Patrick Hand',cursive;">
+          <span>🦋 Cream Instant Cam</span><span>Fictional Only</span>
+        </div>
+        <div class="p4-viewfinder">
+          <img src="./36534.png" alt="Viewfinder preview of A Memory We Never Had" />
+        </div>
+        <button id="shutterBtn" type="button" class="btn-scrap" style="width:100%;">📸 Take Instant Photo</button>
+      </div>
+      <div id="polaroidResult" class="hidden">
+        <div class="p4-polaroid" style="position:relative;">
+          <img src="./36534.png" alt="A Memory We Never Had instant photograph" style="width:100%;height:auto;border-radius:2px;display:block;" />
+          <div class="font-hand" style="font-size:22px;font-weight:700;margin-top:8px;">A Memory We Never Had</div>
+          <div class="font-diary" style="font-size:12.5px;color:#755B4B;">An imagined childhood afternoon. • 19.12.2026 — Chapter XVII</div>
+          <button id="foldedCornerBtn" type="button" class="folded-corner-btn" aria-label="Folded scrapbook page corner"></button>
+        </div>
+        <button id="downloadPhotoBtn" type="button" class="btn-scrap" style="margin-top:6px;">⬇ Download PNG</button>
+      </div>
+      <div style="margin-top:12px;">
+        <button id="closeCameraModalBtn" type="button" class="hud-pill" style="font-size:13px;padding:0 14px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 4: Secret Childhood Mailbox Postcard Modal -->
+  <div id="mailboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Secret Childhood Mailbox">
+    <div class="modal-card">
+      <h3 class="font-serif" style="margin:0 0 6px;font-size:20px;">Mailbox — Little Jagriti 📮</h3>
+      <div id="p4PostcardFront" class="p4-postcard-side">
+        <div style="font-size:38px;margin-bottom:6px;">🌳 🪑 🧸 🌸</div>
+        <div class="font-hand" style="font-size:24px;font-weight:700;">“From an afternoon that never happened...”</div>
+      </div>
+      <div id="p4PostcardBack" class="p4-postcard-side hidden" style="text-align:left;font-family:'Caveat',cursive;font-size:20px;line-height:1.3;">
+        <p style="margin:0 0 6px;">Dear Jagriti,</p>
+        <p style="margin:0 0 6px;">There are so many little stories from your childhood that I never got to witness. Your favorite games, your silly little adventures, the things that made you laugh and all those moments that helped you become who you are today.</p>
+        <p style="margin:0 0 6px;">I hope you always carry the happiest pieces of those memories with you. And I hope the years ahead give you many more beautiful stories to tell. 🧸🦋</p>
+        <p style="margin:0;text-align:right;">— Devanshu ♡</p>
+      </div>
+      <div class="pg-chip-row">
+        <button id="flipP4PostcardBtn" type="button" class="doodle-interact-btn">↺ Flip Postcard</button>
+        <button id="downloadP4PostcardBtn" type="button" class="btn-scrap">⬇ Save PNG</button>
+      </div>
+      <div style="margin-top:10px;">
+        <button id="closeMailboxModalBtn" type="button" class="hud-pill" style="font-size:13px;padding:0 14px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 4: Childhood Time Capsule Modal -->
+  <div id="capsuleModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Childhood Time Capsule">
+    <div class="modal-card">
+      <h3 class="font-serif" style="margin:0 0 4px;font-size:20px;">For the future Jagriti 🧰</h3>
+      <p class="font-diary" style="font-size:13px;color:var(--ink-soft);margin:0 0 10px;">Open all three folded notes inside the tin box.</p>
+      <div class="pg-chip-row">
+        <button type="button" class="doodle-interact-btn" data-cap-note="0">Note 1: Remember</button>
+        <button type="button" class="doodle-interact-btn" data-cap-note="1">Note 2: Keep</button>
+        <button type="button" class="doodle-interact-btn" data-cap-note="2">Note 3: Discover</button>
+      </div>
+      <p id="capsuleNoteText" class="font-hand" style="font-size:22px;line-height:1.35;margin:12px 0;min-height:48px;"></p>
+      <div id="capsuleStarBox" class="hidden" style="padding:10px;border-radius:12px;border:1.5px solid #D4A64E;background:rgba(252,232,166,0.35);margin-bottom:10px;">
+        <div style="font-size:24px;">⭐</div>
+        <strong class="font-serif" style="font-size:14px;">Little Time Capsule Saved!</strong>
+      </div>
+      <button id="closeCapsuleModalBtn" type="button" class="hud-pill" style="font-size:13px;padding:0 14px;">Close</button>
+    </div>
+  </div>
+
+  <!-- Phase 4: Certificate of Little Adventures Modal -->
+  <div id="certModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Certificate of Little Adventures">
+    <div class="modal-card">
+      <div class="cert-preview-card">
+        <div style="font-size:24px;">⭐ 🧸 🦋 ✈️</div>
+        <h3 class="font-serif" style="margin:6px 0 4px;font-size:18px;">CERTIFICATE OF LITTLE ADVENTURES</h3>
+        <div style="font-size:11px;letter-spacing:0.06em;opacity:0.75;">Presented to:</div>
+        <div class="font-hand" style="font-size:28px;font-weight:700;color:#C47A88;">MISS JAGRITI</div>
+        <p style="font-size:12px;line-height:1.45;margin:6px 0;">
+          Official Butterfly Explorer • Certified Crayon Artist<br/>
+          Honorary Paper-Airplane Pilot • Distinguished Teddy Bear Picnic Guest
+        </p>
+        <div class="font-diary" style="font-size:12px;color:#755B4B;">19 December 2026 • Chapter XVII — A Memory We Never Had<br/>Signed: Devanshu ♡</div>
+      </div>
+      <div class="pg-chip-row">
+        <button id="downloadCertBtn" type="button" class="btn-scrap">⬇ Download Certificate PNG</button>
+        <button id="closeCertModalBtn" type="button" class="hud-pill" style="font-size:13px;padding:0 14px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Note Popup Modal -->
+  <div id="noteModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="noteModalIcon" style="font-size:36px;margin-bottom:6px;">🧸</div>
+      <h3 id="noteModalTitle" class="font-serif" style="margin:0 0 8px;font-size:20px;"></h3>
+      <p id="noteModalText" class="font-hand" style="font-size:24px;line-height:1.38;margin:0 0 16px;"></p>
+      <button id="closeNoteModalBtn" type="button" class="btn-scrap">Keep Close ♡</button>
+    </div>
+  </div>
+
+  <!-- Enlarged Illustration Lightbox Modal -->
+  <div id="zoomModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Enlarged childhood illustration">
+    <div class="modal-card">
+      <img src="./36534.png" alt="Enlarged view of A Memory We Never Had illustration" class="zoom-img-full" />
+      <p class="font-diary" style="font-size:13px;color:var(--ink-soft);margin:0 0 12px;">A Memory We Never Had — imagined childhood memory.</p>
+      <button id="closeZoomModalBtn" type="button" class="btn-scrap">Close View</button>
+    </div>
+  </div>
+
+  <!-- Crayon Box Drawing Modal -->
+  <div id="crayonModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Crayon drawing paper">
+    <div class="modal-card">
+      <h3 class="font-serif" style="margin:0 0 4px;font-size:20px;">Worn Box of Crayons 🖍️</h3>
+      <p class="font-diary" style="margin:0 0 6px;font-size:14px;color:var(--ink-soft);">Pick a crayon and draw a little star or flower below!</p>
+      <div class="crayon-swatch-row" role="group" aria-label="Choose a crayon color">
+        <button type="button" class="crayon-btn active" data-color="#E06D8B" style="background:#E06D8B;" aria-label="Pastel rose crayon"></button>
+        <button type="button" class="crayon-btn" data-color="#5B9BD5" style="background:#5B9BD5;" aria-label="Sky blue crayon"></button>
+        <button type="button" class="crayon-btn" data-color="#E6B44C" style="background:#E6B44C;" aria-label="Butter yellow crayon"></button>
+        <button type="button" class="crayon-btn" data-color="#6B9E6D" style="background:#6B9E6D;" aria-label="Sage green crayon"></button>
+        <button type="button" class="crayon-btn" data-color="#8A6448" style="background:#8A6448;" aria-label="Wooden brown crayon"></button>
+      </div>
+      <canvas id="crayonCanvas"></canvas>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;">
+        <button id="clearCrayonBtn" type="button" class="hud-pill" style="font-size:13px;padding:0 14px;">Clear Paper</button>
+        <button id="saveCrayonBoxBtn" type="button" class="btn-scrap" style="padding:0 14px;font-size:12.5px;">💾 Save to Memory Box</button>
+        <button id="closeCrayonBtn" type="button" class="hud-pill" style="font-size:13px;padding:0 14px;">Done ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Sketch Preview Lightbox Modal -->
+  <div id="sketchPreviewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Saved sketch preview">
+    <div class="modal-card">
+      <img id="sketchPreviewImg" src="" alt="Saved drawing by Jagriti" class="zoom-img-full" style="background:#FFFDF8;border:1.5px solid var(--wood-light);" />
+      <p id="sketchPreviewMeta" class="font-diary" style="font-size:13px;color:var(--ink-soft);margin:0 0 12px;">Made by Jagriti ♡</p>
+      <div class="pg-chip-row">
+        <button id="sketchPreviewDownloadBtn" type="button" class="btn-scrap">⬇ Download PNG</button>
+        <button id="closeSketchPreviewBtn" type="button" class="hud-pill" style="font-size:13px;padding:0 14px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="miniToast" class="mini-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const THEME_KEY = 'bday18_day17_night_v1';
+      const EGG_KEY = 'bday18_day17_phase1_v1';
+      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const $ = (id) => document.getElementById(id);
+
+      const state = {
+        soundOn: false,
+        boxOpened: false,
+        night: (()=>{try{return localStorage.getItem(THEME_KEY)==='true';}catch(_){return false;}})(),
+        crayonColor: '#E06D8B',
+        currentPage: 0,
+        totalPages: 6
+      };
+
+      const areas = ['play','garden','craft','picnic'];
+      let currentStage = 'day17Intro', currentArea = 'play', currentFinal = 'sunsetCard';
+      let noteAfterClose = null;
+      function pageTop() { window.scrollTo(0,0); }
+      function switchStage(id) {
+        if (currentStage==='playgroundSection' && id!=='playgroundSection' && currentArea==='craft') autosaveDrawing();
+        currentStage=id;
+        document.querySelectorAll('[data-d17-page]').forEach(el=>el.classList.toggle('d17-active',el.id===id));
+        $('day17BackBtn')?.classList.toggle('hidden',id==='day17Intro');
+        $('skipIntroBtn')?.classList.toggle('hidden',id!=='day17Intro');
+        if (id==='scrapbookBook') $('scrapbookBook').classList.add('open');
+        if (id==='playgroundSection') $('playgroundSection').classList.add('open');
+        if (id==='phase5Section') $('phase5Section').classList.remove('hidden');
+        if (id==='day17Pocket') { renderSavedSketchesGallery(); renderTreasureGallery(); }
+        pageTop();
+      }
+      function showPlayArea(area) {
+        if (!areas.includes(area)) return;
+        if (currentStage==='playgroundSection' && currentArea==='craft' && area!=='craft') autosaveDrawing();
+        currentArea=area; switchStage('playgroundSection');
+        document.querySelectorAll('.pg-tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.pgArea===area));
+        document.querySelectorAll('.pg-area').forEach(p=>p.classList.toggle('active',p.id===`pg-area-${area}`));
+        if ($('day17PgNext')) $('day17PgNext').textContent=area==='picnic'?'Finish & Open Memory Pocket →':'Next: '+({play:'Little Garden',garden:'Craft Corner',craft:'Picnic Corner'}[area])+' →';
+        if(area==='craft') setTimeout(sizePgCanvas,60);
+        if(area==='picnic') renderIceCreamPreview();
+      }
+      function nextPlayArea() {
+        const next=areas[areas.indexOf(currentArea)+1];
+        if(next) showPlayArea(next); else switchStage('day17Pocket');
+      }
+      function showFinalCard(id) {
+        currentFinal=id; switchStage('phase5Section');
+        document.querySelectorAll('#phase5Section > .scrap-page-card').forEach(card=>{
+          card.classList.toggle('hidden',card.id!==id);
+          card.classList.toggle('active',card.id===id);
+        });
+        pageTop();
+      }
+      function backPage() {
+        if(currentStage==='memoryBoxSection') switchStage('day17Intro');
+        else if(currentStage==='scrapbookBook') { if(state.currentPage>0) showScrapPage(state.currentPage-1); else switchStage('memoryBoxSection'); }
+        else if(currentStage==='playgroundSection') { const prev=areas[areas.indexOf(currentArea)-1]; if(prev) showPlayArea(prev); else {switchStage('scrapbookBook');showScrapPage(5);} }
+        else if(currentStage==='day17Pocket') showPlayArea(currentArea);
+        else if(currentStage==='phase5Section') {
+          const prev={sunsetCard:null,mainLetterCard:'sunsetCard',missingPageCard:'mainLetterCard',finalScrapPageCard:'mainLetterCard',goodbyeCard:'finalScrapPageCard',completionCard:'goodbyeCard'}[currentFinal];
+          if(prev) showFinalCard(prev); else switchStage('day17Pocket');
+        }
+      }
+      $('day17IntroNext')?.addEventListener('click',()=>switchStage('memoryBoxSection'));
+      $('day17BackBtn')?.addEventListener('click',backPage);
+      $('day17PgNext')?.addEventListener('click',nextPlayArea);
+      $('day17PocketBtn')?.addEventListener('click',()=>switchStage('day17Pocket'));
+      $('day17PocketBack')?.addEventListener('click',()=>showPlayArea(currentArea));
+
+      /* Individual Day 17 keepsakes, alongside the existing one-collectible-per-day API. */
+      const TREASURE_KEY='bday18_day17_treasures_v1';
+      const TREASURE_META={
+        'egg-pink-teddy':['🧸','Little Pink Teddy Bear'],
+        'egg-pressed-flower':['🌼','Pressed Yellow Flower'],
+        'egg-crayon-box':['🖍️','Little Crayon Box'],
+        'p2-jagriti-teddy':['🧸','Official Guardian Teddy'],
+        'p2-devanshu-plane':['✈️','Childhood Paper Airplane'],
+        'p2-paths-connected':['✏️','Two Childhood Paths'],
+        'p2-art-teddy':['🧸','Pink Teddy Illustration Note'],
+        'p2-art-bench':['🪑','Wooden Bench Illustration Note'],
+        'p2-art-butterfly':['🦋','Butterfly Illustration Note'],
+        'p3-swing':['🌳','Wooden Swing'],
+        'p3-chalk':['🖍️','Colorful Chalk'],
+        'p3-plane':['✈️','Little Paper Airplane'],
+        'p3-butterfly':['🦋','Childhood Butterfly'],
+        'p3-icecream':['🍦','Little Ice Cream'],
+        'p3-tree-note':['💌','Hidden Tree Note'],
+        'p3-toy-camera':['📷','Toy Camera'],
+        'p4-childhood-camera':['📸','Childhood Polaroid'],
+        'p4-folded-corner':['🦋','Folded Corner Note'],
+        'p4-secret-mailbox':['📮','Childhood Postcard'],
+        'p4-three-heartbeats':['💖','Three Gentle Heartbeats'],
+        'p4-certificate-opened':['📜','Certificate of Little Adventures'],
+        'p5-missing-childhood-page':['⭐','The Missing Childhood Page'],
+        'p5-chapter-complete':['🎁','Chapter XVII Completed'],
+        'p5-tomorrow-teaser':['💌','Tomorrow’s Secret Teaser'],
+        'p3-teddy-picnic':['🍪','Teddy’s Picnic']
+      };
+      function readObject(key) { try { const v=JSON.parse(localStorage.getItem(key)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}; }catch(_){return {};} }
+      function getTreasures(){ return Object.values(readObject(TREASURE_KEY)); }
+      function rememberTreasure(id,icon,title,extra={}) {
+        try {
+          const all=readObject(TREASURE_KEY), prior=all[id];
+          if(prior && Object.keys(extra).every(k=>prior[k]===extra[k])) return true;
+          all[id]={...prior,id,day:17,icon,title,createdAt:prior?.createdAt||new Date().toISOString(),...extra};
+          localStorage.setItem(TREASURE_KEY,JSON.stringify(all));
+          window.dispatchEvent(new Event('memorychange'));
+          if(currentStage==='day17Pocket') renderTreasureGallery();
+          return true;
+        }catch(_){return false;}
+      }
+      function rememberFlag(flag) {
+        const meta=TREASURE_META[flag]; if(!meta) return;
+        const extra={};
+        if(flag==='p5-missing-childhood-page'||flag==='p4-childhood-camera'){
+          try{extra.imagePath=new URL('./36534.png',location.href).href;}catch(_){}
+        }
+        rememberTreasure(flag,meta[0],meta[1],extra);
+      }
+      function syncDay17Shared(){
+        const flags=readObject(EGG_KEY);
+        for(const flag of Object.keys(flags)) if(flags[flag]) {
+          rememberFlag(flag);
+          try{window.MemoryBox?.saveEgg?.(17,flag);}catch(_){}
+        }
+        if(getTreasures().length || getSavedSketches().some(x=>x.chapter===17)) {
+          try{window.MemoryBox?.saveCollectible?.(17,'🎁','A Memory We Never Had');}catch(_){}
+        }
+      }
+      window.getDay17Treasures=getTreasures;
+      function renderTreasureGallery(){
+        const host=$('day17TreasureGallery'); if(!host) return;
+        host.replaceChildren();
+        for(const item of getTreasures()){
+          const el=document.createElement('div');el.className='saved-sketch-card';
+          if(item.dataUrl||item.imagePath){
+            const im=document.createElement('img');im.src=item.dataUrl||item.imagePath;im.alt=item.title;im.loading='lazy';
+            im.addEventListener('error',()=>{im.remove(); const icon=document.createElement('div');icon.className='d17-treasure-icon';icon.textContent=item.icon;el.prepend(icon);});
+            el.append(im);
+          }else{const icon=document.createElement('div');icon.className='d17-treasure-icon';icon.textContent=item.icon;el.append(icon);}
+          const label=document.createElement('div');label.className='saved-sketch-meta';label.textContent=item.title;el.append(label);
+          if(item.dataUrl){const btn=document.createElement('button');btn.className='hud-pill saved-sketch-dl';btn.type='button';btn.textContent='⬇ PNG';btn.addEventListener('click',()=>downloadSketchDataUrl(item.dataUrl,item.id+'.png'));el.append(btn);}
+          host.append(el);
+        }
+      }
+      function saveFlag(flag) {
+        try {
+          const d = JSON.parse(localStorage.getItem(EGG_KEY) || '{}');
+          d[flag] = true;
+          localStorage.setItem(EGG_KEY, JSON.stringify(d));
+          window.MemoryBox?.saveEgg?.(17, flag);
+        } catch (_) {}
+        rememberFlag(flag);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = $('miniToast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+      }
+
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!state.soundOn) return null;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (_) { return null; }
+      }
+      function playTone(freq, dur, vol, type, delay) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const t = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(vol || 0.04, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(t); osc.stop(t + dur + 0.04);
+        } catch (_) {}
+      }
+
+      function applyTheme(isNight) {
+        document.body.classList.toggle('night-mode', isNight);
+        if ($('themeBtn')) $('themeBtn').textContent = isNight ? '☀️' : '🌙';
+      }
+      applyTheme(state.night);
+
+      $('themeBtn')?.addEventListener('click', () => {
+        state.night = !state.night;
+        try{localStorage.setItem(THEME_KEY,String(state.night));}catch(_){}
+        applyTheme(state.night);
+      });
+
+      $('soundBtn')?.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        if ($('soundBtn')) $('soundBtn').textContent = state.soundOn ? '🔊' : '🔇';
+        const bg = $('bgMusic');
+        if (bg && !window.__isDay17Preview) {
+          if (state.soundOn) bg.play().catch(() => {});
+          else bg.pause();
+        }
+        if (state.soundOn) playTone(784, 0.25, 0.04, 'sine', 0);
+      });
+
+      $('chaptersLink')?.addEventListener('click', (e) => {
+        if (window.__isDay17Preview) {
+          e.preventDefault();
+          showToast('Returns to the 18 Chapters countdown on your site.');
+        }
+      });
+
+      const introTimer = setTimeout(() => {
+        $('bedroomFrame')?.classList.add('focus-box');
+      }, reducedMotion ? 80 : 1200);
+
+      $('skipIntroBtn')?.addEventListener('click', () => {
+        clearTimeout(introTimer);
+        $('bedroomFrame')?.classList.add('focus-box');
+        switchStage('memoryBoxSection');
+      });
+
+      function spawnPaperStars(originEl) {
+        if (reducedMotion || !originEl) return;
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        for (let i = 0; i < 7; i++) {
+          const st = document.createElement('span');
+          st.className = 'paper-star-fx';
+          st.textContent = i % 2 === 0 ? '⭐' : '✨';
+          st.style.left = `${cx + (i - 3) * 18}px`;
+          st.style.top = `${cy}px`;
+          st.style.setProperty('--dx', `${(Math.random() - 0.5) * 90}px`);
+          document.body.appendChild(st);
+          setTimeout(() => st.remove(), 2400);
+        }
+      }
+
+      $('openBoxBtn')?.addEventListener('click', (e) => {
+        if (state.boxOpened) return;
+        state.boxOpened = true;
+        saveFlag('memory-box-opened');
+        const sec = $('memoryBoxSection');
+        sec?.classList.add('is-opening');
+        playTone(180, 0.35, 0.04, 'triangle', 0);
+        playTone(220, 0.4, 0.035, 'triangle', 0.14);
+        spawnPaperStars(e.currentTarget);
+        setTimeout(() => {
+          sec?.classList.add('is-open');
+          if ($('openBoxHint')) $('openBoxHint').classList.add('hidden');
+          $('boxContentsTray')?.classList.add('open');
+          if(currentStage==='memoryBoxSection') pageTop();
+        }, reducedMotion ? 80 : 480);
+      });
+
+      function openNoteModal(icon, title, text, afterClose = null) {
+        noteAfterClose=afterClose;
+        if ($('noteModalIcon')) $('noteModalIcon').textContent = icon;
+        if ($('noteModalTitle')) $('noteModalTitle').textContent = title;
+        if ($('noteModalText')) $('noteModalText').textContent = text;
+        $('noteModal')?.classList.add('open');
+      }
+      function closeNote(){ $('noteModal')?.classList.remove('open'); const action=noteAfterClose; noteAfterClose=null; if(action) action(); }
+      $('closeNoteModalBtn')?.addEventListener('click',closeNote);
+      $('noteModal')?.addEventListener('click',e=>{if(e.target.id==='noteModal') closeNote();});
+
+      $('teddyEggBtn')?.addEventListener('click', (e) => {
+        saveFlag('egg-pink-teddy');
+        e.currentTarget.classList.add('teddy-tilt');
+        playTone(523.25, 0.22, 0.04, 'sine', 0);
+        openNoteModal('🧸', 'Little Pink Teddy Bear', '“Every childhood deserves a little softness, a little comfort and a whole lot of happiness. 🧸”');
+      });
+
+      $('flowerEggBtn')?.addEventListener('click', (e) => {
+        saveFlag('egg-pressed-flower');
+        e.currentTarget.classList.add('flower-lift');
+        playTone(659.25, 0.24, 0.04, 'sine', 0);
+        openNoteModal('🌼', 'Pressed Yellow Flower', '“Some little things become more precious with time, just like our childhood memories. 🌼”');
+      });
+
+      // Crayon Box Drawing Pad
+      const canvas = $('crayonCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      let drawing = false;
+      function sizeCrayonCanvas() {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const nw=Math.round(rect.width*dpr),nh=Math.round(rect.height*dpr);
+        if(canvas.width===nw&&canvas.height===nh&&canvas.dataset.sized) return;
+        let copy=null;
+        if(canvas.dataset.sized){copy=document.createElement('canvas');copy.width=canvas.width;copy.height=canvas.height;copy.getContext('2d').drawImage(canvas,0,0);}
+        canvas.width=nw;canvas.height=nh;canvas.dataset.sized='1';
+        if (ctx) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 4.5;
+          if(copy)ctx.drawImage(copy,0,0,rect.width,rect.height);
+        }
+      }
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.touches && e.touches[0];
+        return { x: (touch ? touch.clientX : e.clientX) - rect.left, y: (touch ? touch.clientY : e.clientY) - rect.top };
+      }
+      if (canvas) {
+        canvas.addEventListener('pointerdown', (e) => {
+          if (!ctx) return;
+          e.preventDefault();
+          drawing = true;
+          const p = getCanvasPoint(e);
+          ctx.strokeStyle = state.crayonColor;
+          ctx.beginPath();
+          ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y+.1);ctx.stroke();
+          try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+        });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!drawing || !ctx) return;
+          e.preventDefault();
+          const p = getCanvasPoint(e);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        });
+        window.addEventListener('pointerup', () => { drawing = false; });
+        canvas.addEventListener('pointercancel',()=>{drawing=false;});
+        window.addEventListener('resize', () => { if ($('crayonModal')?.classList.contains('open')) sizeCrayonCanvas(); });
+      }
+      document.querySelectorAll('#crayonModal .crayon-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.crayonColor = btn.dataset.color || '#E06D8B';
+          document.querySelectorAll('#crayonModal .crayon-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      $('crayonEggBtn')?.addEventListener('click', () => {
+        saveFlag('egg-crayon-box');
+        $('crayonModal')?.classList.add('open');
+        setTimeout(sizeCrayonCanvas, 40);
+      });
+      $('clearCrayonBtn')?.addEventListener('click', () => { if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height); });
+      function closeCrayon(){if(!isCanvasBlank(canvas))saveSketchFromCanvas(canvas,'Crayon Box',true);$('crayonModal')?.classList.remove('open');}
+      $('closeCrayonBtn')?.addEventListener('click',closeCrayon);
+      $('crayonModal')?.addEventListener('click',e=>{if(e.target.id==='crayonModal')closeCrayon();});
+
+      // =====================================================================
+      // PHASE 2: SCRAPBOOK PAGE NAVIGATION & INTERACTIONS
+      // =====================================================================
+      let revealTimers = [];
+      function runMainArtReveal() {
+        revealTimers.forEach(clearTimeout);
+        revealTimers = [];
+        const wrap = $('mainArtWrapper');
+        if (!wrap) return;
+        wrap.classList.remove('step-sketch', 'step-color');
+        if (reducedMotion) {
+          wrap.classList.add('step-color');
+          return;
+        }
+        revealTimers.push(setTimeout(() => wrap.classList.add('step-sketch'), 320));
+        revealTimers.push(setTimeout(() => wrap.classList.add('step-color'), 1250));
+      }
+
+      function showScrapPage(idx) {
+        const target = Math.max(0, Math.min(state.totalPages - 1, idx));
+        state.currentPage = target;
+        for (let i = 0; i < state.totalPages; i++) {
+          $(`scrapPage-${i}`)?.classList.toggle('active', i === target);
+        }
+        if ($('pageIndicatorTxt')) $('pageIndicatorTxt').textContent = `Page ${target + 1} / ${state.totalPages}`;
+        if ($('prevPageBtn')) $('prevPageBtn').disabled = target === 0;
+        if ($('nextPageBtn')) $('nextPageBtn').disabled = target === state.totalPages - 1;
+        playTone(440 + target * 36, 0.14, 0.03, 'triangle', 0);
+        if (target === 4) runMainArtReveal();
+        pageTop();
+      }
+
+      $('scrapbookCoverBtn')?.addEventListener('click', (e) => {
+        saveFlag('scrapbook-opened-phase2');
+        e.currentTarget.classList.add('opening');
+        spawnPaperStars(e.currentTarget);
+        playTone(523.25, 0.25, 0.035, 'triangle', 0);
+        setTimeout(() => {
+          if(currentStage!=='memoryBoxSection') return;
+          switchStage('scrapbookBook');
+          showScrapPage(0);
+        }, reducedMotion ? 60 : 420);
+      });
+
+      $('prevPageBtn')?.addEventListener('click', () => showScrapPage(state.currentPage - 1));
+      $('nextPageBtn')?.addEventListener('click', () => showScrapPage(state.currentPage + 1));
+
+      // Page 2: Little Jagriti's Teddy Doodle
+      $('jagritiTeddyDoodleBtn')?.addEventListener('click', (e) => {
+        saveFlag('p2-jagriti-teddy');
+        const btn = e.currentTarget;
+        btn.classList.remove('wiggle-anim');
+        void btn.offsetWidth;
+        btn.classList.add('wiggle-anim');
+        playTone(587.33, 0.2, 0.04, 'sine', 0);
+        openNoteModal('🧸', "Official Guardian", "“Official guardian of little Jagriti's childhood memories. 🐾”");
+      });
+
+      // Page 3: Little Devanshu's Paper Airplane
+      $('devanshuPlaneBtn')?.addEventListener('click', (e) => {
+        saveFlag('p2-devanshu-plane');
+        const btn = e.currentTarget;
+        btn.classList.remove('fly-across-anim');
+        void btn.offsetWidth;
+        btn.classList.add('fly-across-anim');
+        playTone(659.25, 0.22, 0.04, 'triangle', 0);
+        openNoteModal('✈️', 'Paper Airplane', '“Destination: Somewhere in the future. ✈️”');
+      });
+
+      // Page 4: Connecting Paths Pencil Interaction
+      function connectWorlds() {
+        saveFlag('p2-paths-connected');
+        $('pathConnect')?.classList.add('drawn');
+        playTone(784, 0.28, 0.04, 'sine', 0);
+        showToast('Our two little paths just met in the garden! ✨');
+        setTimeout(() => {if(currentStage==='scrapbookBook'&&state.currentPage===3) showScrapPage(4);}, reducedMotion ? 180 : 1200);
+      }
+      $('connectPencilBtn')?.addEventListener('click', connectWorlds);
+      $('autoConnectBtn')?.addEventListener('click', connectWorlds);
+
+      // Page 5: Replay, Enlarge Zoom & 3 Hidden Illustration Notes
+      $('revealArtBtn')?.addEventListener('click', runMainArtReveal);
+      $('zoomArtBtn')?.addEventListener('click', () => $('zoomModal')?.classList.add('open'));
+      $('mainArtImg')?.addEventListener('click', () => $('zoomModal')?.classList.add('open'));
+      $('closeZoomModalBtn')?.addEventListener('click', () => $('zoomModal')?.classList.remove('open'));
+      $('zoomModal')?.addEventListener('click', (e) => { if (e.target.id === 'zoomModal') $('zoomModal')?.classList.remove('open'); });
+
+      const ART_NOTES = {
+        teddy: { icon: '🧸', title: 'The Pink Teddy', text: '“Somewhere in this imagined childhood, even the teddy got to be part of our little adventure. 🧸”' },
+        bench: { icon: '🪑', title: 'The Wooden Bench', text: '“A little bench in a memory that never happened, but one I wanted to draw anyway. ♡”' },
+        butterfly: { icon: '🦋', title: 'The Butterfly', text: '“Two different beginnings can still lead to beautiful memories. 🦋”' }
+      };
+      document.querySelectorAll('[data-art-note]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const info = ART_NOTES[btn.dataset.artNote];
+          if (!info) return;
+          saveFlag(`p2-art-${btn.dataset.artNote}`);
+          openNoteModal(info.icon, info.title, info.text);
+        });
+      });
+
+      // Transition to Page 6 Playground Preview
+      $('toPlaygroundPreviewBtn')?.addEventListener('click', () => {
+        saveFlag('p2-playground-preview');
+        showScrapPage(5);
+      });
+
+      // =====================================================================
+      // PHASE 3: A LITTLE IMAGINARY CHILDHOOD (PLAYGROUND)
+      // =====================================================================
+      const pgState = {
+        stickers: new Set(),
+        hopNext: 1,
+        bfFound: new Set(),
+        planeFolded: false,
+        iceScoops: [],
+        iceToppings: new Set(),
+        drawColor: '#E06D8B',
+        strokes: []
+      };
+
+      const oldFlags=readObject(EGG_KEY);
+      for(const key of ['chalk','plane','butterfly','icecream']) if(oldFlags['p3-'+key]){
+        pgState.stickers.add(key);$('st-'+key)?.classList.add('earned');
+      }
+      function earnSticker(key, icon, title, slotId) {
+        if (pgState.stickers.has(key)) return;
+        pgState.stickers.add(key);
+        saveFlag(`p3-${key}`);
+        try { window.MemoryBox?.saveCollectible?.(17, icon, title); } catch (_) {}
+        $(slotId)?.classList.add('earned');
+        playTone(784, 0.24, 0.04, 'sine', 0);
+      }
+
+      $('enterPlaygroundBtn')?.addEventListener('click', () => {
+        playTone(587.33,0.26,0.04,'triangle',0);showPlayArea('play');
+      });
+      document.querySelectorAll('.pg-tab-btn').forEach(btn=>btn.addEventListener('click',()=>showPlayArea(btn.dataset.pgArea)));
+
+      // Swing Surprise
+      $('pgSwingBtn')?.addEventListener('click', () => {
+        saveFlag('p3-swing');
+        playTone(523.25, 0.2, 0.035, 'sine', 0);
+        openNoteModal('🌳', 'The Wooden Swing', "“Growing older doesn't mean you have to stop enjoying the little things that once made you happy.”");
+      });
+
+      // Mini-Game 1: Hopscotch (1 -> 8)
+      const hopGrid = $('hopscotchGrid');
+      function buildHopscotch() {
+        if (!hopGrid) return;
+        pgState.hopNext = 1;
+        if ($('hopNextTxt')) $('hopNextTxt').textContent = '1';
+        hopGrid.innerHTML = '';
+        for (let n = 1; n <= 8; n++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'hop-sq';
+          b.textContent = String(n);
+          b.addEventListener('click', () => {
+            if (n === pgState.hopNext) {
+              b.classList.add('lit');
+              playTone(400 + n * 48, 0.14, 0.04, 'triangle', 0);
+              pgState.hopNext += 1;
+              if ($('hopNextTxt')) $('hopNextTxt').textContent = pgState.hopNext <= 8 ? String(pgState.hopNext) : 'Done!';
+              if (pgState.hopNext > 8) {
+                earnSticker('chalk', '🖍️', 'Colorful Chalk', 'st-chalk');
+                openNoteModal('✨', 'Hopscotch Complete!', '“Eight little hops, one little childhood adventure! ✨️”',()=>{if(currentStage==='playgroundSection'&&currentArea==='play')showPlayArea('garden');});
+              }
+            } else {
+              b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
+            }
+          });
+          hopGrid.appendChild(b);
+        }
+      }
+      buildHopscotch();
+      $('hopResetBtn')?.addEventListener('click', buildHopscotch);
+
+      // Mini-Game 2: Paper Airplane
+      $('foldPlaneBtn')?.addEventListener('click', () => {
+        pgState.planeFolded = true;
+        if ($('pgPlaneSprite')) $('pgPlaneSprite').textContent = '✈️';
+        playTone(480, 0.12, 0.03, 'triangle', 0);
+        showToast('Paper folded into a little airplane! ✈️');
+      });
+      $('launchPlaneBtn')?.addEventListener('click', () => {
+        const sp = $('pgPlaneSprite');
+        if (sp) {
+          sp.textContent = '✈️';
+          sp.classList.remove('launched'); void sp.offsetWidth; sp.classList.add('launched');
+        }
+        playTone(620, 0.25, 0.04, 'sine', 0);
+        earnSticker('plane', '✈️', 'Little Paper Airplane', 'st-plane');
+        setTimeout(() => openNoteModal('✈️', 'Folded Note', '“Some journeys begin with the smallest little things. ✈️”'), reducedMotion ? 80 : 650);
+      });
+
+      // Mini-Game 3: Butterfly Garden
+      document.querySelectorAll('.bf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.bf;
+          btn.classList.add('found');
+          pgState.bfFound.add(id);
+          if ($('bfCountTxt')) $('bfCountTxt').textContent = String(pgState.bfFound.size);
+          playTone(540 + pgState.bfFound.size * 55, 0.16, 0.04, 'sine', 0);
+          if (pgState.bfFound.size >= 5) {
+            earnSticker('butterfly', '🦋', 'Childhood Butterfly', 'st-butterfly');
+            openNoteModal('🦋', 'Five Little Butterflies!', '“Five little butterflies and five little reasons to keep discovering the magic around you. 🦋”',()=>{if(currentStage==='playgroundSection'&&currentArea==='garden')showPlayArea('craft');});
+          }
+        });
+      });
+
+      // Hidden Tree Note & Toy Camera (Phase 4 Preview)
+      $('treeNoteBtn')?.addEventListener('click', () => {
+        saveFlag('p3-tree-note');
+        openNoteModal(
+          '🌼',
+          'Hidden Tree Note',
+          "Dear little Jagriti,\n\nI hope that no matter how many birthdays pass, you always keep a little space in your life for curiosity, laughter, creativity and all those things that make you happy.\n\nGrowing up is an adventure, not a reason to leave every little joy behind. 🌼"
+        );
+      });
+      $('toyCameraBtn')?.addEventListener('click', () => {
+        saveFlag('p3-toy-camera');
+        playTone(720, 0.12, 0.04, 'triangle', 0);
+        $('cameraPreviewLabel')?.classList.remove('hidden');
+        $('cameraModal')?.classList.add('open');
+      });
+
+      // =====================================================================
+      // PHASE 4: CAMERA, MAILBOX, 3 HEARTBEATS, CAPSULE, CERTIFICATE & CORNER
+      // =====================================================================
+      $('reopenCameraBtn')?.addEventListener('click', () => $('cameraModal')?.classList.add('open'));
+      $('closeCameraModalBtn')?.addEventListener('click', () => $('cameraModal')?.classList.remove('open'));
+      $('cameraModal')?.addEventListener('click', (e) => { if (e.target.id === 'cameraModal') $('cameraModal')?.classList.remove('open'); });
+
+      $('shutterBtn')?.addEventListener('click', () => {
+        saveFlag('p4-childhood-camera');
+        playTone(880, 0.06, 0.04, 'square', 0);
+        playTone(520, 0.08, 0.03, 'triangle', 0.06);
+        $('polaroidResult')?.classList.remove('hidden');
+        showToast('Imagined memory captured! 📸');
+        exportPhoto(false);
+      });
+
+      function exportPhoto(download=true){
+        const c = document.createElement('canvas');
+        c.width = 760; c.height = 940;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFDF8'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#D9C5A8'; ctx.lineWidth = 8; ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
+        const img = new Image();
+        img.onload = () => {
+          const pad = 44; const iw = c.width - pad * 2;
+          const ih = Math.round((img.height / Math.max(1, img.width)) * iw);
+          ctx.drawImage(img, pad, pad, iw, Math.min(ih, 680));
+          ctx.fillStyle = '#433228'; ctx.textAlign = 'center';
+          ctx.font = 'bold 34px Georgia, serif'; ctx.fillText('A Memory We Never Had', c.width / 2, 796);
+          ctx.font = '22px Georgia, serif'; ctx.fillStyle = '#755B4B';
+          ctx.fillText('An imagined childhood afternoon.  •  19.12.2026 — Chapter XVII', c.width / 2, 842);
+          ctx.font = '28px serif'; ctx.fillText('🧸  🦋', c.width / 2, 892);
+          try{
+            // Keep a compact image in the cross-page Memory Box, retain original full-size PNG for download.
+            const thumb=document.createElement('canvas');thumb.width=380;thumb.height=470;
+            thumb.getContext('2d').drawImage(c,0,0,380,470);
+            rememberTreasure('p4-childhood-camera','📸','Childhood Polaroid',{dataUrl:thumb.toDataURL('image/png')});
+            if(download)downloadSketchDataUrl(c.toDataURL('image/png'),'a-memory-we-never-had.png');
+          }catch(_){if(download)showToast('Could not export photo.');}
+        };
+        img.onerror = () => {if(download)showToast('Could not load ./36534.png for export.');};
+        img.src = './36534.png';
+      }
+      $('downloadPhotoBtn')?.addEventListener('click',()=>exportPhoto(true));
+
+      $('foldedCornerBtn')?.addEventListener('click', () => {
+        saveFlag('p4-folded-corner');
+        openNoteModal('🦋', 'Hidden Note', "“We can't go back and add ourselves to the memories we missed.\n\nBut we can make new ones worth keeping. ♡”");
+      });
+
+      // Secret Childhood Mailbox Postcard
+      let p4PostFlipped = false;
+      function openMailbox() {
+        saveFlag('p4-secret-mailbox');
+        p4PostFlipped = false;
+        $('p4PostcardFront')?.classList.remove('hidden');
+        $('p4PostcardBack')?.classList.add('hidden');
+        $('mailboxModal')?.classList.add('open');
+        exportPostcard(false);
+      }
+      $('mailboxBtn')?.addEventListener('click', openMailbox);
+      $('reopenMailboxBtn')?.addEventListener('click', openMailbox);
+      $('closeMailboxModalBtn')?.addEventListener('click', () => $('mailboxModal')?.classList.remove('open'));
+      $('mailboxModal')?.addEventListener('click', (e) => { if (e.target.id === 'mailboxModal') $('mailboxModal')?.classList.remove('open'); });
+      $('flipP4PostcardBtn')?.addEventListener('click', () => {
+        p4PostFlipped = !p4PostFlipped;
+        $('p4PostcardFront')?.classList.toggle('hidden', p4PostFlipped);
+        $('p4PostcardBack')?.classList.toggle('hidden', !p4PostFlipped);
+      });
+      function exportPostcard(download=true) {
+        try {
+        const c = document.createElement('canvas'); c.width = 720; c.height = 440;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFDF8'; ctx.fillRect(0, 0, 720, 440);
+        ctx.strokeStyle = '#C8A17D'; ctx.lineWidth = 6; ctx.strokeRect(16, 16, 688, 408);
+        ctx.fillStyle = '#433228'; ctx.font = 'bold 26px Georgia, serif';
+        ctx.fillText('From an afternoon that never happened...', 48, 86);
+        ctx.font = '19px Georgia, serif'; ctx.fillText('Dear Jagriti,', 48, 146);
+        ctx.fillText('There are so many little stories from your childhood', 48, 190);
+        ctx.fillText('that I never got to witness. Carry the happiest pieces', 48, 224);
+        ctx.fillText('with you into the years ahead. 🧸🦋', 48, 258);
+        ctx.fillText('— Devanshu ♡', 48, 336);
+        const dataUrl=c.toDataURL('image/png');
+        rememberTreasure('p4-secret-mailbox','📮','Childhood Postcard',{dataUrl});
+        if(download)downloadSketchDataUrl(dataUrl,'little-jagriti-postcard.png');
+        }catch(_){if(download)showToast('Could not export postcard.');}
+      }
+      $('downloadP4PostcardBtn')?.addEventListener('click',()=>exportPostcard(true));
+
+      // Three-Heartbeat Surprise (Non-overlapping, exactly 3 gentle pulses)
+      let p4HbBusy = false;
+      $('paperHeartBtn')?.addEventListener('click', () => {
+        if (p4HbBusy) return;
+        p4HbBusy = true;
+        saveFlag('p4-three-heartbeats');
+        const dim = $('p4HeartbeatDim');
+        dim?.classList.add('active');
+        [0, 820, 1640].forEach((ms) => {
+          setTimeout(() => {
+            if (!reducedMotion) dim?.classList.add('pulse');
+            playTone(76, 0.14, 0.08, 'sine', 0);
+            playTone(90, 0.16, 0.06, 'sine', 0.16);
+            setTimeout(() => dim?.classList.remove('pulse'), 320);
+          }, ms);
+        });
+        setTimeout(() => {
+          dim?.classList.remove('active', 'pulse');
+          p4HbBusy = false;
+          openNoteModal('💖', 'Three Gentle Heartbeats', '“We may not have shared our childhoods, but there are still so many beautiful memories waiting to be made. 💖”');
+        }, 2500);
+      });
+
+      // Phase 5: Sunset, Final Envelope, Birthday Letter, 5-Tap Signature, Final Page, Goodbye & Teaser
+      function openPhase5Letter() {
+        saveFlag('p5-final-envelope');
+        playTone(587.33,0.24,0.04,'triangle',0);
+        showFinalCard('mainLetterCard');
+      }
+      $('previewEnvelopeBtn')?.addEventListener('click',()=>{ $('finalEnvelopeBox')?.classList.add('glow'); showFinalCard('sunsetCard'); });
+      $('openFinalLetterBtn')?.addEventListener('click',openPhase5Letter);
+
+      let p5SigTaps=0;
+      function revealMissingChildhoodPage(){
+        saveFlag('p5-missing-childhood-page');
+        try{window.MemoryBox?.saveCollectible?.(17,'⭐','The Missing Childhood Page');}catch(_){}
+        playTone(784,0.28,0.04,'sine',0);showFinalCard('missingPageCard');
+      }
+      $('p5SigBtn')?.addEventListener('click',()=>{if(++p5SigTaps>=5){p5SigTaps=0;revealMissingChildhoodPage();}});
+      $('accessibleMissingPageBtn')?.addEventListener('click',revealMissingChildhoodPage);
+      $('closeMissingPageBtn')?.addEventListener('click',()=>showFinalCard('mainLetterCard'));
+      $('toFinalScrapPageBtn')?.addEventListener('click',()=>showFinalCard('finalScrapPageCard'));
+      $('toGoodbyeBtn')?.addEventListener('click',()=>showFinalCard('goodbyeCard'));
+      $('toCompletionBtn')?.addEventListener('click',()=>{saveFlag('p5-chapter-complete');playTone(659.25,0.3,0.04,'sine',0);showFinalCard('completionCard');});
+      $('reopenLetterBtn')?.addEventListener('click',()=>showFinalCard('mainLetterCard'));
+      $('revisitPgBtn')?.addEventListener('click',()=>showPlayArea(currentArea));
+      $('reopenSouvenirsBtn')?.addEventListener('click', openCertModal);
+      $('openTomorrowTeaserBtn')?.addEventListener('click', () => {
+        saveFlag('p5-tomorrow-teaser');
+        playTone(740, 0.25, 0.04, 'sine', 0);
+        $('tomorrowTeaserText')?.classList.remove('hidden');
+      });
+      $('completionCountdownLink')?.addEventListener('click', (e) => {
+        if (window.__isDay17Preview) {
+          e.preventDefault();
+          showToast('Returns to the 18 Chapters countdown on your site.');
+        }
+      });
+
+      // Pink Teddy's Picnic
+      $('pgTeddyPicnicBtn')?.addEventListener('click', () => {
+        playTone(520, 0.16, 0.04, 'sine', 0);
+        if ($('pgTeddyReply')) $('pgTeddyReply').textContent = "“Excuse me! I've been waiting for my picnic all afternoon! 🧸”";
+      });
+      $('pgGiveCookieBtn')?.addEventListener('click', () => {
+        playTone(680, 0.18, 0.04, 'sine', 0);
+        if ($('pgTeddyReply')) $('pgTeddyReply').textContent = '“Best picnic ever! ♡”';
+        saveFlag('p3-teddy-picnic');
+      });
+
+      // Mini-Game 4: Vintage Ice Cream Cart — build real, layered illustrated ice cream.
+      const iceCanvas=$('iceCreamCanvas');
+      const flavors={
+        strawberry:{name:'Strawberry',light:'#fbd4dc',mid:'#ed9bb2',dark:'#ce718f'},
+        vanilla:{name:'Vanilla',light:'#fff8d9',mid:'#f3de9f',dark:'#d9b66c'},
+        chocolate:{name:'Chocolate',light:'#d9b28f',mid:'#a66d4d',dark:'#6d432e'}
+      };
+      const toppingNames={sprinkles:'Sprinkles',cherry:'Cherry',wafer:'Wafer'};
+      const orders=[
+        {scoops:['vanilla','strawberry'],tops:['sprinkles','cherry']},
+        {scoops:['chocolate','vanilla'],tops:['wafer']},
+        {scoops:['strawberry','chocolate','vanilla'],tops:['cherry','wafer']},
+        {scoops:['vanilla','chocolate','strawberry'],tops:['sprinkles','wafer']}
+      ];
+      let iceOrderIndex=0, iceServed=false;
+      function setIceStatus(msg){$('iceGameStatus').textContent=msg;}
+      function showIceOrder(){
+        const o=orders[iceOrderIndex];
+        $('iceOrderText').textContent=o.scoops.map(k=>flavors[k].name).join(' → ')+' + '+o.tops.map(k=>toppingNames[k]).join(' & ');
+      }
+      function renderIceCreamPreview(){
+        const x=iceCanvas?.getContext('2d');if(!x)return;
+        const w=iceCanvas.width,h=iceCanvas.height;
+        x.clearRect(0,0,w,h);
+        // Warm paper background, counter and soft shadow.
+        const bg=x.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#fff6e6');bg.addColorStop(1,'#f3ced0');x.fillStyle=bg;x.fillRect(0,0,w,h);
+        x.strokeStyle='#d9b0a1';x.lineWidth=1;
+        for(let i=0;i<15;i++){x.beginPath();x.moveTo(0,20+i*22);x.lineTo(w,20+i*22);x.globalAlpha=.16;x.stroke();}x.globalAlpha=1;
+        x.fillStyle='#e7ba9b';x.fillRect(0,323,w,27);
+        x.fillStyle='rgba(101,65,43,.18)';x.beginPath();x.ellipse(180,324,62,10,0,0,Math.PI*2);x.fill();
+        // Wafer cone and clip its crosshatch to the cone outline.
+        x.beginPath();x.moveTo(121,212);x.quadraticCurveTo(180,201,239,212);x.lineTo(188,321);x.quadraticCurveTo(180,333,172,321);x.closePath();
+        const cone=x.createLinearGradient(121,212,239,275);cone.addColorStop(0,'#f9db9a');cone.addColorStop(.55,'#dca75e');cone.addColorStop(1,'#b67c42');
+        x.fillStyle=cone;x.fill();x.save();x.clip();x.lineWidth=2;x.strokeStyle='#a66b3c88';
+        for(let i=-100;i<400;i+=15){x.beginPath();x.moveTo(i,205);x.lineTo(i+120,330);x.stroke();x.beginPath();x.moveTo(i,205);x.lineTo(i-120,330);x.stroke();}
+        x.restore();x.beginPath();x.moveTo(121,212);x.quadraticCurveTo(180,201,239,212);x.lineTo(188,321);x.quadraticCurveTo(180,333,172,321);x.closePath();x.strokeStyle='#986238';x.lineWidth=2;x.stroke();
+        x.beginPath();x.ellipse(180,212,59,12,0,0,Math.PI*2);x.fillStyle='#ad743e';x.fill();x.stroke();
+        // The scoop layers stack with softly rounded, slightly irregular edges.
+        pgState.iceScoops.forEach((key,i)=>{
+          const f=flavors[key], cy=185-i*55, rx=59-i*4, ry=41;
+          x.beginPath();x.moveTo(180-rx,cy+12);
+          x.bezierCurveTo(180-rx-9,cy-32,180-34,cy-ry-8,180,cy-ry);
+          x.bezierCurveTo(180+34,cy-ry-8,180+rx+9,cy-32,180+rx,cy+12);
+          x.quadraticCurveTo(180+rx+8,cy+28,180+rx-12,cy+28);
+          x.quadraticCurveTo(180+rx-21,cy+39,180+13,cy+31);
+          x.quadraticCurveTo(180-2,cy+43,180-18,cy+32);
+          x.quadraticCurveTo(180-rx+15,cy+40,180-rx,cy+12);x.closePath();
+          const grad=x.createRadialGradient(160,cy-22,3,181,cy,rx+14);grad.addColorStop(0,f.light);grad.addColorStop(.58,f.mid);grad.addColorStop(1,f.dark);
+          x.fillStyle=grad;x.fill();x.strokeStyle=f.dark;x.lineWidth=2;x.stroke();
+          x.strokeStyle=f.light;x.lineWidth=2;x.beginPath();x.arc(165,cy-7,20,3.7,5.1);x.stroke();
+          x.fillStyle=f.dark;x.globalAlpha=.25;
+          for(let k=0;k<12;k++){const a=(k*2.4+i)*1.17;const rad=14+(k%4)*6;x.beginPath();x.arc(180+Math.cos(a)*rad,cy+Math.sin(a)*rad*.6,1.4,0,Math.PI*2);x.fill();}
+          x.globalAlpha=1;
+        });
+        if(pgState.iceScoops.length){
+          const cy=185-(pgState.iceScoops.length-1)*55;
+          if(pgState.iceToppings.has('wafer')){
+            x.save();x.translate(220,cy-23);x.rotate(.37);x.fillStyle='#e2af67';x.strokeStyle='#986238';x.lineWidth=2;x.fillRect(-10,-56,20,61);x.strokeRect(-10,-56,20,61);x.strokeStyle='#b77e47';x.lineWidth=1.6;
+            for(let j=-50;j<4;j+=9){x.beginPath();x.moveTo(-10,j);x.lineTo(10,j+9);x.stroke();x.beginPath();x.moveTo(10,j);x.lineTo(-10,j+9);x.stroke();}x.restore();
+          }
+          if(pgState.iceToppings.has('sprinkles')){
+            const colors=['#e76f9d','#82a9d5','#f8cf56','#78ac89','#bb83c8'];
+            for(let j=0;j<31;j++){const a=j*2.39996,rad=11+(j%5)*8,px=180+Math.cos(a)*rad,py=cy-8+Math.sin(a)*rad*.52;x.save();x.translate(px,py);x.rotate(j*1.4);x.strokeStyle=colors[j%colors.length];x.lineWidth=3.8;x.lineCap='round';x.beginPath();x.moveTo(-4,0);x.lineTo(4,0);x.stroke();x.restore();}
+          }
+          if(pgState.iceToppings.has('cherry')){
+            const y=cy-43;x.strokeStyle='#66804c';x.lineWidth=3;x.beginPath();x.moveTo(180,y-4);x.quadraticCurveTo(179,y-25,194,y-27);x.stroke();
+            const g=x.createRadialGradient(176,y-4,1,180,y,14);g.addColorStop(0,'#ffb1ae');g.addColorStop(.45,'#e65b66');g.addColorStop(1,'#a72f4a');x.fillStyle=g;x.beginPath();x.arc(180,y,13,0,Math.PI*2);x.fill();x.strokeStyle='#a72f4a';x.lineWidth=1.3;x.stroke();
+          }
+        }
+        iceCanvas.setAttribute('aria-label',pgState.iceScoops.length?pgState.iceScoops.map(k=>flavors[k].name).join(', ')+' ice cream with '+[...pgState.iceToppings].map(k=>toppingNames[k]).join(', '):'Empty waffle cone');
+        document.querySelectorAll('[data-topping]').forEach(b=>{b.setAttribute('aria-pressed',String(pgState.iceToppings.has(b.dataset.topping)));b.disabled=!pgState.iceScoops.length;});
+        $('iceUndoBtn').disabled=!pgState.iceScoops.length||iceServed;
+        $('serveIceCreamBtn').disabled=!pgState.iceScoops.length||iceServed;
+      }
+      function resetIce(next=false){
+        if(next)iceOrderIndex=(iceOrderIndex+1)%orders.length;
+        iceServed=false;pgState.iceScoops=[];pgState.iceToppings.clear();showIceOrder();setIceStatus('Choose your first scoop.');renderIceCreamPreview();
+      }
+      document.querySelectorAll('[data-flavor]').forEach(b=>b.addEventListener('click',()=>{
+        if(iceServed){resetIce(true);}
+        if(pgState.iceScoops.length>=3){setIceStatus('Three scoops maximum! Undo a scoop to change your recipe.');return;}
+        pgState.iceScoops.push(b.dataset.flavor);playTone(590+pgState.iceScoops.length*55,.16,.035,'triangle',0);setIceStatus(pgState.iceScoops.length+' scoop(s) added. Choose toppings or another scoop.');renderIceCreamPreview();
+      }));
+      document.querySelectorAll('[data-topping]').forEach(b=>b.addEventListener('click',()=>{
+        if(!pgState.iceScoops.length||iceServed)return;
+        const k=b.dataset.topping;if(pgState.iceToppings.has(k))pgState.iceToppings.delete(k);else pgState.iceToppings.add(k);renderIceCreamPreview();
+      }));
+      $('iceUndoBtn')?.addEventListener('click',()=>{if(iceServed)return;pgState.iceScoops.pop();if(!pgState.iceScoops.length)pgState.iceToppings.clear();setIceStatus('Scoop removed.');renderIceCreamPreview();});
+      $('iceResetBtn')?.addEventListener('click',()=>resetIce());
+      $('iceNewOrderBtn')?.addEventListener('click',()=>resetIce(true));
+      $('serveIceCreamBtn')?.addEventListener('click',()=>{
+        if(iceServed)return;
+        const o=orders[iceOrderIndex],scoops=pgState.iceScoops,tops=pgState.iceToppings;
+        if(scoops.length!==o.scoops.length||scoops.some((v,i)=>v!==o.scoops[i])){
+          setIceStatus('Almost! Check the number and order of the scoops.');return;
+        }
+        if(tops.size!==o.tops.length||o.tops.some(v=>!tops.has(v))){setIceStatus('The scoops are perfect! Check the toppings.');return;}
+        iceServed=true;renderIceCreamPreview();
+        earnSticker('icecream','🍦','Little Ice Cream','st-icecream');
+        let saved=false;
+        try{saved=rememberTreasure('icecream-creation-'+iceOrderIndex,'🍦','Jagriti’s Ice Cream', {description:o.scoops.map(k=>flavors[k].name).join(' + '),dataUrl:iceCanvas.toDataURL('image/png')});}catch(_){}
+        setIceStatus(saved?'Perfect order! Your creation is saved in the Memory Box.':'Perfect order! Your sticker is earned; image storage is unavailable.');
+        openNoteModal('🍦','Ice Cream Cart','“One little ice cream for one very special playground visitor. 🍦”',()=>{if(currentStage==='playgroundSection'&&currentArea==='picnic')switchStage('day17Pocket');});
+      });
+      resetIce();
+
+      // Little Wooden Drawing Board (6 colors + Undo + Clear + PNG)
+      const pgCanvas = $('pgDrawingCanvas');
+      const pgCtx = pgCanvas ? pgCanvas.getContext('2d') : null;
+      let pgDrawing = false;
+      let curStroke = null;
+
+      function sizePgCanvas() {
+        if (!pgCanvas || !pgCtx) return;
+        const rect = pgCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        pgCanvas.width = Math.round(rect.width * dpr);
+        pgCanvas.height = Math.round(rect.height * dpr);
+        pgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pgCtx.lineCap = 'round';
+        pgCtx.lineJoin = 'round';
+        pgCtx.lineWidth = 4.2;
+        redrawPgStrokes();
+      }
+      function redrawPgStrokes() {
+        if (!pgCtx || !pgCanvas) return;
+        pgCtx.clearRect(0, 0, pgCanvas.width, pgCanvas.height);
+        pgState.strokes.forEach((s) => {
+          if (!s.pts.length) return;
+          pgCtx.strokeStyle = s.color;
+          pgCtx.beginPath();
+          pgCtx.moveTo(s.pts[0].x, s.pts[0].y);
+          if(s.pts.length===1)pgCtx.lineTo(s.pts[0].x+.1,s.pts[0].y+.1);
+          else for (let i = 1; i < s.pts.length; i++) pgCtx.lineTo(s.pts[i].x, s.pts[i].y);
+          pgCtx.stroke();
+        });
+      }
+      function pgPoint(e) {
+        const rect = pgCanvas.getBoundingClientRect();
+        const t = e.touches && e.touches[0];
+        return { x: (t ? t.clientX : e.clientX) - rect.left, y: (t ? t.clientY : e.clientY) - rect.top };
+      }
+      if (pgCanvas) {
+        pgCanvas.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          pgDrawing = true;
+          curStroke = { color: pgState.drawColor, pts: [pgPoint(e)] };
+          pgState.strokes.push(curStroke);redrawPgStrokes();
+          try{pgCanvas.setPointerCapture(e.pointerId);}catch(_){}
+        });
+        pgCanvas.addEventListener('pointermove', (e) => {
+          if (!pgDrawing || !curStroke || !pgCtx) return;
+          e.preventDefault();
+          const p = pgPoint(e);
+          curStroke.pts.push(p);
+          redrawPgStrokes();
+        });
+        window.addEventListener('pointerup', () => { pgDrawing = false; curStroke = null; });
+        pgCanvas.addEventListener('pointercancel',()=>{pgDrawing=false;curStroke=null;});
+        window.addEventListener('resize', () => { if ($('pg-area-craft')?.classList.contains('active')) sizePgCanvas(); });
+      }
+      document.querySelectorAll('.pg-cr').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pgState.drawColor = btn.dataset.pgColor || '#E06D8B';
+          document.querySelectorAll('.pg-cr').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      $('pgUndoBtn')?.addEventListener('click', () => { pgState.strokes.pop(); redrawPgStrokes(); });
+      $('pgClearBtn')?.addEventListener('click', () => { pgState.strokes = []; redrawPgStrokes(); });
+      $('pgDownloadBtn')?.addEventListener('click', () => {
+        if (!pgCanvas) return;
+        try {
+          const a = document.createElement('a');
+          a.href = pgCanvas.toDataURL('image/png');
+          a.download = 'jagriti-playground-doodle.png';
+          document.body.appendChild(a); a.click(); a.remove();
+        } catch (_) {}
+      });
+
+      // =====================================================================
+      // BUG FIX 1: CERTIFICATE OF LITTLE ADVENTURES MODAL & PNG EXPORT
+      // =====================================================================
+      function openCertModal() {
+        saveFlag('p4-certificate-opened');
+        $('certModal')?.classList.add('open');
+        exportCertificate(false);
+        playTone(659.25, 0.18, 0.035, 'triangle', 0);
+      }
+      function closeCertModal() {
+        $('certModal')?.classList.remove('open');
+      }
+      $('reopenCertBtn')?.addEventListener('click', openCertModal);
+      $('closeCertModalBtn')?.addEventListener('click', closeCertModal);
+      $('certModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'certModal') closeCertModal();
+      });
+
+      function exportCertificate(download=true) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 900;
+          c.height = 640;
+          const x = c.getContext('2d');
+          // Warm ivory parchment background
+          x.fillStyle = '#FFFDF8';
+          x.fillRect(0, 0, c.width, c.height);
+          // Soft pastel outer border & dashed brass inner frame
+          x.strokeStyle = '#C8A17D';
+          x.lineWidth = 10;
+          x.strokeRect(20, 20, c.width - 40, c.height - 40);
+          x.setLineDash([12, 8]);
+          x.strokeStyle = '#D4A64E';
+          x.lineWidth = 4;
+          x.strokeRect(38, 38, c.width - 76, c.height - 76);
+          x.setLineDash([]);
+          // Decorative emojis
+          x.textAlign = 'center';
+          x.font = '38px serif';
+          x.fillText('⭐  🧸  🦋  ✈️', c.width / 2, 108);
+          // Title & Recipient
+          x.fillStyle = '#433228';
+          x.font = 'bold 34px Georgia, serif';
+          x.fillText('CERTIFICATE OF LITTLE ADVENTURES', c.width / 2, 178);
+          x.font = '20px sans-serif';
+          x.fillStyle = '#755B4B';
+          x.fillText('Presented to:', c.width / 2, 232);
+          x.font = 'italic bold 54px Georgia, serif';
+          x.fillStyle = '#C47A88';
+          x.fillText('MISS JAGRITI', c.width / 2, 304);
+          // Body copy & achievements
+          x.fillStyle = '#433228';
+          x.font = '21px Georgia, serif';
+          x.fillText('For successfully exploring a little imaginary childhood filled with', c.width / 2, 366);
+          x.fillText('butterflies, crayons, paper airplanes, teddy bears and little discoveries.', c.width / 2, 398);
+          x.fillStyle = '#6B4A34';
+          x.font = 'bold 20px sans-serif';
+          x.fillText('Official Butterfly Explorer  •  Certified Crayon Artist', c.width / 2, 456);
+          x.fillText('Honorary Paper-Airplane Pilot  •  Distinguished Teddy Bear Picnic Guest', c.width / 2, 488);
+          // Footer date & signature
+          x.fillStyle = '#755B4B';
+          x.font = '19px Georgia, serif';
+          x.fillText('19 December 2026  •  Chapter XVII — A Memory We Never Had', c.width / 2, 544);
+          x.fillStyle = '#433228';
+          x.font = 'italic bold 26px Georgia, serif';
+          x.fillText('Signed: Devanshu ♡', c.width / 2, 586);
+
+          const dataUrl=c.toDataURL('image/png');
+          rememberTreasure('p4-certificate-opened','📜','Certificate of Little Adventures',{dataUrl});
+          if(download){downloadSketchDataUrl(dataUrl,'jagriti-little-adventures-certificate.png');showToast('Certificate downloaded! 📜✨');}
+        } catch (_) {if(download)showToast('Could not export certificate on this browser.');}
+      }
+      $('downloadCertBtn')?.addEventListener('click',()=>exportCertificate(true));
+
+      // =====================================================================
+      // BUG FIX 2: DRAWING COLLECTION, PERSISTENCE & SAVED SKETCHES GALLERY
+      // =====================================================================
+      const SKETCHES_STORAGE_KEY = 'bday18_saved_sketches_v1';
+      let lastSavedDataBySource = { 'Crayon Box': '', 'Little Drawing Board': '' };
+      let activePreviewSketch = null;
+
+      function getSavedSketches() {
+        try {
+          const raw = localStorage.getItem(SKETCHES_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+      // Expose reusable retrieval method for the future birthday celebration page
+      window.getSavedSketches = getSavedSketches;
+
+      function isCanvasBlank(targetCanvas) {
+        if (!targetCanvas || !targetCanvas.width || !targetCanvas.height) return true;
+        try {
+          const tCtx = targetCanvas.getContext('2d');
+          const data = tCtx.getImageData(0, 0, targetCanvas.width, targetCanvas.height).data;
+          for (let i = 3; i < data.length; i += 4) {
+            if (data[i] !== 0) return false;
+          }
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function exportCanvasWithBackground(targetCanvas) {
+        const out = document.createElement('canvas');
+        out.width = targetCanvas.width;
+        out.height = targetCanvas.height;
+        const oCtx = out.getContext('2d');
+        oCtx.fillStyle = '#FFFDF8';
+        oCtx.fillRect(0, 0, out.width, out.height);
+        oCtx.drawImage(targetCanvas, 0, 0);
+        return out.toDataURL('image/png');
+      }
+
+      function downloadSketchDataUrl(dataUrl, filename) {
+        try {
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = filename || 'jagriti-sketch.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } catch (_) {
+          showToast('Download unavailable on this browser.');
+        }
+      }
+
+      function renderSavedSketchesGallery() {
+        const host = $('savedSketchesGallery');
+        if (!host) return;
+        const list = getSavedSketches();
+        if (!list.length) {
+          host.innerHTML = '<p class="font-diary" style="grid-column:1 / -1;font-size:13px;color:var(--ink-soft);margin:4px 0;">Draw in the Crayon Box or Little Drawing Board and tap 💾 Save to Memory Box!</p>';
+          return;
+        }
+        host.innerHTML = '';
+        list.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'saved-sketch-card';
+
+          const img = document.createElement('img');
+          img.src = item.dataUrl;
+          img.alt = `${item.source || 'Sketch'} #${idx + 1} made by Jagriti`;
+          img.addEventListener('click', () => {
+            activePreviewSketch = item;
+            if ($('sketchPreviewImg')) $('sketchPreviewImg').src = item.dataUrl;
+            const dStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '19 Dec 2026';
+            if ($('sketchPreviewMeta')) $('sketchPreviewMeta').textContent = `${item.source || 'Drawing'} • ${dStr} • Made by Jagriti ♡`;
+            $('sketchPreviewModal')?.classList.add('open');
+          });
+
+          const meta = document.createElement('div');
+          meta.className = 'saved-sketch-meta';
+          meta.textContent = item.source || 'Made by Jagriti';
+
+          const dlBtn = document.createElement('button');
+          dlBtn.type = 'button';
+          dlBtn.className = 'hud-pill saved-sketch-dl';
+          dlBtn.textContent = '⬇ PNG';
+          dlBtn.addEventListener('click', () => downloadSketchDataUrl(item.dataUrl, `jagriti-sketch-${idx + 1}.png`));
+
+          card.appendChild(img);
+          card.appendChild(meta);
+          card.appendChild(dlBtn);
+          host.appendChild(card);
+        });
+      }
+
+      function autosaveDrawing(){if(pgCanvas&&!isCanvasBlank(pgCanvas))saveSketchFromCanvas(pgCanvas,'Little Drawing Board',true);}
+      function saveSketchFromCanvas(targetCanvas, sourceName, quiet=false) {
+        if (!targetCanvas) return;
+        if (isCanvasBlank(targetCanvas)) {
+          showToast('Draw something first before saving! 🖍️');
+          return;
+        }
+        try {
+          const dataUrl = exportCanvasWithBackground(targetCanvas);
+          const list=getSavedSketches();
+          if(lastSavedDataBySource[sourceName]===dataUrl||list.some(x=>x.source===sourceName&&x.dataUrl===dataUrl)){
+            if(!quiet)showToast('This drawing is already saved in your Memory Box! ♡');return;
+          }
+          const entry = {
+            id: `d17_sketch_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            chapter: 17,
+            source: sourceName,
+            createdAt: new Date().toISOString(),
+            dataUrl
+          };
+          list.push(entry);
+          localStorage.setItem(SKETCHES_STORAGE_KEY, JSON.stringify(list));
+          lastSavedDataBySource[sourceName] = dataUrl;
+          window.dispatchEvent(new Event('memorychange'));
+          try {
+            if (window.MemoryBox && typeof window.MemoryBox.saveCollectible === 'function') {
+              window.MemoryBox.saveCollectible(17, '🎨', `${sourceName} Sketch`);
+            }
+          } catch (_) {}
+          renderSavedSketchesGallery();
+          playTone(740, 0.2, 0.04, 'sine', 0);
+          if(!quiet)showToast('Saved to Memory Box! 🎨💖');
+        } catch (_) {
+          showToast('Storage is full — please download your PNG to keep it safe!');
+        }
+      }
+
+      $('saveCrayonBoxBtn')?.addEventListener('click', () => saveSketchFromCanvas(canvas, 'Crayon Box'));
+      $('pgSaveDrawingBtn')?.addEventListener('click', () => saveSketchFromCanvas(pgCanvas, 'Little Drawing Board'));
+      $('closeSketchPreviewBtn')?.addEventListener('click', () => $('sketchPreviewModal')?.classList.remove('open'));
+      $('sketchPreviewModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'sketchPreviewModal') $('sketchPreviewModal')?.classList.remove('open');
+      });
+      $('sketchPreviewDownloadBtn')?.addEventListener('click', () => {
+        if (activePreviewSketch && activePreviewSketch.dataUrl) {
+          downloadSketchDataUrl(activePreviewSketch.dataUrl, `${activePreviewSketch.id || 'jagriti-sketch'}.png`);
+        }
+      });
+
+      // Hydrate existing discoveries (including versions saved before this update).
+      renderSavedSketchesGallery();syncDay17Shared();
+      window.addEventListener('load',syncDay17Shared,{once:true});
+      window.addEventListener('pagehide',()=>{if(currentStage==='playgroundSection'&&currentArea==='craft')autosaveDrawing();if($('crayonModal')?.classList.contains('open')&&!isCanvasBlank(canvas))saveSketchFromCanvas(canvas,'Crayon Box',true);});
+    })();
+  </script>
+</body>
+</html>
