@@ -2942,6 +2942,7 @@ I love you 3000, meri grwl. 🦋</p>
   </section>
 
   <audio loop preload="auto" id="gardenMusic" playsinline hidden src="./garden.mp3"></audio>
+  <audio loop id="moonMusic" preload="auto" playsinline hidden src="./msc_18-moon.mp3"></audio>
   <script>
     (() => {
       'use strict';
@@ -3147,33 +3148,88 @@ I love you 3000, meri grwl. 🦋</p>
         applyPalette();persist();
       };
 
-      // One looping recording, shared between scenes. Respect explicit mute and
-      // let a normal interaction start playback if the browser blocks autoplay.
-      const music=$('gardenMusic'),sound=$('soundBtn');
-      let waitingForTap=false;
+      // Stream both tracks so a long moon scene doesn't require decoding
+      // the whole song into a Web Audio buffer on a phone.
+      const music=$('gardenMusic'), moon=$('moonMusic'), sound=$('soundBtn');
+      let activeMusic=music, waitingForTap=false, fadeFrame=0, moonPrimed=false;
       function reflectAudio(){
         const on=state.soundOn&&!waitingForTap;
         sound.setAttribute('aria-pressed',String(on));
         sound.setAttribute('aria-label',on?'Mute music and chimes':'Play music and chimes');
       }
-      function startGarden(){
-        if(!state.soundOn||document.hidden||!music.paused)return;
+      function startTrack(){
+        if(!state.soundOn||document.hidden||!activeMusic.paused)return;
+        const requested=activeMusic;
         function needsTap(){
-          if(state.soundOn&&music.paused&&!document.hidden){waitingForTap=true;reflectAudio()}
+          if(requested===activeMusic&&state.soundOn&&activeMusic.paused&&!document.hidden){
+            waitingForTap=true;
+            reflectAudio();
+          }
         }
-        try{music.play()?.catch(needsTap)}catch{needsTap()}
+        try{requested.play()?.catch(needsTap)}catch{needsTap()}
       }
-      music.addEventListener('playing',()=>{
-        if(!state.soundOn||document.hidden){music.pause();return}
-        waitingForTap=false;reflectAudio();
+      for(const player of [music,moon]){
+        player.addEventListener('playing',()=>{
+          if(player!==activeMusic||!state.soundOn||document.hidden){player.pause();return}
+          waitingForTap=false;reflectAudio();
+        });
+        player.addEventListener('pause',()=>{
+          if(player===activeMusic&&!document.hidden&&state.soundOn&&player.paused){
+            waitingForTap=true;reflectAudio();
+          }
+        });
+      }
+      function fadeGarden(to,ms){
+        cancelAnimationFrame(fadeFrame);
+        const from=music.volume, began=performance.now();
+        function step(){
+          const k=Math.min(1,(performance.now()-began)/ms);
+          music.volume=from+(to-from)*k*k*(3-2*k);
+          if(k<1)fadeFrame=requestAnimationFrame(step);
+        }
+        step();
+      }
+      // Unlock the second player during a star tap, before the timed reveal.
+      function prepareMoonAudio(){
+        if(moonPrimed||activeMusic===moon||!state.soundOn||document.hidden||moon.error)return;
+        try{
+          const attempt=moon.play();
+          moon.pause();
+          moonPrimed=true;
+          attempt?.catch(err=>{if(err.name==='NotAllowedError')moonPrimed=false});
+        }catch{}
+      }
+      function softenGarden(){
+        if(activeMusic===music&&state.soundOn&&!document.hidden&&!moon.error)fadeGarden(0,720);
+      }
+      function revealMoon(){
+        $('chaandMoonBtn').classList.add('revealed');
+        // Skip and Replay can reveal the same moon again. Keep the playhead.
+        if(activeMusic===moon||moon.error)return;
+        cancelAnimationFrame(fadeFrame);
+        activeMusic=moon;
+        music.pause();
+        music.volume=0;
+        startTrack();
+      }
+      function endMoonAudio(){
+        activeMusic=music;
+        moon.pause();
+        if(moon.readyState)moon.currentTime=0;
+        startTrack();
+        fadeGarden(1,850);
+      }
+      moon.addEventListener('error',()=>{
+        if(activeMusic===moon||$('chaandOverlay').classList.contains('active'))endMoonAudio();
       });
-      music.addEventListener('pause',()=>{
-        if(!document.hidden&&state.soundOn){waitingForTap=true;reflectAudio()}
-      });
+      function pauseChapter(){
+        activeMusic.pause();
+      }
       function startOnInteraction(e){
         if(!state.soundOn||sound.contains(e.target)||document.hidden)return;
         if(e.type==='keydown'&&(e.repeat||e.altKey||e.metaKey||e.ctrlKey))return;
-        if(music.paused)startGarden();
+        if(state.scene===3&&activeMusic===music)prepareMoonAudio();
+        startTrack();
       }
       for(const event of ['pointerup','touchend','click','keydown']){
         document.addEventListener(event,startOnInteraction,{capture:true,passive:true});
@@ -3181,17 +3237,17 @@ I love you 3000, meri grwl. 🦋</p>
       sound.onclick=()=>{
         state.soundOn=!state.soundOn||waitingForTap;
         waitingForTap=false;
-        if(state.soundOn){startGarden();playChime(523.25,.35,.03)}
-        else music.pause();
+        if(state.soundOn){startTrack();playChime(523.25,.35,.03)}
+        else pauseChapter();
         reflectAudio();persist();
       };
       document.addEventListener('visibilitychange',()=>{
-        if(document.hidden)music.pause();
-        else startGarden();
+        if(document.hidden)pauseChapter();
+        else startTrack();
       });
-      window.addEventListener('pagehide',()=>music.pause());
-      window.addEventListener('pageshow',startGarden);
-      reflectAudio();startGarden();
+      window.addEventListener('pagehide',pauseChapter);
+      window.addEventListener('pageshow',startTrack);
+      reflectAudio();startTrack();
 
       // Scene 1: Paper Plane & Intro
       const planeBtn = $('paperPlaneBtn');
@@ -3469,7 +3525,7 @@ I love you 3000, meri grwl. 🦋</p>
       function revealChaandImmediately() {
         clearChaandTimers();
         $('chaandBloom')?.classList.remove('pulse');
-        $('chaandMoonBtn')?.classList.add('revealed');
+        revealMoon();
         $('chaandPortraitImg')?.classList.add('revealed');
         $('chaandHeading')?.classList.add('show');
         document.querySelectorAll('#chaandShayari .chaand-line').forEach((l) => l.classList.add('show'));
@@ -3495,7 +3551,8 @@ I love you 3000, meri grwl. 🦋</p>
         const bloom = $('chaandBloom');
         bloom?.classList.add('pulse');
         chaandTimers.push(setTimeout(() => bloom?.classList.remove('pulse'), 1400));
-        chaandTimers.push(setTimeout(() => $('chaandMoonBtn')?.classList.add('revealed'), 1400));
+        chaandTimers.push(setTimeout(softenGarden, 650));
+        chaandTimers.push(setTimeout(revealMoon, 1400));
         chaandTimers.push(setTimeout(() => {
           $('chaandPortraitImg')?.classList.add('revealed');
           $('chaandBindiBtn')?.classList.add('glow');
@@ -3545,18 +3602,19 @@ I love you 3000, meri grwl. 🦋</p>
 
       function closeChaandOverlay() {
         clearChaandTimers();
+        endMoonAudio();
         chaandPlaying = false;
         $('chaandBloom')?.classList.remove('pulse');
         $('chaandOverlay').classList.remove('active');
         document.querySelector('main').inert=false;
-        document.querySelector('.top-hud').inert=false;
+        document.querySelector('.top-hud .hud-group:first-child').inert=false;
       }
 
       function showChaand(opts = {}) {
         populateChaandAmbient();
         chaandCallbacks = { onNext: opts.onNext || null, onBack: opts.onBack || null };
         document.querySelector('main').inert = true;
-        document.querySelector('.top-hud').inert = true;
+        document.querySelector('.top-hud .hud-group:first-child').inert = true;
         registerMeraChaandCollectible();
         $('chaandOverlay')?.classList.add('active');
         runChaandSequence();
